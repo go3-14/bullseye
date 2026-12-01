@@ -19,6 +19,7 @@
  *   --extra FILE           extra players CSV (default data/extra-players.csv)
  *   --out FILE             output JSON (default data/scraped/stats.json)
  *   --skip-cricsheet       do not download Cricsheet (no candidate list, no cross-check)
+ *   --ids-file F           scrape the Cricinfo ids in the first column of a CSV file
  *   --file Z --people P    use local Cricsheet zips / people.csv instead of downloading
  *   --dry-run              parse and report, but do not write the output file
  *
@@ -64,6 +65,11 @@ function parseArgs(argv: string[]): Args {
     const k = argv[i];
     if (k === "--probe") a.probe = argv[++i];
     else if (k === "--ids") a.ids = (argv[++i] ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+    else if (k === "--ids-file") {
+      // First column of a CSV (header row and non-numeric values are skipped).
+      const ids = readFileSync(argv[++i] ?? "", "utf8").split(/\r?\n/).map((l) => l.split(",")[0]!.trim()).filter((v) => /^\d+$/.test(v));
+      a.ids = [...new Set([...(a.ids ?? []), ...ids])];
+    }
     else if (k === "--min-matches") a.minMatches = num(argv[++i], k);
     else if (k === "--limit") a.limit = num(argv[++i], k);
     else if (k === "--refresh-older-than") a.refreshDays = num(argv[++i], k);
