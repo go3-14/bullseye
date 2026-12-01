@@ -68,6 +68,16 @@ npm run load
 - Older players who are not in Cricsheet: add their Cricinfo ids to `data/extra-players.csv`.
 - `npm run ingest` (Cricsheet) only registers players by default. Its totals are incomplete and never used by the game.
 
+## Phone game (`play/`)
+
+A separate, standalone version for playing on one phone, no server needed: `play/index.html` plus `play/players.json`.
+
+- Saved games list; each game has its own players, number of cricketers per player (N) and rounds.
+- Each round: choose runs or wickets and a target. Players pick in the same order every pass until everyone has N cricketers. A cricketer can only be picked once per game.
+- Each player's cricketers' international totals (Test + ODI + T20I) are added up; closest to the target wins the round. Ties share the win.
+- Players not in the list can be typed in, with their total entered at the end. Any total can be fixed after the reveal.
+- `npm run build:play` rebuilds `players.json` from Cricsheet (approximate, can be short for older careers) plus a list of retired legends typed from memory.
+
 ## Development
 
 ```bash
