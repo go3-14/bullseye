@@ -8,7 +8,7 @@ A multiplayer cricket statistics guessing game for friends. Pick a cricketer nob
 | --- | --- |
 | Scoring engine, combined-total logic | Done, unit tested |
 | Database schema and migrations | Done, constraints verified on Postgres 16 |
-| Cricsheet ingestion (runs and wickets) | Done, parser unit tested; not yet run against real Cricsheet data or a live Supabase project |
+| Cricsheet ingestion (runs and wickets) | Works on real data (dry run). **Totals are incomplete for older careers**, so do not load into a live game yet; see [data sources](docs/DATA_SOURCES.md). Supabase write path untested |
 | Web UI: sessions, join by code, exclusions, picks, guesses, reveal, leaderboard | Built, compiles; not yet exercised end to end against a live Supabase project |
 | Combined-total mode UI | Logic only, no screens yet |
 | Session history screen, manual stat override UI | Not started |

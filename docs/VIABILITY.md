@@ -12,7 +12,7 @@
 
 | Risk | Severity | Mitigation |
 | --- | --- | --- |
-| No official free ICC or Cricinfo API for career stats | High | Compute totals from open Cricsheet data; support manual host override; keep the provider behind an interface |
+| No official free ICC or Cricinfo API for career stats | High | Cricsheet alone proved incomplete for older careers (see DATA_SOURCES.md). Use a verified source or curated list for correctness; keep the provider behind an interface; support manual host override |
 | Data licensing and terms of service | High | Prefer open data with attribution; avoid scraping Cricinfo or Cricbuzz; verify license before any public or commercial launch |
 | Two players picking the same cricketer simultaneously | Medium | `UNIQUE (session_id, player_id)` constraint plus a transactional RPC |
 | Name matching and aliases (e.g. "Virat Kohli" vs "V Kohli") | Medium | Canonical player table with aliases and a stable external ID from Cricsheet's people register |

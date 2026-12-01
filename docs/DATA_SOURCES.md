@@ -37,8 +37,28 @@ When a session starts it records the latest snapshot ID for each cricketer at se
 
 Test, ODI and T20I matches played by full-member and associate national teams as recorded by Cricsheet. Excluded: franchise leagues, domestic, first-class, List A, youth and unofficial matches. This definition must be shown in the app.
 
+## Measured coverage (first real-data run, December 2026)
+
+A dry run over the real Cricsheet archives counted 7,188 matches (men only: 905 Tests, 2,626 ODIs, 3,657 T20Is). Comparing against published career totals showed that **Cricsheet alone is not accurate enough for a game where the exact total is the answer**, because it is ball-by-ball data and many matches have no ball-by-ball record.
+
+| Check | Cricsheet-derived | Published | Verdict |
+| --- | --- | --- | --- |
+| Sangakkara Test runs | 8,489 | 12,400 | Off by about 3,900 (older matches missing) |
+| Sangakkara ODI runs | 11,640 | 14,234 | Off by about 2,600 |
+| Sangakkara T20I runs | 1,382 | 1,382 | Exact |
+| Kohli Test runs | 9,230 | 9,230 | Exact (123 Tests in both) |
+| Kohli T20I runs | 3,963 | 4,188 | Off by 225 (118 of 125 matches present) |
+
+Pattern: careers that began before roughly the mid-2000s are materially undercounted in Tests and ODIs, and even modern careers can miss a few matches. Sangakkara and Kohli figures were checked on 2026-12-01 against figures quoted in web search results (Sportskeeda, ESPNcricinfo player pages and news coverage); other players were not checked.
+
+Consequences:
+
+- Do not present Cricsheet-derived totals as the "actual" answer without a coverage safeguard.
+- Options under consideration: (1) a paid or licensed statistics API with full career coverage, after verifying its terms and fields; (2) a hand-verified list of popular players with sourced totals, using Cricsheet only as a clearly flagged approximation; (3) restricting the pool to players whose whole career is covered, which needs a reliable way to detect that.
+- The ingestion script should not be pointed at a production database until one of these is chosen.
+
 ## Known caveats
 
 - Cricsheet lags real life by hours to days.
-- Older matches may be missing, so very old careers may be incomplete. Show a data-quality flag.
+- Older matches are missing (see measured coverage above). This is a blocker for accuracy, not a minor caveat.
 - Totals may differ slightly from Cricinfo for edge cases (substitute fielders do not affect these stats, but abandoned or awarded matches may).
