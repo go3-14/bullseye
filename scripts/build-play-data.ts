@@ -26,7 +26,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { aggregateZips, loadPeopleCsv, loadZips } from "../src/ingest/download";
 import { parsePeopleCsv } from "../src/ingest/people";
 import { LEGEND_CRICINFO_IDS } from "../src/play/legendIds";
-import { pickNames } from "../src/play/names";
+import { cleanLabel, pickNames } from "../src/play/names";
+import { pickStat } from "../src/play/merge";
 import { sumTotals, type FormatTotals, type PlayerTotals } from "../src/ingest/cricsheet";
 import { parseScrapedFile } from "../src/scrape/loadPlan";
 import type { ScrapedPlayer } from "../src/scrape/types";
@@ -128,12 +129,23 @@ function row(name: string, r: Parts | null, w: Parts | null, src: string, alias 
   return out;
 }
 
-/** Names from `npm run fetch:names` (data/player-names.json), keyed by Cricinfo id. */
-type NameMap = Record<string, { label: string | null; legal: string | null }>;
-function loadNames(file: string): NameMap {
-  if (!existsSync(file)) return {};
-  return (JSON.parse(readFileSync(file, "utf8")) as { players: NameMap }).players;
+/** Names from `npm run fetch:names` (data/player-names.json): by Cricinfo id, plus legal names by article title. */
+type NameMap = Record<string, { label: string | null; legal: string | null; wiki?: string | null }>;
+function loadNames(file: string): { players: NameMap; titles: Record<string, string | null> } {
+  if (!existsSync(file)) return { players: {}, titles: {} };
+  const d = JSON.parse(readFileSync(file, "utf8")) as { players: NameMap; titles?: Record<string, string | null> };
+  return { players: d.players, titles: d.titles ?? {} };
 }
+
+/** Wikipedia per-country list figures from `npm run fetch:lists` (data/wiki-lists/players.json). */
+interface WikiFig { matches: number; runs: number; wickets: number }
+interface WikiEntry { name: string; countries: string[]; test?: WikiFig; odi?: WikiFig; t20i?: WikiFig }
+function loadWikiLists(file: string): { fetched: string; players: Record<string, WikiEntry> } {
+  if (!existsSync(file)) return { fetched: "", players: {} };
+  return JSON.parse(readFileSync(file, "utf8")) as { fetched: string; players: Record<string, WikiEntry> };
+}
+const listParts = (e: WikiEntry | undefined, stat: "runs" | "wickets"): Parts | null =>
+  e ? [e.test?.[stat] ?? 0, e.odi?.[stat] ?? 0, e.t20i?.[stat] ?? 0] : null;
 const nz = (p: Parts | null): Parts | null => (p && p[0] + p[1] + p[2] > 0 ? p : null);
 
 /** Legends' figures checked by web search (data/legends-verified.json). Null fields were not verified. */
@@ -164,7 +176,8 @@ async function main() {
   }
 
   const verified = loadVerified(scraped);
-  const names = loadNames("data/player-names.json");
+  const { players: names, titles } = loadNames("data/player-names.json");
+  const lists = loadWikiLists("data/wiki-lists/players.json");
   const people = parsePeopleCsv(await loadPeopleCsv());
   const namesOf = (cricsheetId: string | undefined, legendName?: string) => {
     const id = cricsheetId ? people.get(cricsheetId)?.cricinfoId : legendName ? LEGEND_CRICINFO_IDS[legendName] : undefined;
@@ -174,19 +187,23 @@ async function main() {
   const agg = aggregateZips(await loadZips(files), ["male"]);
   const career = (p: PlayerTotals) => sumTotals(p.runs) + sumTotals(p.wickets) * 20;
   const players = [...agg.players.values()].filter((p) => sumTotals(p.runs) > 0 || sumTotals(p.wickets) > 0 || verified.has(p.externalId));
-  const verifiedRow = (display: string, alias: string, v: ScrapedPlayer, legal: string | null): Row => {
-    const r = nz(parts(v.runs)), w = nz(parts(v.wickets));
-    return row(display, r, w, (r ? "c" : "-") + (w ? "c" : "-"), alias, v.fetchedAt.slice(0, 10), legal ?? "");
+  const usedTitles = new Set<string>();
+  const listEntry = (title: string | null | undefined) => {
+    if (!title || usedTitles.has(title) || !lists.players[title]) return undefined;
+    usedTitles.add(title);
+    return lists.players[title];
   };
+  const weightOf = (r: Parts | null, w: Parts | null) => (r ? r[0] + r[1] + r[2] : 0) + (w ? w[0] + w[1] + w[2] : 0) * 20;
 
-  // Resolve each legend's Cricsheet entry. Where two people share a scorecard
-  // name, the one with the bigger career is taken. Verified Cricinfo figures
-  // beat both the memory list and Cricsheet.
+  interface Out { base: string; r: Parts | null; w: Parts | null; src: string; alias: string; asof: string; legal: string | null;
+    weight: number; legend: boolean; ballR: Parts | null; ballW: Parts | null; fixed: boolean }
+  const outs: Out[] = [];
+  let used = 0;
+
+  // 1. Legends. Each statistic: Cricinfo > checked > Wikipedia list > memory > Cricsheet.
   const byName = new Map<string, PlayerTotals[]>();
   for (const p of players) byName.set(p.name, [...(byName.get(p.name) ?? []), p]);
   const replaced = new Set<string>();
-  const rows: Row[] = [];
-  let used = 0;
   for (const [name, runs, wkts, csName] of LEGENDS) {
     let cs: PlayerTotals | undefined;
     if (csName) {
@@ -195,54 +212,92 @@ async function main() {
       cs = [...cands].sort((a, b) => career(b) - career(a))[0]!;
       replaced.add(cs.externalId);
     }
-    const legal = pickNames(name, name, namesOf(cs?.externalId, name)?.legal ?? null).legal;
-    const v = cs && verified.get(cs.externalId);
-    if (v && cs) { rows.push(verifiedRow(name, cs.name, v, legal)); used++; continue; }
-    // Per statistic: checked by web search ("v"), else typed from memory ("m"),
-    // else approximate Cricsheet ("a"). A checked all-zero line means "none".
+    const n = namesOf(cs?.externalId, name);
+    const le = listEntry(n?.wiki);
+    const v = cs ? verified.get(cs.externalId) : undefined;
+    if (v) used++;
     const c = checked.players[name];
-    const pick = (chk: Parts | null | undefined, mem: Parts | null, cst: FormatTotals | undefined): [Parts | null, string] =>
-      chk ? [nz(chk), nz(chk) ? "v" : "-"]
-      : mem ? [mem, "m"]
-      : cst && sumTotals(cst) > 0 ? [parts(cst), "a"] : [null, "-"];
-    const [r, rs] = pick(c?.runs, runs, cs?.runs);
-    const [w, ws] = pick(c?.wickets, wkts, cs?.wickets);
-    const anyChecked = rs === "v" || ws === "v";
-    rows.push(row(name, r, w, rs + ws, csName ?? "", anyChecked ? checked.checked : "", legal ?? ""));
+    const [r, rs] = pickStat({ scraped: v ? parts(v.runs) : undefined, checked: c?.runs ?? undefined, list: listParts(le, "runs"), memory: runs, ball: cs ? parts(cs.runs) : null });
+    const [w, ws] = pickStat({ scraped: v ? parts(v.wickets) : undefined, checked: c?.wickets ?? undefined, list: listParts(le, "wickets"), memory: wkts, ball: cs ? parts(cs.wickets) : null });
+    const src = rs + ws;
+    const legal = pickNames(name, name, n?.legal ?? (n?.wiki ? titles[n.wiki] ?? null : null)).legal;
+    const asof = src.includes("c") ? v!.fetchedAt.slice(0, 10) : src.includes("v") ? checked.checked : "";
+    outs.push({ base: name, r, w, src, alias: csName ?? "", asof, legal, weight: Infinity, legend: true, ballR: null, ballW: null, fixed: true });
   }
 
-  // Everyone else from Cricsheet (verified figures and full names where we have
-  // them). Repeated display names get a numbered suffix, the bigger career
-  // keeping the plain name.
-  const rest = players.filter((p) => !replaced.has(p.externalId)).sort((a, b) => career(b) - career(a));
-  const seen = new Map<string, number>(rows.map((r) => [r[0].toLowerCase(), 1]));
-  const unique = (base: string) => {
-    const k = base.toLowerCase(), n = (seen.get(k) ?? 0) + 1;
-    seen.set(k, n);
-    return n === 1 ? base : `${base} (${n})`;
-  };
-  let named = 0, withLegal = 0;
-  for (const p of rest) {
+  // 2. Everyone in Cricsheet, raised to their Wikipedia list figures where matched by article title.
+  const unmatchedByName = new Map<string, number>();
+  for (const p of players.filter((x) => !replaced.has(x.externalId))) {
     const n = namesOf(p.externalId);
+    const le = listEntry(n?.wiki);
     const v = verified.get(p.externalId);
-    const { name, legal } = pickNames(p.name, v?.name ?? n?.label ?? null, n?.legal ?? null);
-    if (name !== p.name) named++;
-    if (legal) withLegal++;
-    const alias = name !== p.name ? p.name : "";
-    if (v) { rows.push(verifiedRow(unique(name), p.name, v, legal)); used++; continue; }
-    const r = sumTotals(p.runs) > 0 ? parts(p.runs) : null;
-    const w = sumTotals(p.wickets) > 0 ? parts(p.wickets) : null;
-    rows.push(row(unique(name), r, w, (r ? "a" : "-") + (w ? "a" : "-"), alias, "", legal ?? ""));
+    if (v) used++;
+    const [r, rs] = pickStat({ scraped: v ? parts(v.runs) : undefined, list: listParts(le, "runs"), ball: parts(p.runs) });
+    const [w, ws] = pickStat({ scraped: v ? parts(v.wickets) : undefined, list: listParts(le, "wickets"), ball: parts(p.wickets) });
+    const { name, legal } = pickNames(p.name, v?.name ?? n?.label ?? null, n?.legal ?? (n?.wiki ? titles[n.wiki] ?? null : null));
+    const src = rs + ws;
+    if (!le && !v) {
+      const k = name.toLowerCase();
+      unmatchedByName.set(k, unmatchedByName.has(k) ? -1 : outs.length); // -1: ambiguous, never merge by name
+    }
+    outs.push({ base: name, r, w, src, alias: name !== p.name ? p.name : "", asof: src.includes("c") ? v!.fetchedAt.slice(0, 10) : "",
+      legal, weight: weightOf(r, w), legend: false, ballR: parts(p.runs), ballW: parts(p.wickets), fixed: !!v });
   }
+
+  // 3. Players only in the Wikipedia lists (Afghanistan, everyone before ball-by-ball records, ...).
+  let added = 0, mergedByName = 0;
+  for (const [title, le] of Object.entries(lists.players)) {
+    if (usedTitles.has(title)) continue;
+    const base = cleanLabel(title) ?? le.name;
+    const idx = unmatchedByName.get(base.toLowerCase());
+    if (idx !== undefined && idx >= 0) {
+      // Same name as exactly one unmatched Cricsheet player: the same person (link titles can differ from Wikidata's).
+      const o = outs[idx]!;
+      const [r, rs] = pickStat({ list: listParts(le, "runs"), ball: o.ballR });
+      const [w, ws] = pickStat({ list: listParts(le, "wickets"), ball: o.ballW });
+      Object.assign(o, { r, w, src: rs + ws, weight: weightOf(r, w), legal: o.legal ?? pickNames(base, base, titles[title] ?? null).legal });
+      unmatchedByName.set(base.toLowerCase(), -1);
+      usedTitles.add(title);
+      mergedByName++;
+      continue;
+    }
+    const [r, rs] = pickStat({ list: listParts(le, "runs") });
+    const [w, ws] = pickStat({ list: listParts(le, "wickets") });
+    if (!r && !w) continue;
+    outs.push({ base, r, w, src: rs + ws, alias: le.name !== base ? le.name : "", asof: "", legal: pickNames(base, base, titles[title] ?? null).legal,
+      weight: weightOf(r, w), legend: false, ballR: null, ballW: null, fixed: false });
+    usedTitles.add(title);
+    added++;
+  }
+
+  // 4. Order (legends first, then biggest careers) and unique display names.
+  const ordered = [...outs.filter((o) => o.legend), ...outs.filter((o) => !o.legend).sort((a, b) => b.weight - a.weight)];
+  const seen = new Map<string, number>();
+  const rows: Row[] = ordered.map((o) => {
+    const k = o.base.toLowerCase(), n = (seen.get(k) ?? 0) + 1;
+    seen.set(k, n);
+    return row(n === 1 ? o.base : `${o.base} (${n})`, o.r, o.w, o.src, o.alias, o.asof, o.legal ?? "");
+  });
 
   mkdirSync("play", { recursive: true });
-  const out = JSON.stringify({ cutoff: agg.cutoffDate, players: rows });
+  const out = JSON.stringify({ cutoff: agg.cutoffDate, listsFetched: lists.fetched, players: rows });
   writeFileSync("play/players.json", out);
-  console.log(`Wrote ${rows.length} players (${LEGENDS.length} legends, ${used} with verified Cricinfo figures) to play/players.json, ` +
-    `${(out.length / 1024).toFixed(0)} KB, Cricsheet cutoff ${agg.cutoffDate}.`);
-  console.log(`Names: ${named} of ${rest.length} players now show their common name; ${withLegal} have a full legal name ` +
-    `(legends: ${rows.slice(0, LEGENDS.length).filter((x) => x[6]).length} of ${LEGENDS.length}).`);
-  if (verified.size > used) console.log(`${verified.size - used} verified players were not matched to a Cricsheet player.`);
+  const count = (code: string) => rows.filter((x) => x[3].includes(code)).length;
+  console.log(`Wrote ${rows.length} players to play/players.json, ${(out.length / 1024).toFixed(0)} KB. ` +
+    `Wikipedia lists: ${usedTitles.size} matched (${mergedByName} by name), ${added} added that Cricsheet lacks.`);
+  console.log(`Rows using: Cricinfo ${count("c")}, checked ${count("v")}, Wikipedia list ${count("w")}, memory ${count("m")}, ball-by-ball only ${count("a")}.`);
+  console.log(`With a full legal name: ${rows.filter((x) => x[6]).length}. Verified Cricinfo players used: ${used}/${verified.size}.`);
+
+  // 5. Coverage report: the all-time top of each format by runs and by wickets.
+  const fmts = ["Test", "ODI", "T20I"];
+  for (const [stat, col] of [["runs", 1], ["wickets", 2]] as const) {
+    for (let f = 0; f < 3; f++) {
+      const val = (x: Row) => (x[col] as Parts)[f] ?? 0;
+      const top = rows.filter((x) => x[col]).sort((a, b) => val(b) - val(a)).slice(0, 250);
+      const last = top.at(-1);
+      console.log(`  Top 250 ${fmts[f]} ${stat}: #1 ${top[0]?.[0]} ${(top[0]?.[col] as Parts)?.[f]}, #250 ${last?.[0]} ${(last?.[col] as Parts)?.[f]}`);
+    }
+  }
 }
 
 main().catch((e) => {
