@@ -14,7 +14,8 @@
     "load": "tsx scripts/load.ts",
     "build:play": "tsx scripts/build-play-data.ts",
     "play:list": "tsx scripts/play-list.ts",
-    "play:refresh": "tsx scripts/play-refresh.ts"
+    "play:refresh": "tsx scripts/play-refresh.ts",
+    "fetch:names": "tsx scripts/fetch-names.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
