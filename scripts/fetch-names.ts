@@ -105,7 +105,12 @@ async function main() {
   for (const [id, e] of out) if (e.wiki) byTitle.set(e.wiki, [...(byTitle.get(e.wiki) ?? []), id]);
   // Progress is cached per article title, so a rerun continues where it stopped.
   const wikiDone: Record<string, string | null> = readCache("wikipedia.json") ?? {};
-  const titles = [...byTitle.keys()].filter((t) => !(t in wikiDone));
+  // Also players who are only in Wikipedia's per-country lists (no Cricsheet / Wikidata link).
+  const listTitles = existsSync("data/wiki-lists/players.json")
+    ? Object.keys((JSON.parse(readFileSync("data/wiki-lists/players.json", "utf8")) as { players: Record<string, unknown> }).players)
+    : [];
+  const listOnly = listTitles.filter((t) => !byTitle.has(t));
+  const titles = [...new Set([...byTitle.keys(), ...listOnly])].filter((t) => !(t in wikiDone));
   let stopped = false, done = 0;
   for (const part of chunk(titles, 50)) {
     const url = "https://en.wikipedia.org/w/api.php?" + new URLSearchParams({
@@ -152,7 +157,7 @@ async function main() {
       fromWiki++;
     }
   }
-  const remaining = [...byTitle.keys()].filter((t) => !(t in wikiDone)).length;
+  const remaining = [...byTitle.keys(), ...listOnly].filter((t) => !(t in wikiDone)).length;
   console.log(`Wikipedia: ${fromWiki} full names so far; ${remaining} articles still to read${stopped ? " (stopped early)" : ""}.`);
 
   const players = Object.fromEntries([...out].sort((a, b) => Number(a[0]) - Number(b[0])));
@@ -161,6 +166,8 @@ async function main() {
     fetched: new Date().toISOString().slice(0, 10),
     sources: "Common names and birth names: Wikidata (CC0). Full names: English Wikipedia cricketer infoboxes (CC BY-SA).",
     players,
+    // Legal names for list-only players, keyed by Wikipedia article title (null = none found).
+    titles: Object.fromEntries(listOnly.filter((t) => t in wikiDone).sort().map((t) => [t, wikiDone[t] ?? null])),
   }, null, 0) + "\n");
   console.log(`Wrote data/player-names.json: ${out.size} players, ${withLegal} with a full legal name.`);
 
