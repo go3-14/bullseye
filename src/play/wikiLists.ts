@@ -8,7 +8,7 @@ import * as cheerio from "cheerio";
  */
 
 export interface ListRow {
-  /** Wikipedia article title of the player (from the name link). */
+  /** Wikipedia article title of the player (from the name link), or "~" + name when the name has no article link. */
   title: string;
   /** Name as printed in the list. */
   name: string;
@@ -65,10 +65,11 @@ export function parseListTables(html: string): ListRow[] {
     const g = grid($, rows);
     const width = Math.max(...g.map((r) => r.length));
     const path = (c: number) =>
-      g.slice(0, firstBody).map((r) => r[c]?.text.toLowerCase() ?? "").filter((v, i, a) => v && a.indexOf(v) === i);
-    const leaf = (c: number) => path(c).at(-1) ?? "";
+      g.slice(0, firstBody).map((r) => (r[c]?.text ?? "").replace(/\[[^\]]*\]/g, "").trim().toLowerCase()).filter((v, i, a) => v && a.indexOf(v) === i);
+    // Some lists put the group row (Batting / Bowling) above the column names, others below,
+    // so a column label may be at any header level.
     const find = (re: RegExp, group?: RegExp) => {
-      for (let c = 0; c < width; c++) if (re.test(leaf(c)) && (!group || path(c).some((p) => group.test(p)))) return c;
+      for (let c = 0; c < width; c++) if (path(c).some((p) => re.test(p)) && (!group || path(c).some((p) => group.test(p)))) return c;
       return -1;
     };
     const nameCol = find(/^(name|player)$/);
@@ -84,12 +85,15 @@ export function parseListTables(html: string): ListRow[] {
       const nameCell = row[nameCol];
       if (!nameCell) continue;
       const link = nameCell.el.find("a").filter((_, a) => !!titleFromHref($(a).attr("href"))).first();
-      const title = titleFromHref(link.attr("href"));
-      if (!title) continue;
+      const linked = titleFromHref(link.attr("href"));
+      // Players without an article still count; they are keyed by name (the caller adds the country).
+      const plain = nameCell.text.replace(/\[[^\]]*\]/g, "").replace(/[*†‡§¶]/g, "").replace(/\s+/g, " ").trim();
+      if (!linked && !/^[\p{L}][\p{L}\p{M} .'’-]+$/u.test(plain)) continue;
+      const title = linked ?? `~${plain}`;
       const num = (c: number) => (c >= 0 && row[c] ? parseListNumber(row[c]!.text) : 0);
       const runs = num(runsCol), wickets = num(wktCol), matches = num(matCol);
       if (runs === null || wickets === null) continue; // malformed row: skip rather than guess
-      out.push({ title, name: link.text().trim() || nameCell.text, matches: matches ?? 0, runs, wickets });
+      out.push({ title, name: (linked && link.text().trim()) || plain, matches: matches ?? 0, runs, wickets });
     }
   });
   return out;

@@ -109,12 +109,14 @@ async function main() {
     const rows = parseListTables(readFileSync(file, "utf8"));
     pageReport.push({ ...p, rows: rows.length });
     for (const r of rows) {
-      const e = players.get(r.title) ?? { name: r.name, countries: [] };
+      // Unlinked names are only unique within one country's list.
+      const key = r.title.startsWith("~") ? `~${p.country}:${r.name}` : r.title;
+      const e = players.get(key) ?? { name: r.name, countries: [] };
       if (!e.countries.includes(p.country)) e.countries.push(p.country);
       const f = e[p.format] ?? { matches: 0, runs: 0, wickets: 0 };
       f.matches += r.matches; f.runs += r.runs; f.wickets += r.wickets;
       e[p.format] = f;
-      players.set(r.title, e);
+      players.set(key, e);
     }
   }
 
