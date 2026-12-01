@@ -78,6 +78,30 @@ A separate, standalone version for playing on one phone, no server needed: `play
 - Players not in the list can be typed in, with their total entered at the end. Any total can be fixed after the reveal.
 - `npm run build:play` rebuilds `players.json` from Cricsheet (approximate, can be short for older careers) plus a list of retired legends typed from memory.
 
+### Getting accurate Cricinfo figures (run on your own computer)
+
+Cricinfo blocks cloud servers, so this has to run from your own internet connection. It covers the current men's players of the 12 full-member nations (everyone who has played an international since 1 Jan 2024, about 611 players). It takes about 25 to 40 minutes.
+
+1. Install Node.js (version 20 or later) from https://nodejs.org and Git from https://git-scm.com.
+2. Open a terminal (Windows: "Terminal" or "Command Prompt"; Mac: "Terminal") and run:
+   ```bash
+   git clone https://github.com/go3-14/cricket-game.git
+   cd cricket-game
+   npm install
+   npm run play:refresh
+   ```
+3. It first checks one page (Virat Kohli). If it stops there, copy what it printed (not the saved HTML file) and send it to Claude so the page reader can be adjusted.
+4. You can stop it with Ctrl+C at any time and run it again; pages already fetched are cached and skipped.
+5. When it finishes, push the new data and ask Claude to republish the game:
+   ```bash
+   git add play/players.json
+   git commit -m "data: refresh player figures from Cricinfo"
+   git push
+   ```
+
+Notes: figures are as of the day you run it, and each total in the game shows its source and date. Players whose Cricinfo figures look impossible (lower than the ball-by-ball record) are left out of the update and keep their old figures. Scraping may breach Cricinfo's terms of service; keep it for private use and don't share the data. Try `npm run play:refresh -- --limit 20` first if you want a quick test.
+
+
 ## Development
 
 ```bash
