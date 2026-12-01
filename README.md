@@ -70,13 +70,19 @@ npm run load
 
 ## Phone game (`play/`)
 
-A separate, standalone version for playing on one phone, no server needed: `play/index.html` plus `play/players.json`.
+A separate version for playing on one phone, no server needed. Games are saved on the phone (localStorage).
 
 - Saved games list; each game has its own players, number of cricketers per player (N) and rounds.
-- Each round: choose runs or wickets and a target. Players pick in the same order every pass until everyone has N cricketers. A cricketer can only be picked once per game.
+- Each round: choose runs or wickets and a target. Picking is free: tap any player who still has an empty slot and pick for them. A cricketer can only be picked once per game.
 - Each player's cricketers' international totals (Test + ODI + T20I) are added up; closest to the target wins the round. Ties share the win.
 - Players not in the list can be typed in, with their total entered at the end. Any total can be fixed after the reveal.
-- `npm run build:play` rebuilds `players.json` from Cricsheet (approximate, can be short for older careers) plus a list of retired legends typed from memory.
+- `npm run build:play` rebuilds `play/players.json` from Wikipedia's per-country Test / ODI / T20I lists, Cricsheet ball-by-ball data and checked figures for retired greats (see the sources note in the game).
+
+Two front ends share that data and the same saved games:
+
+- **`play-app/`** (the published version): React + Tailwind + [shadcn/ui](https://ui.shadcn.com) components, light or dark following the phone.
+  `cd play-app && npm install && npm run build` writes a static site to `play-app/dist/` (it copies `play/players.json` in). `npm test` runs the game-logic tests.
+- **`play/index.html`**: the original single-file version, no build step. Serve the `play/` folder and open it.
 
 ### Getting accurate Cricinfo figures (run on your own computer)
 
