@@ -12,13 +12,20 @@
  *     not verified against a database. They replace the matching Cricsheet
  *     entries for the statistics they cover.
  *
- * Output: { cutoff, players: [[name, runs|null, wickets|null, sources]] }
+ *   - Verified Cricinfo figures from data/scraped/stats.json (written by
+ *     `npm run scrape`, normally via `npm run play:refresh`), when present.
+ *     They take priority over both of the above.
+ *
+ * Output: { cutoff, players: [[name, runs|null, wickets|null, sources, alias?, asOf?]] }
  *   runs / wickets: [test, odi, t20i]
- *   sources: two characters, runs then wickets: "m" from memory, "a" approximate (Cricsheet), "-" none.
+ *   sources: two characters, runs then wickets: "c" Cricinfo, "m" from memory, "a" approximate (Cricsheet), "-" none.
+ *   alias: Cricsheet scorecard name for verified players (searchable); asOf: Cricinfo fetch date.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { aggregateZips, loadZips } from "../src/ingest/download";
 import { sumTotals, type FormatTotals, type PlayerTotals } from "../src/ingest/cricsheet";
+import { parseScrapedFile } from "../src/scrape/loadPlan";
+import type { ScrapedPlayer } from "../src/scrape/types";
 
 type Parts = [number, number, number];
 
@@ -108,26 +115,44 @@ const LEGENDS: [string, Parts | null, Parts | null, string | null][] = [
 ];
 
 const parts = (t: FormatTotals): Parts => [t.test, t.odi, t.t20i];
-type Row = [string, Parts | null, Parts | null, string];
+/** [display name, runs, wickets, sources, scorecard alias?, as-of date?] */
+type Row = [string, Parts | null, Parts | null, string, string?, string?];
+const nz = (p: Parts | null): Parts | null => (p && p[0] + p[1] + p[2] > 0 ? p : null);
+
+/** Verified Cricinfo figures from `npm run scrape`, keyed by Cricsheet id. Missing file: none. */
+function loadVerified(file: string): Map<string, ScrapedPlayer> {
+  if (!existsSync(file)) return new Map();
+  const f = parseScrapedFile(readFileSync(file, "utf8"));
+  return new Map(f.players.filter((p) => p.cricsheetId).map((p) => [p.cricsheetId!, p]));
+}
 
 async function main() {
   const files: string[] = [];
+  let scraped = "data/scraped/stats.json";
   const argv = process.argv.slice(2);
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--file") files.push(argv[++i] ?? "");
+    else if (argv[i] === "--scraped") scraped = argv[++i] ?? scraped;
     else throw new Error(`Unknown argument: ${argv[i]}`);
   }
 
+  const verified = loadVerified(scraped);
   const agg = aggregateZips(await loadZips(files), ["male"]);
   const career = (p: PlayerTotals) => sumTotals(p.runs) + sumTotals(p.wickets) * 20;
-  const players = [...agg.players.values()].filter((p) => sumTotals(p.runs) > 0 || sumTotals(p.wickets) > 0);
+  const players = [...agg.players.values()].filter((p) => sumTotals(p.runs) > 0 || sumTotals(p.wickets) > 0 || verified.has(p.externalId));
+  const verifiedRow = (display: string, alias: string, v: ScrapedPlayer): Row => {
+    const r = nz(parts(v.runs)), w = nz(parts(v.wickets));
+    return [display, r, w, (r ? "c" : "-") + (w ? "c" : "-"), alias, v.fetchedAt.slice(0, 10)];
+  };
 
   // Resolve each legend's Cricsheet entry. Where two people share a scorecard
-  // name, the one with the bigger career is taken.
+  // name, the one with the bigger career is taken. Verified Cricinfo figures
+  // beat both the memory list and Cricsheet.
   const byName = new Map<string, PlayerTotals[]>();
   for (const p of players) byName.set(p.name, [...(byName.get(p.name) ?? []), p]);
   const replaced = new Set<string>();
   const rows: Row[] = [];
+  let used = 0;
   for (const [name, runs, wkts, csName] of LEGENDS) {
     let cs: PlayerTotals | undefined;
     if (csName) {
@@ -135,30 +160,38 @@ async function main() {
       if (!cands?.length) throw new Error(`Legend mapping not found in Cricsheet: ${name} -> ${csName}`);
       cs = [...cands].sort((a, b) => career(b) - career(a))[0]!;
       replaced.add(cs.externalId);
+      const v = verified.get(cs.externalId);
+      if (v) { rows.push(verifiedRow(name, cs.name, v)); used++; continue; }
     }
     const r = runs ?? (cs && sumTotals(cs.runs) > 0 ? parts(cs.runs) : null);
     const w = wkts ?? (cs && sumTotals(cs.wickets) > 0 ? parts(cs.wickets) : null);
     rows.push([name, r, w, (runs ? "m" : r ? "a" : "-") + (wkts ? "m" : w ? "a" : "-")]);
   }
 
-  // Everyone else from Cricsheet. Repeated display names get a numbered suffix,
-  // the bigger career keeping the plain name.
+  // Everyone else from Cricsheet (verified figures and full names where we have
+  // them). Repeated display names get a numbered suffix, the bigger career
+  // keeping the plain name.
   const rest = players.filter((p) => !replaced.has(p.externalId)).sort((a, b) => career(b) - career(a));
-  const used = new Map<string, number>(rows.map((r) => [r[0].toLowerCase(), 1]));
+  const seen = new Map<string, number>(rows.map((r) => [r[0].toLowerCase(), 1]));
+  const unique = (base: string) => {
+    const k = base.toLowerCase(), n = (seen.get(k) ?? 0) + 1;
+    seen.set(k, n);
+    return n === 1 ? base : `${base} (${n})`;
+  };
   for (const p of rest) {
-    const k = p.name.toLowerCase();
-    const n = (used.get(k) ?? 0) + 1;
-    used.set(k, n);
-    const name = n === 1 ? p.name : `${p.name} (${n})`;
+    const v = verified.get(p.externalId);
+    if (v) { rows.push(verifiedRow(unique(v.name), p.name, v)); used++; continue; }
     const r = sumTotals(p.runs) > 0 ? parts(p.runs) : null;
     const w = sumTotals(p.wickets) > 0 ? parts(p.wickets) : null;
-    rows.push([name, r, w, (r ? "a" : "-") + (w ? "a" : "-")]);
+    rows.push([unique(p.name), r, w, (r ? "a" : "-") + (w ? "a" : "-")]);
   }
 
   mkdirSync("play", { recursive: true });
   const out = JSON.stringify({ cutoff: agg.cutoffDate, players: rows });
   writeFileSync("play/players.json", out);
-  console.log(`Wrote ${rows.length} players (${LEGENDS.length} legends) to play/players.json, ${(out.length / 1024).toFixed(0)} KB, cutoff ${agg.cutoffDate}.`);
+  console.log(`Wrote ${rows.length} players (${LEGENDS.length} legends, ${used} with verified Cricinfo figures) to play/players.json, ` +
+    `${(out.length / 1024).toFixed(0)} KB, Cricsheet cutoff ${agg.cutoffDate}.`);
+  if (verified.size > used) console.log(`${verified.size - used} verified players were not matched to a Cricsheet player.`);
 }
 
 main().catch((e) => {
