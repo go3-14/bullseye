@@ -134,3 +134,16 @@ describe("parseCricinfoProfile (embedded JSON fallback)", () => {
     expect(parseCricinfoProfile(`<html><script id="__NEXT_DATA__">{oops</script></html>`)).toBeNull();
   });
 });
+
+import { describePage } from "./cricinfo";
+
+describe("describePage", () => {
+  it("summarises tables for probing", () => {
+    const d = describePage(page(BATTING + BOWLING));
+    expect(d.h1).toBe("Test Player");
+    expect(d.hasNextData).toBe(false);
+    expect(d.tables).toHaveLength(2);
+    expect(d.tables[0]!.headers).toContain("Runs");
+    expect(d.tables[1]!.firstColumn).toEqual(["Tests", "ODIs", "T20Is"]);
+  });
+});

@@ -204,3 +204,29 @@ export function parseCricinfoProfile(html: string): ProfileStats | null {
     .sort((a, b) => b.c.battingRows + b.c.bowlingRows - (a.c.battingRows + a.c.bowlingRows))[0];
   return best ? toStats(best) : null;
 }
+
+/**
+ * Describe what is on a page, for `--probe` when parsing fails or looks wrong:
+ * the table headers and first-column labels, and whether embedded JSON exists.
+ */
+export function describePage(html: string): {
+  title: string;
+  h1: string;
+  hasNextData: boolean;
+  tables: { headers: string[]; firstColumn: string[] }[];
+} {
+  const $ = cheerio.load(html);
+  return {
+    title: $("title").first().text().trim(),
+    h1: $("h1").first().text().trim(),
+    hasNextData: $("script#__NEXT_DATA__").length > 0,
+    tables: $("table").toArray().map((t) => {
+      const rows = $(t).find("tr").toArray();
+      const cells = (r: (typeof rows)[number]) => $(r).children("th,td").toArray().map((c) => $(c).text().trim());
+      return {
+        headers: rows[0] ? cells(rows[0]) : [],
+        firstColumn: rows.slice(1, 8).map((r) => cells(r)[0] ?? ""),
+      };
+    }),
+  };
+}
