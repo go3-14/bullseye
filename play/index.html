@@ -101,11 +101,12 @@ async function loadData() {
     if (!res.ok) throw new Error(String(res.status));
     const d = await res.json();
     DB.cutoff = d.cutoff || "";
-    DB.rows = d.players.map(([name, r, w, src, alias, asof]) => ({
+    DB.rows = d.players.map(([name, r, w, src, alias, asof, legal]) => ({
       name, lower: name.toLowerCase(), alias: alias || null, aliasLower: alias ? alias.toLowerCase() : "",
+      legal: legal || null, legalLower: legal ? legal.toLowerCase() : "",
       runs: r, wickets: w, src: { runs: src[0], wickets: src[1] }, asof: asof || null,
     }));
-    for (const r of DB.rows) { DB.byName.set(r.lower, r); if (r.aliasLower) DB.byName.set(r.aliasLower, r); }
+    for (const r of DB.rows) { DB.byName.set(r.lower, r); if (r.aliasLower) DB.byName.set(r.aliasLower, r); if (r.legalLower) DB.byName.set(r.legalLower, r); }
     DB.loaded = true;
   } catch (e) {
     DB.failed = true;
@@ -216,7 +217,7 @@ function pick(row, manualName) {
   const by = takenIn(g).get(name.toLowerCase());
   if (by) return toast(name + " was already picked by " + pname(g, by) + ".");
   slots(r, pid).push(row
-    ? { name, total: sum(row[r.stat]), parts: row[r.stat], src: row.src[r.stat], asof: row.asof }
+    ? { name, total: sum(row[r.stat]), parts: row[r.stat], src: row.src[r.stat], asof: row.asof, legal: row.legal }
     : { name, manual: true, total: null });
   // Stay on this player until their slots are full, then move to the next player who still needs picks.
   UI.selected = slots(r, pid).length < g.n ? pid : nextOpenAfter(g, r, pid);
@@ -340,17 +341,17 @@ function picking(g, r) {
     return [card, slotsCard(g, r, true)];
   }
   const hits = q.length >= 2 && DB.loaded
-    ? DB.rows.filter(x => x[r.stat] && (x.lower.includes(q) || (x.aliasLower && x.aliasLower.includes(q)))).slice(0, 12) : [];
+    ? DB.rows.filter(x => x[r.stat] && (x.lower.includes(q) || (x.aliasLower && x.aliasLower.includes(q)) || (x.legalLower && x.legalLower.includes(q)))).slice(0, 12) : [];
   card.append(
     h("div", { class: "turn" }, "Pick for " + pname(g, pid)),
     h("label", { for: "search" }, "Search"),
-    h("input", { id: "search", "data-keep": "search", value: UI.search, placeholder: "Name, e.g. Kohli", autocomplete: "off", autocapitalize: "off", oninput: e => { UI.search = e.target.value; render(); } }));
+    h("input", { id: "search", "data-keep": "search", value: UI.search, placeholder: "Name, e.g. Virat or Kohli", autocomplete: "off", autocapitalize: "off", oninput: e => { UI.search = e.target.value; render(); } }));
   if (DB.failed) card.append(h("p", { class: "banner" }, "Couldn't load the player list. Type any name and add it; you'll enter totals at the end."));
   else if (!DB.loaded) card.append(h("p", { class: "muted small" }, "Loading players..."));
   card.append(h("ul", { class: "list" }, hits.map(x => {
     const by = taken.get(x.lower) || (x.aliasLower && taken.get(x.aliasLower));
     return h("li", { class: "row between" },
-      h("span", { class: "grow" }, x.name, x.alias && x.alias !== x.name ? h("span", { class: "muted small" }, " (" + x.alias + ")") : null,
+      h("span", { class: "grow" }, x.name, x.legal ? h("div", { class: "muted small" }, x.legal) : x.alias && x.alias !== x.name ? h("span", { class: "muted small" }, " (" + x.alias + ")") : null,
         by ? [" ", h("span", { class: "pill taken" }, "Taken by " + pname(g, by))] : null),
       h("button", { class: "sm", disabled: !!by, onclick: () => pick(x) }, "Pick"));
   })));
@@ -385,7 +386,7 @@ function resultCard(g, r, open) {
           const key = r.no + ":" + x.pid + ":" + i, val = pickValue(p);
           return h("li", null,
             h("div", { class: "row between" },
-              h("span", { class: "grow" }, p.name),
+              h("span", { class: "grow" }, p.name, p.legal ? h("div", { class: "muted" }, p.legal) : null),
               h("span", { class: "num" }, val == null ? "?" : fmt(val), p.fix != null ? " (fixed)" : p.manual ? " (entered)" : p.src === "a" ? " ≈" : ""),
               UI.editing === key ? null : h("button", { class: "sec sm", onclick: () => { UI.editing = key; UI.editVal = val == null ? "" : String(val); render(); } }, "Fix")),
             p.parts && p.fix == null ? h("div", { class: "muted" }, "Test " + fmt(p.parts[0]) + " · ODI " + fmt(p.parts[1]) + " · T20I " + fmt(p.parts[2]) + (SRC_LABEL[p.src] ? " · " + SRC_LABEL[p.src](p) : "")) : null,
