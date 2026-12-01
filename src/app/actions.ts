@@ -107,7 +107,6 @@ export interface PlayerHit {
   id: string;
   name: string;
   status: "available" | "selected" | "excluded";
-  total: number;
 }
 
 /** Search cricketers who have a statistic for the given stat, with their session status. */
@@ -134,7 +133,7 @@ export async function searchPlayers(input: {
   if (ids.length === 0) return { ok: true, players: [] };
 
   const [snaps, sel, exc] = await Promise.all([
-    db.from("latest_stat_snapshots").select("player_id, total_value").eq("stat_type", input.stat).in("player_id", ids),
+    db.from("latest_stat_snapshots").select("player_id").eq("stat_type", input.stat).in("player_id", ids),
     db.from("selections").select("player_id").eq("session_id", m.session.id).in("player_id", ids),
     db.from("session_exclusions").select("player_id").eq("session_id", m.session.id).in("player_id", ids),
   ]);
@@ -142,17 +141,17 @@ export async function searchPlayers(input: {
   if (sel.error) return dbError(sel.error);
   if (exc.error) return dbError(exc.error);
 
-  const total = new Map((snaps.data ?? []).map((s) => [s.player_id as string, s.total_value as number]));
+  // Only used to know which cricketers have data. Never send totals to the client.
+  const hasStat = new Set((snaps.data ?? []).map((s) => s.player_id as string));
   const selected = new Set((sel.data ?? []).map((s) => s.player_id as string));
   const excluded = new Set((exc.data ?? []).map((s) => s.player_id as string));
 
   const players: PlayerHit[] = (found ?? [])
-    .filter((p) => total.has(p.id as string))
+    .filter((p) => hasStat.has(p.id as string))
     .slice(0, 20)
     .map((p) => ({
       id: p.id as string,
       name: p.canonical_name as string,
-      total: total.get(p.id as string)!,
       status: excluded.has(p.id as string) ? "excluded" : selected.has(p.id as string) ? "selected" : "available",
     }));
   return { ok: true, players };
