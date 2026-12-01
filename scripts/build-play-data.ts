@@ -23,7 +23,10 @@
  *   alias: Cricsheet scorecard name for verified players (searchable); asOf: Cricinfo fetch date.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { aggregateZips, loadZips } from "../src/ingest/download";
+import { aggregateZips, loadPeopleCsv, loadZips } from "../src/ingest/download";
+import { parsePeopleCsv } from "../src/ingest/people";
+import { LEGEND_CRICINFO_IDS } from "../src/play/legendIds";
+import { pickNames } from "../src/play/names";
 import { sumTotals, type FormatTotals, type PlayerTotals } from "../src/ingest/cricsheet";
 import { parseScrapedFile } from "../src/scrape/loadPlan";
 import type { ScrapedPlayer } from "../src/scrape/types";
@@ -116,8 +119,21 @@ const LEGENDS: [string, Parts | null, Parts | null, string | null][] = [
 ];
 
 const parts = (t: FormatTotals): Parts => [t.test, t.odi, t.t20i];
-/** [display name, runs, wickets, sources, scorecard alias?, as-of date?] */
-type Row = [string, Parts | null, Parts | null, string, string?, string?];
+/** [display name, runs, wickets, sources, alias?, as-of date?, full legal name?] */
+type Row = [string, Parts | null, Parts | null, string, string?, string?, string?];
+/** Build a row, dropping empty trailing optional fields to keep the file small. */
+function row(name: string, r: Parts | null, w: Parts | null, src: string, alias = "", asOf = "", legal = ""): Row {
+  const out: Row = [name, r, w, src, alias, asOf, legal];
+  while (out.length > 4 && !out[out.length - 1]) out.pop();
+  return out;
+}
+
+/** Names from `npm run fetch:names` (data/player-names.json), keyed by Cricinfo id. */
+type NameMap = Record<string, { label: string | null; legal: string | null }>;
+function loadNames(file: string): NameMap {
+  if (!existsSync(file)) return {};
+  return (JSON.parse(readFileSync(file, "utf8")) as { players: NameMap }).players;
+}
 const nz = (p: Parts | null): Parts | null => (p && p[0] + p[1] + p[2] > 0 ? p : null);
 
 /** Legends' figures checked by web search (data/legends-verified.json). Null fields were not verified. */
@@ -148,13 +164,19 @@ async function main() {
   }
 
   const verified = loadVerified(scraped);
+  const names = loadNames("data/player-names.json");
+  const people = parsePeopleCsv(await loadPeopleCsv());
+  const namesOf = (cricsheetId: string | undefined, legendName?: string) => {
+    const id = cricsheetId ? people.get(cricsheetId)?.cricinfoId : legendName ? LEGEND_CRICINFO_IDS[legendName] : undefined;
+    return id ? names[id] : undefined;
+  };
   const checked = loadCheckedLegends("data/legends-verified.json");
   const agg = aggregateZips(await loadZips(files), ["male"]);
   const career = (p: PlayerTotals) => sumTotals(p.runs) + sumTotals(p.wickets) * 20;
   const players = [...agg.players.values()].filter((p) => sumTotals(p.runs) > 0 || sumTotals(p.wickets) > 0 || verified.has(p.externalId));
-  const verifiedRow = (display: string, alias: string, v: ScrapedPlayer): Row => {
+  const verifiedRow = (display: string, alias: string, v: ScrapedPlayer, legal: string | null): Row => {
     const r = nz(parts(v.runs)), w = nz(parts(v.wickets));
-    return [display, r, w, (r ? "c" : "-") + (w ? "c" : "-"), alias, v.fetchedAt.slice(0, 10)];
+    return row(display, r, w, (r ? "c" : "-") + (w ? "c" : "-"), alias, v.fetchedAt.slice(0, 10), legal ?? "");
   };
 
   // Resolve each legend's Cricsheet entry. Where two people share a scorecard
@@ -172,9 +194,10 @@ async function main() {
       if (!cands?.length) throw new Error(`Legend mapping not found in Cricsheet: ${name} -> ${csName}`);
       cs = [...cands].sort((a, b) => career(b) - career(a))[0]!;
       replaced.add(cs.externalId);
-      const v = verified.get(cs.externalId);
-      if (v) { rows.push(verifiedRow(name, cs.name, v)); used++; continue; }
     }
+    const legal = pickNames(name, name, namesOf(cs?.externalId, name)?.legal ?? null).legal;
+    const v = cs && verified.get(cs.externalId);
+    if (v && cs) { rows.push(verifiedRow(name, cs.name, v, legal)); used++; continue; }
     // Per statistic: checked by web search ("v"), else typed from memory ("m"),
     // else approximate Cricsheet ("a"). A checked all-zero line means "none".
     const c = checked.players[name];
@@ -185,9 +208,7 @@ async function main() {
     const [r, rs] = pick(c?.runs, runs, cs?.runs);
     const [w, ws] = pick(c?.wickets, wkts, cs?.wickets);
     const anyChecked = rs === "v" || ws === "v";
-    rows.push(anyChecked || csName
-      ? [name, r, w, rs + ws, csName ?? "", anyChecked ? checked.checked : ""]
-      : [name, r, w, rs + ws]);
+    rows.push(row(name, r, w, rs + ws, csName ?? "", anyChecked ? checked.checked : "", legal ?? ""));
   }
 
   // Everyone else from Cricsheet (verified figures and full names where we have
@@ -200,12 +221,18 @@ async function main() {
     seen.set(k, n);
     return n === 1 ? base : `${base} (${n})`;
   };
+  let named = 0, withLegal = 0;
   for (const p of rest) {
+    const n = namesOf(p.externalId);
     const v = verified.get(p.externalId);
-    if (v) { rows.push(verifiedRow(unique(v.name), p.name, v)); used++; continue; }
+    const { name, legal } = pickNames(p.name, v?.name ?? n?.label ?? null, n?.legal ?? null);
+    if (name !== p.name) named++;
+    if (legal) withLegal++;
+    const alias = name !== p.name ? p.name : "";
+    if (v) { rows.push(verifiedRow(unique(name), p.name, v, legal)); used++; continue; }
     const r = sumTotals(p.runs) > 0 ? parts(p.runs) : null;
     const w = sumTotals(p.wickets) > 0 ? parts(p.wickets) : null;
-    rows.push([unique(p.name), r, w, (r ? "a" : "-") + (w ? "a" : "-")]);
+    rows.push(row(unique(name), r, w, (r ? "a" : "-") + (w ? "a" : "-"), alias, "", legal ?? ""));
   }
 
   mkdirSync("play", { recursive: true });
@@ -213,6 +240,8 @@ async function main() {
   writeFileSync("play/players.json", out);
   console.log(`Wrote ${rows.length} players (${LEGENDS.length} legends, ${used} with verified Cricinfo figures) to play/players.json, ` +
     `${(out.length / 1024).toFixed(0)} KB, Cricsheet cutoff ${agg.cutoffDate}.`);
+  console.log(`Names: ${named} of ${rest.length} players now show their common name; ${withLegal} have a full legal name ` +
+    `(legends: ${rows.slice(0, LEGENDS.length).filter((x) => x[6]).length} of ${LEGENDS.length}).`);
   if (verified.size > used) console.log(`${verified.size - used} verified players were not matched to a Cricsheet player.`);
 }
 
