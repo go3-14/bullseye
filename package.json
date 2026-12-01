@@ -12,7 +12,8 @@
     "ingest": "tsx scripts/ingest.ts",
     "scrape": "tsx scripts/scrape.ts",
     "load": "tsx scripts/load.ts",
-    "build:play": "tsx scripts/build-play-data.ts"
+    "build:play": "tsx scripts/build-play-data.ts",
+    "play:list": "tsx scripts/play-list.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

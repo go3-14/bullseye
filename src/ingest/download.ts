@@ -20,14 +20,17 @@ export async function loadZips(files: string[]): Promise<Uint8Array[]> {
   return out;
 }
 
-export function aggregateZips(zips: Uint8Array[], genders: string[]): AggregateResult {
-  const agg = newAggregate();
+/** Call `fn` for every match JSON in the archives. */
+export function forEachMatch(zips: Uint8Array[], fn: (m: CricsheetMatch) => void): void {
   for (const zip of zips) {
     const entries = unzipSync(zip, { filter: (f) => f.name.endsWith(".json") });
-    for (const data of Object.values(entries)) {
-      addMatch(agg, JSON.parse(strFromU8(data)) as CricsheetMatch, { genders });
-    }
+    for (const data of Object.values(entries)) fn(JSON.parse(strFromU8(data)) as CricsheetMatch);
   }
+}
+
+export function aggregateZips(zips: Uint8Array[], genders: string[]): AggregateResult {
+  const agg = newAggregate();
+  forEachMatch(zips, (m) => addMatch(agg, m, { genders }));
   return agg;
 }
 
