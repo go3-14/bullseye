@@ -109,7 +109,7 @@ async function main() {
   const listTitles = existsSync("data/wiki-lists/players.json")
     ? Object.keys((JSON.parse(readFileSync("data/wiki-lists/players.json", "utf8")) as { players: Record<string, unknown> }).players)
     : [];
-  const listOnly = listTitles.filter((t) => !byTitle.has(t));
+  const listOnly = listTitles.filter((t) => !t.startsWith("~") && !byTitle.has(t));
   const titles = [...new Set([...byTitle.keys(), ...listOnly])].filter((t) => !(t in wikiDone));
   let stopped = false, done = 0;
   for (const part of chunk(titles, 50)) {

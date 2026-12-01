@@ -119,6 +119,9 @@ const LEGENDS: [string, Parts | null, Parts | null, string | null][] = [
   ["Abdul Qadir", null, [236, 132, 0], null],
 ];
 
+/** Legends whose name is shared by other listed players: their Wikipedia article, set by hand. */
+const LEGEND_WIKI_TITLES: Record<string, string> = { "Imran Khan": "Imran Khan" };
+
 const parts = (t: FormatTotals): Parts => [t.test, t.odi, t.t20i];
 /** [display name, runs, wickets, sources, alias?, as-of date?, full legal name?] */
 type Row = [string, Parts | null, Parts | null, string, string?, string?, string?];
@@ -253,7 +256,7 @@ async function main() {
     const n = namesOf(cs?.externalId, name);
     // Legends link to their list entry by article title, or else by exactly one list title with their name.
     const byLegendName = Object.keys(lists.players).filter((t) => !usedTitles.has(t) && cleanLabel(t) === name);
-    const le = listEntry(n?.wiki) ?? (byLegendName.length === 1 ? listEntry(byLegendName[0]) : undefined);
+    const le = listEntry(n?.wiki) ?? listEntry(LEGEND_WIKI_TITLES[name]) ?? (byLegendName.length === 1 ? listEntry(byLegendName[0]) : undefined);
     const v = cs ? verified.get(cs.externalId) : undefined;
     if (v) used++;
     const c = checked.players[name];
