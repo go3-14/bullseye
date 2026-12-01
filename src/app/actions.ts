@@ -125,7 +125,7 @@ export async function searchPlayers(input: {
   const { data: found, error } = await db
     .from("players")
     .select("id, canonical_name")
-    .ilike("canonical_name", `%${q}%`)
+    .ilike("search_text", `%${q}%`)
     .order("canonical_name")
     .limit(40);
   if (error) return dbError(error);
