@@ -9,7 +9,9 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "ingest": "tsx scripts/ingest.ts"
+    "ingest": "tsx scripts/ingest.ts",
+    "scrape": "tsx scripts/scrape.ts",
+    "load": "tsx scripts/load.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

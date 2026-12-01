@@ -1,0 +1,5 @@
+# Extra players to scrape, mainly older players who are not in Cricsheet.
+# Format: cricinfo_id,name
+# Find the id in the player page URL, e.g. espncricinfo.com/cricketers/virat-kohli-253802
+# (the number at the end). One player per line. Lines starting with # are ignored.
+cricinfo_id,name

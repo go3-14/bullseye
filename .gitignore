@@ -11,3 +11,6 @@ coverage/
 .vercel/
 supabase/.temp/
 *.tsbuildinfo
+data/scraped/
+data/cache/
+data/probe/
