@@ -20,6 +20,8 @@ export interface PlayerTotals {
   name: string;
   runs: FormatTotals;
   wickets: FormatTotals;
+  /** Matches in which the player was in the playing XI (per Cricsheet). */
+  matches: FormatTotals;
 }
 
 export interface AggregateResult {
@@ -43,6 +45,8 @@ export interface CricsheetMatch {
     match_type?: string;
     team_type?: string;
     dates?: string[];
+    /** Team name -> players who took the field. Excludes umpires and referees. */
+    players?: Record<string, string[]>;
     registry?: { people?: Record<string, string> };
   };
   innings?: {
@@ -104,14 +108,19 @@ export function addMatch(
     if (!id) return null;
     let p = agg.players.get(id);
     if (!p) {
-      p = { externalId: id, name, runs: emptyTotals(), wickets: emptyTotals() };
+      p = { externalId: id, name, runs: emptyTotals(), wickets: emptyTotals(), matches: emptyTotals() };
       agg.players.set(id, p);
     }
     return p;
   };
 
-  // Register everyone who played, even with no runs or wickets.
-  for (const name of Object.keys(people)) ensure(name);
+  // Register everyone who took the field, even with no runs or wickets. The
+  // registry also lists umpires and referees, so it is not used for this.
+  const squad = new Set(Object.values(info.players ?? {}).flat());
+  for (const name of squad) {
+    const p = ensure(name);
+    if (p) p.matches[format] += 1;
+  }
 
   for (const innings of match.innings ?? []) {
     // Super overs are not part of official career figures.

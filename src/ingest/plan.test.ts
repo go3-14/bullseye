@@ -7,6 +7,7 @@ const player = (id: string, runs: [number, number, number], wk: [number, number,
   name: id,
   runs: { test: runs[0], odi: runs[1], t20i: runs[2] },
   wickets: { test: wk[0], odi: wk[1], t20i: wk[2] },
+  matches: { test: 0, odi: 0, t20i: 0 },
 });
 
 describe("planSnapshots", () => {

@@ -15,7 +15,8 @@ function match(
       match_type: "ODI",
       team_type: "international",
       dates: ["2024-01-01", "2024-01-02"],
-      registry: { people },
+      registry: { people: { ...people, "An Umpire": "dddd0004" } },
+      players: { "Team A": ["Batter One", "Fielder"], "Team B": ["Bowler One"] },
       ...over,
     },
     innings: [{ overs: [{ deliveries: deliveries as never }], ...extra }],
@@ -79,6 +80,12 @@ describe("aggregateMatches", () => {
   it("can include women's matches", () => {
     const res = aggregateMatches([match({ gender: "female" }, [ball(5)])], { genders: ["male", "female"] });
     expect(res.players.get("aaaa0001")!.runs.odi).toBe(5);
+  });
+
+  it("registers only players who took the field, not umpires, and counts matches", () => {
+    const res = aggregateMatches([match({}, [ball(1)]), match({ match_type: "Test" }, [ball(1)])]);
+    expect(res.players.has("dddd0004")).toBe(false);
+    expect(res.players.get("aaaa0001")!.matches).toEqual({ test: 1, odi: 1, t20i: 0 });
   });
 
   it("registers players with no runs or wickets and tracks cutoff date", () => {
