@@ -1,0 +1,1274 @@
+{
+ "checked": "2026-12-01",
+ "method": "Web search results (Wikipedia, ICC Hall of Fame, ESPNcricinfo, CricketArchive, cricket.com and other stat sites), figures accepted when stated clearly; null = not verified (sources missing or conflicting). Arrays are [Test, ODI, T20I].",
+ "players": {
+  "Sachin Tendulkar": {
+   "runs": [
+    15921,
+    18426,
+    10
+   ],
+   "wickets": [
+    46,
+    154,
+    1
+   ],
+   "sources": [
+    "https://www.crictracker.com/stats-463-stats-sachin-tendulkars-international-career/7",
+    "https://scroll.in/field/993193/scroll_in"
+   ],
+   "note": "ICC total 201 wickets; T20I wicket from the 1-wicket gap"
+  },
+  "Ricky Ponting": {
+   "runs": [
+    13378,
+    13704,
+    401
+   ],
+   "wickets": [
+    5,
+    3,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ricky_Ponting",
+    "https://www.cricketguru.com/cricket-players/ricky_ponting/details"
+   ],
+   "note": "wickets from secondary stat sites"
+  },
+  "Kumar Sangakkara": {
+   "runs": [
+    12400,
+    14234,
+    1382
+   ],
+   "wickets": null,
+   "sources": [
+    "https://www.espncricinfo.com/ci/engine/player/50710.html",
+    "https://www.wikipedia.org/wiki/Sangakkara"
+   ],
+   "note": "wickets not checked"
+  },
+  "Jacques Kallis": {
+   "runs": [
+    13289,
+    11579,
+    666
+   ],
+   "wickets": [
+    292,
+    273,
+    12
+   ],
+   "sources": [
+    "https://www.icc-cricket.com/hall-of-fame/hall-of-famers/hall-of-famer-jackques-kallis",
+    "https://en.wikipedia.org/wiki/Jacques_Kallis"
+   ],
+   "note": "ICC: 25,534 runs, 577 wickets"
+  },
+  "Rahul Dravid": {
+   "runs": [
+    13288,
+    10889,
+    31
+   ],
+   "wickets": [
+    1,
+    4,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Rahul_Dravid",
+    "https://cricket.com/players/rahul-sharad-dravid-1004/career-stats"
+   ]
+  },
+  "Brian Lara": {
+   "runs": [
+    11953,
+    10405,
+    0
+   ],
+   "wickets": [
+    0,
+    4,
+    0
+   ],
+   "sources": [
+    "https://cricketarchive.com/Players/1/1981/1981.html",
+    "https://en.wikipedia.org/wiki/Brian_Lara"
+   ]
+  },
+  "Mahela Jayawardene": {
+   "runs": [
+    11814,
+    12650,
+    1493
+   ],
+   "wickets": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mahela_Jayawardene",
+    "https://www.icc-cricket.com/news/mahela-jayawardena-run-scoring-marvel-and-world-cup-star"
+   ],
+   "note": "wickets incomplete in sources"
+  },
+  "Shivnarine Chanderpaul": {
+   "runs": [
+    11867,
+    8778,
+    343
+   ],
+   "wickets": [
+    9,
+    14,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Shivnarine_Chanderpaul",
+    "https://cricketarchive.com/Players/2/2119/2119.html"
+   ]
+  },
+  "Allan Border": {
+   "runs": [
+    11174,
+    6524,
+    0
+   ],
+   "wickets": [
+    39,
+    73,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Allan_Border",
+    "https://www.icc-cricket.com/hall-of-fame/hall-of-famers/hall-of-famer-allan-border"
+   ]
+  },
+  "Steve Waugh": {
+   "runs": [
+    10927,
+    7569,
+    0
+   ],
+   "wickets": [
+    92,
+    195,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Steve_Waugh",
+    "https://cricketarchive.com/Archive/Players/1/1794/1794.html"
+   ]
+  },
+  "Sunil Gavaskar": {
+   "runs": [
+    10122,
+    3092,
+    0
+   ],
+   "wickets": [
+    1,
+    1,
+    0
+   ],
+   "sources": [
+    "https://cricketarchive.com/Archive/Players/1/1378/1378.html",
+    "https://www.icc-cricket.com/hall-of-fame/hall-of-famers/hall-of-famer-sunil-gavaskar"
+   ]
+  },
+  "Younis Khan": {
+   "runs": [
+    10099,
+    7249,
+    442
+   ],
+   "wickets": [
+    9,
+    3,
+    3
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Younis_Khan",
+    "https://www.crictracker.com/younis-khans-international-career-numbers"
+   ]
+  },
+  "Alastair Cook": {
+   "runs": [
+    12472,
+    3204,
+    61
+   ],
+   "wickets": [
+    1,
+    0,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Alastair_Cook",
+    "https://www.newsbytesapp.com/news/sports/alastair-cook/stats"
+   ]
+  },
+  "MS Dhoni": {
+   "runs": [
+    4876,
+    10773,
+    1617
+   ],
+   "wickets": [
+    0,
+    1,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/MS_Dhoni",
+    "https://www.crictracker.com/ms-dhonis-international-career-in-numbers"
+   ],
+   "note": "1 ODI wicket per Wikipedia; one source shows none"
+  },
+  "Sourav Ganguly": {
+   "runs": [
+    7212,
+    11363,
+    0
+   ],
+   "wickets": [
+    32,
+    100,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sourav_Ganguly",
+    "https://crickettimes.com/player/47450/sourav-ganguly"
+   ]
+  },
+  "Virender Sehwag": {
+   "runs": [
+    8586,
+    8273,
+    394
+   ],
+   "wickets": [
+    40,
+    96,
+    0
+   ],
+   "sources": [
+    "https://www.crictracker.com/decoding-the-numbers-of-virender-sehwags-cricketing-career",
+    "https://cricketarchive.com/Players/7/7744/7744.html"
+   ]
+  },
+  "VVS Laxman": {
+   "runs": [
+    8781,
+    2338,
+    0
+   ],
+   "wickets": [
+    2,
+    0,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/VVS_Laxman",
+    "https://www.cricketarchive.co.uk/Archive/Players/3/3314/3314.html"
+   ]
+  },
+  "Gautam Gambhir": {
+   "runs": [
+    4154,
+    5238,
+    932
+   ],
+   "wickets": [
+    0,
+    0,
+    0
+   ],
+   "sources": [
+    "https://www.cricket.com/players/gautam-gambhir-3478/career-stats",
+    "https://en.wikipedia.org/wiki/Gautam_Gambhir"
+   ]
+  },
+  "Shikhar Dhawan": {
+   "runs": [
+    2315,
+    6793,
+    1759
+   ],
+   "wickets": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Shikhar_Dhawan",
+    "https://www.crictracker.com/cricket-stats-mania/shikhar-dhawans-career-in-numbers"
+   ],
+   "note": "wickets not found"
+  },
+  "David Warner": {
+   "runs": [
+    8786,
+    6932,
+    3277
+   ],
+   "wickets": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/David_Warner_(cricketer)",
+    "https://www.thequint.com/sports/cricket/david-warner-international-career-comes-to-end-australia-eliminated-t20-world-cup-2024"
+   ],
+   "note": "wickets not found"
+  },
+  "AB de Villiers": {
+   "runs": [
+    8765,
+    9577,
+    1672
+   ],
+   "wickets": [
+    2,
+    7,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/AB_de_Villiers",
+    "https://www.cricketcountry.com/articles/ab-de-villiers-a-career-in-numbers-715291"
+   ]
+  },
+  "Hashim Amla": {
+   "runs": [
+    9282,
+    8113,
+    1277
+   ],
+   "wickets": [
+    0,
+    0,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Hashim_Amla",
+    "https://www.cricket.com/players/hashim-amla-3667/career-stats"
+   ]
+  },
+  "Chris Gayle": {
+   "runs": [
+    7214,
+    10480,
+    1899
+   ],
+   "wickets": [
+    73,
+    167,
+    20
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Chris_Gayle",
+    "https://www.criczop.com/players/chris-gayle/stats"
+   ]
+  },
+  "Inzamam-ul-Haq": {
+   "runs": [
+    8830,
+    11739,
+    0
+   ],
+   "wickets": [
+    0,
+    3,
+    0
+   ],
+   "sources": [
+    "https://www.espncricinfo.com/player/inzamam-ul-haq-40570",
+    "https://cricket.com/players/inzamam-ul-haq-1567"
+   ],
+   "note": "Test runs 8,830 (Cricinfo); Wikipedia list page says 8,820"
+  },
+  "Javed Miandad": {
+   "runs": [
+    8832,
+    7381,
+    0
+   ],
+   "wickets": null,
+   "sources": [
+    "https://www.cricketarchive.com/Players/1/1504/1504.html",
+    "https://www.icc-cricket.com/hall-of-fame/hall-of-famers/hall-of-famer-javed-miandad"
+   ],
+   "note": "wickets: sources conflict"
+  },
+  "Viv Richards": {
+   "runs": [
+    8540,
+    6721,
+    0
+   ],
+   "wickets": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Viv_Richards",
+    "https://cricketarchive.com/Archive/Players/1/1435/1435.html"
+   ],
+   "note": "ODI wickets not found"
+  },
+  "Don Bradman": {
+   "runs": [
+    6996,
+    0,
+    0
+   ],
+   "wickets": [
+    2,
+    0,
+    0
+   ],
+   "sources": [
+    "https://www.icc-cricket.com/hall-of-fame/hall-of-famers/hall-of-famer-donald-bradman",
+    "https://wisden.com/players/don-bradman-644"
+   ]
+  },
+  "Kevin Pietersen": {
+   "runs": [
+    8181,
+    4440,
+    1176
+   ],
+   "wickets": [
+    10,
+    7,
+    1
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kevin_Pietersen",
+    "https://www.cricket.com/players/kevin-pietersen-3665"
+   ]
+  },
+  "Ian Bell": {
+   "runs": [
+    7727,
+    5416,
+    188
+   ],
+   "wickets": [
+    1,
+    6,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ian_Bell",
+    "https://cricketarchive.com/Archive/Players/7/7784/7784.html"
+   ],
+   "note": "ODI runs corrected from 3,544"
+  },
+  "Eoin Morgan": {
+   "runs": [
+    700,
+    7701,
+    2458
+   ],
+   "wickets": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Eoin_Morgan",
+    "https://www.irishtimes.com/sport/2022/06/28/irishman-and-england-captain-eoin-morgan-retires-from-international-cricket/"
+   ],
+   "note": "ODI runs include 744 for Ireland"
+  },
+  "Shahid Afridi": {
+   "runs": [
+    1716,
+    8064,
+    1416
+   ],
+   "wickets": [
+    48,
+    395,
+    98
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Shahid_Afridi",
+    "https://www.cricket.com/players/shahid-afridi-2688"
+   ],
+   "note": "T20I 1,416 runs / 98 wickets (one source 1,405 / 97)"
+  },
+  "Misbah-ul-Haq": {
+   "runs": [
+    5222,
+    5122,
+    788
+   ],
+   "wickets": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Misbah-ul-Haq",
+    "https://www.cricket.com/players/misbah-ul-haq-2068"
+   ],
+   "note": "wickets not checked"
+  },
+  "Michael Clarke": {
+   "runs": [
+    8643,
+    7981,
+    488
+   ],
+   "wickets": [
+    31,
+    57,
+    6
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Michael_Clarke_(cricketer)",
+    "https://www.cricket.com.au/players/CA:1601/michael-clarke"
+   ]
+  },
+  "Matthew Hayden": {
+   "runs": [
+    8625,
+    6133,
+    308
+   ],
+   "wickets": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Matthew_Hayden",
+    "https://www.espncricinfo.com/player/matthew-hayden-5616"
+   ],
+   "note": "wickets not checked"
+  },
+  "Adam Gilchrist": {
+   "runs": [
+    5570,
+    9619,
+    272
+   ],
+   "wickets": null,
+   "sources": [
+    "https://www.cricket.com.au/players/CA:1630/adam-gilchrist",
+    "https://en.wikipedia.org/wiki/Adam_Gilchrist"
+   ],
+   "note": "wickets not checked"
+  },
+  "Michael Hussey": {
+   "runs": [
+    6235,
+    5442,
+    721
+   ],
+   "wickets": [
+    7,
+    2,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Michael_Hussey",
+    "https://crickettimes.com/player/898/michael-hussey"
+   ]
+  },
+  "Graeme Smith": {
+   "runs": [
+    9265,
+    6989,
+    982
+   ],
+   "wickets": [
+    8,
+    18,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Graeme_Smith",
+    "https://www.cricket.com/players/graeme-smith-2805"
+   ]
+  },
+  "Ross Taylor": {
+   "runs": [
+    7683,
+    8607,
+    1954
+   ],
+   "wickets": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ross_Taylor",
+    "https://www.cricket.com.au/players/CA:1371/ross-taylor"
+   ],
+   "note": "T20I includes his 2025 Samoa matches; may grow"
+  },
+  "Brendon McCullum": {
+   "runs": [
+    6453,
+    6083,
+    2140
+   ],
+   "wickets": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Brendon_McCullum",
+    "https://www.geosuper.tv/profile/brendon-mccullum"
+   ],
+   "note": "wickets not checked"
+  },
+  "Mohammad Azharuddin": {
+   "runs": [
+    6215,
+    9378,
+    0
+   ],
+   "wickets": [
+    0,
+    12,
+    0
+   ],
+   "sources": [
+    "https://cricketarchive.com/Archive/Players/1/1773/1773.html",
+    "https://www.cricket.com/players/mohammad-azharuddin-487"
+   ]
+  },
+  "Mark Waugh": {
+   "runs": [
+    8029,
+    8500,
+    0
+   ],
+   "wickets": [
+    59,
+    85,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mark_Waugh",
+    "https://cricketarchive.com/Archive/Players/1/1984/1984.html"
+   ]
+  },
+  "Ian Botham": {
+   "runs": [
+    5200,
+    2113,
+    0
+   ],
+   "wickets": [
+    383,
+    145,
+    0
+   ],
+   "sources": [
+    "https://www.icc-cricket.com/hall-of-fame/hall-of-famers/hall-of-famer-ian-botham",
+    "https://cricketarchive.com/Players/1/1529/1529.html"
+   ]
+  },
+  "Graham Gooch": {
+   "runs": [
+    8900,
+    4290,
+    0
+   ],
+   "wickets": [
+    23,
+    36,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Graham_Gooch",
+    "https://www.cricket.com/players/graham-gooch-98"
+   ]
+  },
+  "Mike Atherton": {
+   "runs": [
+    7728,
+    1791,
+    0
+   ],
+   "wickets": [
+    2,
+    0,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Michael_Atherton",
+    "https://cricketarchive.com/Archive/Players/1/1927/1927.html"
+   ],
+   "note": "ODI runs corrected from 4,541"
+  },
+  "Kapil Dev": {
+   "runs": [
+    5248,
+    3783,
+    0
+   ],
+   "wickets": [
+    434,
+    253,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kapil_Dev",
+    "https://www.icc-cricket.com/hall-of-fame/hall-of-famers/hall-of-famer-kapil-dev"
+   ]
+  },
+  "Wasim Akram": {
+   "runs": [
+    2898,
+    3717,
+    0
+   ],
+   "wickets": [
+    414,
+    502,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Wasim_Akram",
+    "https://pcb.com.pk/wasim-akram.html"
+   ]
+  },
+  "Imran Khan": {
+   "runs": [
+    3807,
+    3709,
+    0
+   ],
+   "wickets": [
+    362,
+    182,
+    0
+   ],
+   "sources": [
+    "https://www.icc-cricket.com/hall-of-fame/hall-of-famers/hall-of-famer-imran-khan",
+    "https://www.bradman.org.au/the-greats-of-the-game/details/imran-khan/"
+   ]
+  },
+  "Shane Warne": {
+   "runs": [
+    3154,
+    1018,
+    0
+   ],
+   "wickets": [
+    708,
+    293,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Shane_Warne",
+    "https://www.cricket.com.au/news/3276159/shane-warnes-career-by-the-numbers"
+   ],
+   "note": "ODI runs corrected from 194"
+  },
+  "Muttiah Muralitharan": {
+   "runs": [
+    1261,
+    674,
+    1
+   ],
+   "wickets": [
+    800,
+    534,
+    13
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Muttiah_Muralitharan",
+    "https://www.cricket.com/players/muttiah-muralitharan-2159"
+   ]
+  },
+  "Anil Kumble": {
+   "runs": null,
+   "wickets": [
+    619,
+    337,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Anil_Kumble",
+    "https://www.crictracker.com/anil-kumble-the-jumbo-cricket-career-in-numbers"
+   ],
+   "note": "runs not found"
+  },
+  "Glenn McGrath": {
+   "runs": [
+    641,
+    115,
+    5
+   ],
+   "wickets": [
+    563,
+    381,
+    5
+   ],
+   "sources": [
+    "https://www.britannica.com/biography/Glenn-Donald-McGrath",
+    "https://www.mykhel.com/cricket/players/glenn-mcgrath-o549/"
+   ],
+   "note": "T20I wickets corrected from 0"
+  },
+  "Waqar Younis": {
+   "runs": [
+    1010,
+    969,
+    0
+   ],
+   "wickets": [
+    373,
+    416,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Waqar_Younis",
+    "https://www.cricket.com/players/waqar-younis-3134/career-stats"
+   ],
+   "note": "ODI runs 969 (Wikipedia; CricketArchive 959)"
+  },
+  "Brett Lee": {
+   "runs": [
+    1451,
+    1176,
+    101
+   ],
+   "wickets": [
+    310,
+    380,
+    28
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Brett_Lee",
+    "https://www.cricket.com.au/players/CA:1641/brett-lee"
+   ]
+  },
+  "Dale Steyn": {
+   "runs": null,
+   "wickets": [
+    439,
+    196,
+    64
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Dale_Steyn",
+    "https://cricketarchive.com/Players/61/61252/61252.html"
+   ],
+   "note": "T20I runs unconfirmed"
+  },
+  "James Anderson": {
+   "runs": [
+    1353,
+    273,
+    1
+   ],
+   "wickets": [
+    704,
+    269,
+    18
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/James_Anderson_(cricketer)",
+    "https://www.cricket.com.au/players/CA:202/james-anderson"
+   ]
+  },
+  "Stuart Broad": {
+   "runs": [
+    3662,
+    529,
+    118
+   ],
+   "wickets": [
+    604,
+    178,
+    65
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Stuart_Broad",
+    "https://www.cricket.com.au/players/CA:201/stuart-broad"
+   ]
+  },
+  "Harbhajan Singh": {
+   "runs": [
+    2224,
+    1237,
+    108
+   ],
+   "wickets": [
+    417,
+    269,
+    25
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Harbhajan_Singh",
+    "https://cricket.com/players/1367/harbhajan-singh/career-stats"
+   ]
+  },
+  "Zaheer Khan": {
+   "runs": [
+    1231,
+    792,
+    13
+   ],
+   "wickets": [
+    311,
+    282,
+    17
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Zaheer_Khan",
+    "https://cricket.com/players/zaheer-khan-1717"
+   ]
+  },
+  "Shaun Pollock": {
+   "runs": [
+    3781,
+    3519,
+    86
+   ],
+   "wickets": [
+    421,
+    393,
+    15
+   ],
+   "sources": [
+    "https://www.icc-cricket.com/news/shaun-pollock-wicket-taking-phenom-and-batting-maestro",
+    "https://en.wikipedia.org/wiki/Shaun_Pollock"
+   ],
+   "note": "T20I wickets corrected from 12"
+  },
+  "Chaminda Vaas": {
+   "runs": [
+    3089,
+    2025,
+    33
+   ],
+   "wickets": [
+    355,
+    400,
+    6
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Chaminda_Vaas",
+    "https://www.cricket.com/players/chaminda-vaas-3052"
+   ],
+   "note": "T20I wickets corrected from 2"
+  },
+  "Courtney Walsh": {
+   "runs": [
+    936,
+    321,
+    0
+   ],
+   "wickets": [
+    519,
+    227,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Courtney_Walsh",
+    "https://www.cricket.com/players/courtney-walsh-3127"
+   ]
+  },
+  "Curtly Ambrose": {
+   "runs": [
+    1439,
+    639,
+    0
+   ],
+   "wickets": [
+    405,
+    225,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Curtly_Ambrose",
+    "https://cricketarchive.com/Archive/Players/1/1883/1883.html"
+   ]
+  },
+  "Allan Donald": {
+   "runs": [
+    652,
+    95,
+    0
+   ],
+   "wickets": [
+    330,
+    272,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Allan_Donald",
+    "https://cricketarchive.com/Archive/Players/2/2010/2010.html"
+   ]
+  },
+  "Shoaib Akhtar": {
+   "runs": [
+    544,
+    394,
+    21
+   ],
+   "wickets": [
+    178,
+    247,
+    19
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Shoaib_Akhtar",
+    "https://www.newsbytesapp.com/news/sports/shoaib-akhtar/stats"
+   ]
+  },
+  "Richard Hadlee": {
+   "runs": [
+    3124,
+    1751,
+    0
+   ],
+   "wickets": [
+    431,
+    158,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Richard_Hadlee",
+    "https://www.cricket.com/players/richard-hadlee-1338"
+   ]
+  },
+  "Dennis Lillee": {
+   "runs": [
+    905,
+    240,
+    0
+   ],
+   "wickets": [
+    355,
+    103,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Dennis_Lillee",
+    "https://www.bradman.org.au/the-greats-of-the-game/details/dennis-lillee/"
+   ]
+  },
+  "Ravichandran Ashwin": {
+   "runs": [
+    3503,
+    707,
+    184
+   ],
+   "wickets": [
+    537,
+    156,
+    72
+   ],
+   "sources": [
+    "https://www.icc-cricket.com/news/retirement-shock-as-india-all-rounder-calls-time-on-international-career",
+    "https://www.sportskeeda.com/cricket/news-r-ashwin-announces-retirement-international-cricket-bgt-2024-25-3rd-test"
+   ],
+   "note": "ODI/T20I runs from one source"
+  },
+  "Lasith Malinga": {
+   "runs": [
+    275,
+    567,
+    136
+   ],
+   "wickets": [
+    101,
+    338,
+    107
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Lasith_Malinga",
+    "https://www.crictracker.com/lasith-malingas-cricket-career-in-numbers"
+   ]
+  },
+  "Saeed Ajmal": {
+   "runs": [
+    451,
+    324,
+    91
+   ],
+   "wickets": [
+    178,
+    184,
+    85
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Saeed_Ajmal",
+    "https://crickettimes.com/player/37430/saeed-ajmal"
+   ]
+  },
+  "Daniel Vettori": {
+   "runs": [
+    4531,
+    2253,
+    205
+   ],
+   "wickets": [
+    362,
+    305,
+    38
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Daniel_Vettori",
+    "https://www.icc-cricket.com/hall-of-fame/hall-of-famers/hall-of-famer-daniel-vettori"
+   ],
+   "note": "T20I wickets from one source, consistent with ICC's 700+ total"
+  },
+  "Rangana Herath": {
+   "runs": [
+    1699,
+    140,
+    8
+   ],
+   "wickets": [
+    433,
+    74,
+    18
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Rangana_Herath",
+    "https://cricketarchive.co.uk/Archive/Players/8/8408/8408.html"
+   ],
+   "note": "T20I wickets corrected from 11"
+  },
+  "Graeme Swann": {
+   "runs": [
+    1370,
+    500,
+    104
+   ],
+   "wickets": [
+    255,
+    104,
+    51
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Graeme_Swann",
+    "https://www.cricket.com.au/players/CA:1576/graeme-swann"
+   ]
+  },
+  "Imran Tahir": {
+   "runs": [
+    130,
+    157,
+    19
+   ],
+   "wickets": [
+    57,
+    173,
+    63
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Imran_Tahir",
+    "https://www.cricket.com.au/players/CA:676/imran-tahir"
+   ]
+  },
+  "Saqlain Mushtaq": {
+   "runs": [
+    927,
+    711,
+    0
+   ],
+   "wickets": [
+    208,
+    288,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Saqlain_Mushtaq",
+    "https://cricketarchive.com/Archive/Players/2/2220/2220.html"
+   ]
+  },
+  "Javagal Srinath": {
+   "runs": [
+    1009,
+    883,
+    0
+   ],
+   "wickets": [
+    236,
+    315,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Javagal_Srinath",
+    "https://cricketarchive.com/Archive/Players/1/1996/1996.html"
+   ]
+  },
+  "Ajit Agarkar": {
+   "runs": [
+    571,
+    1269,
+    15
+   ],
+   "wickets": [
+    58,
+    288,
+    3
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ajit_Agarkar",
+    "https://cricketarchive.com/Archive/Players/7/7111/7111.html"
+   ]
+  },
+  "Irfan Pathan": {
+   "runs": [
+    1105,
+    1544,
+    172
+   ],
+   "wickets": [
+    100,
+    173,
+    28
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Irfan_Pathan",
+    "https://cricket.com/players/3531/irfan-pathan/career-stats"
+   ]
+  },
+  "Jason Gillespie": {
+   "runs": null,
+   "wickets": [
+    259,
+    142,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Jason_Gillespie",
+    "https://www.cricketarchive.com/Archive/Players/2/2285/2285.html"
+   ],
+   "note": "ODI runs conflict (201 vs 289)"
+  },
+  "Chris Cairns": {
+   "runs": [
+    3320,
+    4950,
+    3
+   ],
+   "wickets": [
+    218,
+    201,
+    1
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Chris_Cairns",
+    "https://cricketarchive.com/Archive/Players/1/1938/1938.html"
+   ],
+   "note": "T20I wickets corrected from 0"
+  },
+  "Bob Willis": {
+   "runs": [
+    840,
+    83,
+    0
+   ],
+   "wickets": [
+    325,
+    80,
+    0
+   ],
+   "sources": [
+    "https://cricketarchive.co.uk/Archive/Players/1/1366/1366.html",
+    "https://icc-cricket.com/hall-of-fame/hall-of-famers/hall-of-famer-bob-willis"
+   ]
+  },
+  "Abdul Qadir": {
+   "runs": [
+    1029,
+    641,
+    0
+   ],
+   "wickets": [
+    236,
+    132,
+    0
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Abdul_Qadir_(cricketer)",
+    "https://www.crictracker.com/abdul-qadirs-cricket-career-in-numbers"
+   ]
+  }
+ }
+}
