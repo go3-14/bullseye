@@ -98,7 +98,7 @@ const LEGENDS: [string, Parts | null, Parts | null, string | null][] = [
   ["Chaminda Vaas", null, [355, 400, 2], "WPUJC Vaas"],
   ["Courtney Walsh", null, [519, 227, 0], null],
   ["Curtly Ambrose", null, [405, 225, 0], null],
-  ["Allan Donald", null, [330, 272, 0], null],
+  ["Allan Donald", null, [330, 272, 0], "AA Donald"],
   ["Shoaib Akhtar", null, [178, 247, 19], "Shoaib Akhtar"],
   ["Richard Hadlee", null, [431, 158, 0], null],
   ["Dennis Lillee", null, [355, 103, 0], null],
@@ -139,7 +139,7 @@ function loadNames(file: string): { players: NameMap; titles: Record<string, str
 
 /** Wikipedia per-country list figures from `npm run fetch:lists` (data/wiki-lists/players.json). */
 interface WikiFig { matches: number; runs: number; wickets: number }
-interface WikiEntry { name: string; countries: string[]; test?: WikiFig; odi?: WikiFig; t20i?: WikiFig }
+interface WikiEntry { name: string; countries: string[]; last?: number; test?: WikiFig; odi?: WikiFig; t20i?: WikiFig }
 function loadWikiLists(file: string): { fetched: string; players: Record<string, WikiEntry> } {
   if (!existsSync(file)) return { fetched: "", players: {} };
   return JSON.parse(readFileSync(file, "utf8")) as { fetched: string; players: Record<string, WikiEntry> };
@@ -251,7 +251,9 @@ async function main() {
       replaced.add(cs.externalId);
     }
     const n = namesOf(cs?.externalId, name);
-    const le = listEntry(n?.wiki);
+    // Legends link to their list entry by article title, or else by exactly one list title with their name.
+    const byLegendName = Object.keys(lists.players).filter((t) => !usedTitles.has(t) && cleanLabel(t) === name);
+    const le = listEntry(n?.wiki) ?? (byLegendName.length === 1 ? listEntry(byLegendName[0]) : undefined);
     const v = cs ? verified.get(cs.externalId) : undefined;
     if (v) used++;
     const c = checked.players[name];
@@ -290,7 +292,13 @@ async function main() {
     if (usedTitles.has(title)) continue;
     const base = title.startsWith("~") ? le.name : cleanLabel(title) ?? le.name;
     const idx = unmatchedByName.get(base.toLowerCase());
-    if (idx !== undefined && idx >= 0) {
+    // Only treat as the same person if the list player was active in the ball-by-ball era (2001 on)
+    // and has played every format the ball-by-ball data has, so namesakes from earlier eras stay apart.
+    const o0 = idx !== undefined && idx >= 0 ? outs[idx] : undefined;
+    const fmts = [le.test, le.odi, le.t20i];
+    const consistent = !!o0 && (le.last ?? 0) >= 2001 &&
+      [0, 1, 2].every((i) => ((o0.ballR?.[i] ?? 0) === 0 && (o0.ballW?.[i] ?? 0) === 0) || !!fmts[i]);
+    if (idx !== undefined && idx >= 0 && consistent) {
       // Same name as exactly one unmatched Cricsheet player: the same person (link titles can differ from Wikidata's).
       const o = outs[idx]!;
       const comp = o.csId ? composite.get(o.csId) : undefined;
