@@ -158,7 +158,7 @@ function nextOpenAfter(g, r, pid) {
   for (let k = 1; k <= r.order.length; k++) { const q = r.order[(i + k) % r.order.length]; if (slots(r, q).length < g.n) return q; }
   return null;
 }
-const SRC_LABEL = { c: p => "Cricinfo" + (p.asof ? ", " + p.asof : ""), a: () => "≈ Cricsheet", m: () => "from memory" };
+const SRC_LABEL = { c: p => "Cricinfo" + (p.asof ? ", " + p.asof : ""), v: p => "checked" + (p.asof ? " " + p.asof : ""), a: () => "≈ Cricsheet", m: () => "from memory" };
 const pickValue = p => p.fix != null ? p.fix : p.total;
 function results(g, r) {
   const rows = r.order.map(pid => {
@@ -413,7 +413,7 @@ function screenGame() {
   if (past.length) out.push(h("h2", { style: "margin-top:1.2rem" }, "Earlier rounds"), past.map(x => resultCard(g, x, false)));
   out.push(h("p", { class: "muted small" },
     "Each total shows where it came from. Cricinfo figures are as of the date shown. Totals marked ≈ come from Cricsheet ball-by-ball data" + (DB.cutoff ? " up to " + DB.cutoff : "") +
-    " and can be short, especially for older careers. \u201cFrom memory\u201d means final career figures typed by hand for retired greats. Tap Fix to correct any total."));
+    " and can be short, especially for older careers. \u201cChecked\u201d means a retired great's final career figures were checked against published sources. Tap Fix to correct any total."));
   return out;
 }
 
