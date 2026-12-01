@@ -5,10 +5,10 @@ PostgreSQL via Supabase. The executable version is in `supabase/migrations/0001_
 ## Tables
 
 ### players
-`id`, `canonical_name`, `aliases text[]`, `country`, `active`, `external_id` (Cricsheet person ID, unique).
+`id`, `canonical_name`, `aliases text[]`, `country`, `active`, `external_id` (Cricsheet person ID, unique), `cricinfo_id` (unique), `search_text` (lowercased full name plus aliases, searched by the app).
 
 ### stat_snapshots
-Immutable. `id`, `player_id`, `stat_type` (`runs` | `wickets`), `test_value`, `odi_value`, `t20i_value`, `total_value` (generated = sum), `source` (`cricsheet` | `manual` | `provider`), `is_manual`, `retrieved_at`, `cutoff_date`.
+Immutable. `id`, `player_id`, `stat_type` (`runs` | `wickets`), `test_value`, `odi_value`, `t20i_value`, `total_value` (generated = sum), `source` (`cricsheet` | `manual` | `provider` | `cricinfo`), `is_manual`, `retrieved_at`, `cutoff_date`.
 
 ### participants
 `id`, `display_name`, `created_at`.
@@ -38,6 +38,8 @@ Key constraints:
 
 ### scores
 `round_id`, `participant_id`, `selection_id`, `abs_difference`, `placement`, `points`. PK `(round_id, selection_id)`.
+
+The `latest_stat_snapshots` view returns the newest snapshot per player and statistic and excludes `cricsheet` rows, because Cricsheet totals are incomplete for older careers.
 
 ## Derived status
 

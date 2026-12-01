@@ -14,7 +14,7 @@ There is no official, free, public ICC or ESPNcricinfo API for career statistics
 
 Coverage and limits of paid or freemium providers were not verified in depth and must be checked on each provider's site before adoption.
 
-## Chosen approach
+## Original approach (superseded, see "Current approach" below)
 
 1. **Primary:** ingest Cricsheet international matches and compute per-format career runs and wickets per player.
 2. **Fallback:** manual host override per statistic.
@@ -54,8 +54,30 @@ Pattern: careers that began before roughly the mid-2000s are materially undercou
 Consequences:
 
 - Do not present Cricsheet-derived totals as the "actual" answer without a coverage safeguard.
-- Options under consideration: (1) a paid or licensed statistics API with full career coverage, after verifying its terms and fields; (2) a hand-verified list of popular players with sourced totals, using Cricsheet only as a clearly flagged approximation; (3) restricting the pool to players whose whole career is covered, which needs a reliable way to detect that.
-- The ingestion script should not be pointed at a production database until one of these is chosen.
+- Decision: scrape ESPNcricinfo for personal, local use (see "Current approach"). Cricsheet snapshots are never offered to the game.
+
+## Current approach (decided December 2026)
+
+Career totals come from **ESPNcricinfo player profile pages**, scraped on the owner's own machine for personal use with friends. Cricsheet is kept for player identity (its `people.csv` maps players to Cricinfo ids) and as a sanity check.
+
+Flow:
+
+1. `npm run scrape` builds a player list (Cricsheet players with at least 15 internationals, mapped to Cricinfo ids, plus `data/extra-players.csv`), fetches one profile page at a time with a delay, caches the HTML, parses Test, ODI and T20I runs and wickets, and writes `data/scraped/stats.json`.
+2. `npm run load` upserts players and inserts immutable `stat_snapshots` with `source = 'cricinfo'`. Only changed totals create new rows.
+3. The app reads `latest_stat_snapshots`, which excludes `cricsheet` rows.
+
+Safeguards:
+
+- A profile is rejected unless both a batting and a bowling table were found (a missing table is never read as zero).
+- Scraped per-format totals must be at least Cricsheet's (Cricsheet is a subset of reality).
+- Anchor players with published, unchanging totals (Sangakkara, Kohli Tests and T20Is) must match exactly, otherwise the run is rejected for them.
+- The scraper stops after 5 consecutive 403 or 429 responses instead of hammering the site.
+
+Limits and responsibilities:
+
+- **The parser has not been verified against real Cricinfo pages** (the site is blocked in the development environment). Run `npm run scrape -- --probe 253802` first and adjust the parser if the output is incomplete.
+- Older players who are not in Cricsheet must be added by Cricinfo id in `data/extra-players.csv`. Automatic discovery is not built.
+- Scraping may breach the site's terms of service. This setup is intended only for private local use; do not redistribute the scraped data or expose it as a public service.
 
 ## Known caveats
 

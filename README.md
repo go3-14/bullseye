@@ -8,7 +8,8 @@ A multiplayer cricket statistics guessing game for friends. Pick a cricketer nob
 | --- | --- |
 | Scoring engine, combined-total logic | Done, unit tested |
 | Database schema and migrations | Done, constraints verified on Postgres 16 |
-| Cricsheet ingestion (runs and wickets) | Works on real data (dry run). **Totals are incomplete for older careers**, so do not load into a live game yet; see [data sources](docs/DATA_SOURCES.md). Supabase write path untested |
+| Cricinfo scraper and loader (runs and wickets) | Logic, queue, validation and DB migration tested; exercised against a local fake server. **Not yet verified against real Cricinfo pages or a live Supabase project** |
+| Cricsheet ingestion | Works on real data; identity and cross-check only, because its totals are incomplete for older careers |
 | Web UI: sessions, join by code, exclusions, picks, guesses, reveal, leaderboard | Built, compiles; not yet exercised end to end against a live Supabase project |
 | Combined-total mode UI | Logic only, no screens yet |
 | Session history screen, manual stat override UI | Not started |
@@ -29,7 +30,7 @@ Next.js 15 (App Router, TypeScript) + Supabase Postgres. All database access hap
 ## Setup
 
 1. Create a Supabase project and apply the migrations in order:
-   `supabase/migrations/0001_init.sql`, then `0002_rls_views_constraints.sql`
+   `0001_init.sql`, `0002_rls_views_constraints.sql`, then `0003_cricinfo_source.sql` (all in `supabase/migrations/`)
    (SQL editor, or `supabase db push` with the CLI).
 2. Copy `.env.example` to `.env.local` and fill in `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`.
    The service role key is a secret. Never expose it to the browser or commit it.
@@ -43,17 +44,29 @@ npm run dev
 
 ## Loading statistics
 
-```bash
-# Preview the parse without a database. Add --file to use local Cricsheet zips.
-npm run ingest -- --dry-run
+Career totals come from ESPNcricinfo, scraped on **your own machine** for private use with friends. Cricsheet alone is incomplete for older careers, so the game never uses Cricsheet totals. Scraping may breach the site's terms: keep it personal, do not redistribute the data.
 
-# Download Cricsheet Test, ODI and T20I archives and write snapshots to Supabase.
-npm run ingest
+```bash
+# 1. Check that the parser works on a real page (fetches ONE page, saves the HTML).
+npm run scrape -- --probe 253802
+
+# 2. Try a few players without writing anything.
+npm run scrape -- --ids 253802,50710,10617 --dry-run
+
+# 3. Scrape. Most-capped players first; resumable (pages are cached in data/cache).
+npm run scrape -- --limit 100
+npm run scrape
+
+# 4. Load into Supabase (needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY).
+npm run load -- --dry-run
+npm run load
 ```
 
-Each run inserts new immutable snapshots only for players whose totals changed. Sessions pin the snapshot used at pick time, so old results never change. Run it on a schedule (for example a daily GitHub Actions cron) to keep totals fresh. Cricsheet player names follow scorecards (for example `V Kohli`), so search with surnames.
-
-Counting rules: men's internationals only by default (`--women` to include), Test + ODI + T20I, super overs excluded, wickets only for dismissals credited to the bowler.
+- The parser is **not yet verified against real Cricinfo pages**. If `--probe` reports incomplete parsing, it prints a description of the page structure to adjust the parser.
+- Anchors: Sangakkara (50710) must come out at 12,400 Test, 14,234 ODI and 1,382 T20I runs. Mismatching anchor players are rejected.
+- The scraper is slow on purpose (one request at a time) and stops if the site starts refusing requests.
+- Older players who are not in Cricsheet: add their Cricinfo ids to `data/extra-players.csv`.
+- `npm run ingest` (Cricsheet) only registers players by default. Its totals are incomplete and never used by the game.
 
 ## Development
 
