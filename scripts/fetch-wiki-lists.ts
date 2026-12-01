@@ -87,9 +87,10 @@ async function main() {
 
   // Fetch (cached) and parse.
   mkdirSync(CACHE, { recursive: true });
-  const players = new Map<string, { name: string; countries: string[]; test?: Fig; odi?: Fig; t20i?: Fig }>();
+  const players = new Map<string, { name: string; countries: string[]; last: number; test?: Fig; odi?: Fig; t20i?: Fig }>();
   type Fig = { matches: number; runs: number; wickets: number };
   const pageReport: { country: string; format: Format; title: string; rows: number }[] = [];
+  const parsed: { p: (typeof pages)[number]; rows: ReturnType<typeof parseListTables> }[] = [];
   let stopped = false;
   for (const p of pages) {
     const file = `${CACHE}/${p.format}__${p.country.replace(/[^A-Za-z]+/g, "_")}.html`;
@@ -107,11 +108,39 @@ async function main() {
       await sleep(2500);
     }
     const rows = parseListTables(readFileSync(file, "utf8"));
+    parsed.push({ p, rows });
     pageReport.push({ ...p, rows: rows.length });
+  }
+
+  // Lists sometimes link a player through a redirect or another title; resolve every
+  // link to its real article so one person's formats end up together (cached).
+  const redirectFile = `${CACHE}/redirects.json`;
+  const canon: Record<string, string> = existsSync(redirectFile) ? JSON.parse(readFileSync(redirectFile, "utf8")) : {};
+  const linkTitles = [...new Set(parsed.flatMap((x) => x.rows.map((r) => r.title)).filter((t) => !t.startsWith("~") && !(t in canon)))];
+  console.log(`Resolving ${linkTitles.length} player links through redirects...`);
+  for (const part of chunk(linkTitles, 50)) {
+    if (stopped) break;
+    try {
+      const d = await api({ action: "query", titles: part.join("|"), redirects: "1" });
+      const back = new Map<string, string>(part.map((t) => [t, t]));
+      for (const n of d.query?.normalized ?? []) back.set(n.to, back.get(n.from) ?? n.from);
+      for (const t of part) canon[t] = t;
+      for (const r of d.query?.redirects ?? []) canon[back.get(r.from) ?? r.from] = r.to;
+      writeFileSync(redirectFile, JSON.stringify(canon));
+    } catch (e) {
+      if (!(e instanceof Refused)) throw e;
+      console.log("Wikipedia keeps refusing; some links stay unresolved. Run again later to finish.");
+      stopped = true;
+    }
+    await sleep(2000);
+  }
+
+  for (const { p, rows } of parsed) {
     for (const r of rows) {
       // Unlinked names are only unique within one country's list.
-      const key = r.title.startsWith("~") ? `~${p.country}:${r.name}` : r.title;
-      const e = players.get(key) ?? { name: r.name, countries: [] };
+      const key = r.title.startsWith("~") ? `~${p.country}:${r.name}` : canon[r.title] ?? r.title;
+      const e = players.get(key) ?? { name: r.name, countries: [], last: 0 };
+      e.last = Math.max(e.last, r.last);
       if (!e.countries.includes(p.country)) e.countries.push(p.country);
       const f = e[p.format] ?? { matches: 0, runs: 0, wickets: 0 };
       f.matches += r.matches; f.runs += r.runs; f.wickets += r.wickets;

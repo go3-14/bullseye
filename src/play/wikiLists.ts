@@ -15,6 +15,8 @@ export interface ListRow {
   matches: number;
   runs: number;
   wickets: number;
+  /** Year of the player's latest match in this list (0 if unknown). */
+  last: number;
 }
 
 /** "1,382" -> 1382; dashes / blanks -> 0; anything else -> null. */
@@ -78,6 +80,7 @@ export function parseListTables(html: string): ListRow[] {
     let wktCol = find(/^(wkts?|wickets|w)$/, /bowling/);
     if (wktCol < 0) wktCol = find(/^(wkts?|wickets)$/);
     const matCol = find(/^(mat|matches|m)$/);
+    const lastCol = find(/^last$/);
     if (nameCol < 0 || (runsCol < 0 && wktCol < 0)) return;
 
     for (let r = firstBody; r < g.length; r++) {
@@ -93,7 +96,8 @@ export function parseListTables(html: string): ListRow[] {
       const num = (c: number) => (c >= 0 && row[c] ? parseListNumber(row[c]!.text) : 0);
       const runs = num(runsCol), wickets = num(wktCol), matches = num(matCol);
       if (runs === null || wickets === null) continue; // malformed row: skip rather than guess
-      out.push({ title, name: (linked && link.text().trim()) || plain, matches: matches ?? 0, runs, wickets });
+      const lastYear = lastCol >= 0 && row[lastCol] ? Number((row[lastCol]!.text.match(/\d{4}/) ?? ["0"])[0]) : 0;
+      out.push({ title, name: (linked && link.text().trim()) || plain, matches: matches ?? 0, runs, wickets, last: lastYear });
     }
   });
   return out;

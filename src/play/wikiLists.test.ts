@@ -24,16 +24,16 @@ const TABLE = `
 describe("parseListTables", () => {
   it("reads batting runs and bowling wickets (not runs conceded) per player", () => {
     expect(parseListTables(TABLE)).toEqual([
-      { title: "Alpha One (cricketer)", name: "Alpha One", matches: 75, runs: 1382, wickets: 1 },
-      { title: "Beta Two", name: "Beta Two", matches: 2, runs: 2, wickets: 35 },
-      { title: "~Gamma No Link", name: "Gamma No Link", matches: 1, runs: 5, wickets: 0 },
+      { title: "Alpha One (cricketer)", name: "Alpha One", matches: 75, runs: 1382, wickets: 1, last: 2021 },
+      { title: "Beta Two", name: "Beta Two", matches: 2, runs: 2, wickets: 35, last: 2010 },
+      { title: "~Gamma No Link", name: "Gamma No Link", matches: 1, runs: 5, wickets: 0, last: 2010 },
     ]);
   });
 
   it("handles a table without a Batting group by taking the first Runs column", () => {
     const t = `<table class="wikitable"><tr><th>Name</th><th>Mat</th><th>Runs</th><th>Wkts</th></tr>
       <tr><td><a href="/wiki/Delta">Delta</a></td><td>3</td><td>10</td><td>2</td></tr></table>`;
-    expect(parseListTables(t)).toEqual([{ title: "Delta", name: "Delta", matches: 3, runs: 10, wickets: 2 }]);
+    expect(parseListTables(t)).toEqual([{ title: "Delta", name: "Delta", matches: 3, runs: 10, wickets: 2, last: 0 }]);
   });
 
   it("handles the group row placed below the column names", () => {
@@ -41,13 +41,13 @@ describe("parseListTables", () => {
       <tr><th rowspan="2">Cap</th><th rowspan="2">Name</th><th rowspan="2">Mat</th><th>Runs</th><th>HS</th><th>Balls</th><th>Wkt</th><th rowspan="2">Ref</th></tr>
       <tr><th colspan="2">Batting</th><th colspan="2">Bowling</th></tr>
       <tr><td>1</td><th><a href="/wiki/Epsilon">Epsilon</a></th><td>8</td><td>259</td><td>44</td><td>12</td><td>–</td><td>[5]</td></tr></table>`;
-    expect(parseListTables(t)).toEqual([{ title: "Epsilon", name: "Epsilon", matches: 8, runs: 259, wickets: 0 }]);
+    expect(parseListTables(t)).toEqual([{ title: "Epsilon", name: "Epsilon", matches: 8, runs: 259, wickets: 0, last: 0 }]);
   });
 
   it("keeps unlinked players keyed by name, and ignores footnote marks in headers", () => {
     const t = `<table class="wikitable"><tr><th>No.</th><th>Name[1]</th><th>Mat</th><th>Runs</th><th>Wkt</th></tr>
       <tr><td>1</td><th>Zeta Unlinked †</th><td>4</td><td>90</td><td>45</td></tr></table>`;
-    expect(parseListTables(t)).toEqual([{ title: "~Zeta Unlinked", name: "Zeta Unlinked", matches: 4, runs: 90, wickets: 45 }]);
+    expect(parseListTables(t)).toEqual([{ title: "~Zeta Unlinked", name: "Zeta Unlinked", matches: 4, runs: 90, wickets: 45, last: 0 }]);
   });
 
   it("ignores tables that are not player lists", () => {
