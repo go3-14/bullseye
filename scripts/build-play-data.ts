@@ -18,7 +18,8 @@
  *
  * Output: { cutoff, players: [[name, runs|null, wickets|null, sources, alias?, asOf?]] }
  *   runs / wickets: [test, odi, t20i]
- *   sources: two characters, runs then wickets: "c" Cricinfo, "m" from memory, "a" approximate (Cricsheet), "-" none.
+ *   sources: two characters, runs then wickets: "c" Cricinfo, "v" checked by web search
+ *     (data/legends-verified.json), "m" from memory, "a" approximate (Cricsheet), "-" none.
  *   alias: Cricsheet scorecard name for verified players (searchable); asOf: Cricinfo fetch date.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -119,6 +120,16 @@ const parts = (t: FormatTotals): Parts => [t.test, t.odi, t.t20i];
 type Row = [string, Parts | null, Parts | null, string, string?, string?];
 const nz = (p: Parts | null): Parts | null => (p && p[0] + p[1] + p[2] > 0 ? p : null);
 
+/** Legends' figures checked by web search (data/legends-verified.json). Null fields were not verified. */
+interface CheckedLegends {
+  checked: string;
+  players: Record<string, { runs: Parts | null; wickets: Parts | null }>;
+}
+function loadCheckedLegends(file: string): CheckedLegends {
+  if (!existsSync(file)) return { checked: "", players: {} };
+  return JSON.parse(readFileSync(file, "utf8")) as CheckedLegends;
+}
+
 /** Verified Cricinfo figures from `npm run scrape`, keyed by Cricsheet id. Missing file: none. */
 function loadVerified(file: string): Map<string, ScrapedPlayer> {
   if (!existsSync(file)) return new Map();
@@ -137,6 +148,7 @@ async function main() {
   }
 
   const verified = loadVerified(scraped);
+  const checked = loadCheckedLegends("data/legends-verified.json");
   const agg = aggregateZips(await loadZips(files), ["male"]);
   const career = (p: PlayerTotals) => sumTotals(p.runs) + sumTotals(p.wickets) * 20;
   const players = [...agg.players.values()].filter((p) => sumTotals(p.runs) > 0 || sumTotals(p.wickets) > 0 || verified.has(p.externalId));
@@ -163,9 +175,19 @@ async function main() {
       const v = verified.get(cs.externalId);
       if (v) { rows.push(verifiedRow(name, cs.name, v)); used++; continue; }
     }
-    const r = runs ?? (cs && sumTotals(cs.runs) > 0 ? parts(cs.runs) : null);
-    const w = wkts ?? (cs && sumTotals(cs.wickets) > 0 ? parts(cs.wickets) : null);
-    rows.push([name, r, w, (runs ? "m" : r ? "a" : "-") + (wkts ? "m" : w ? "a" : "-")]);
+    // Per statistic: checked by web search ("v"), else typed from memory ("m"),
+    // else approximate Cricsheet ("a"). A checked all-zero line means "none".
+    const c = checked.players[name];
+    const pick = (chk: Parts | null | undefined, mem: Parts | null, cst: FormatTotals | undefined): [Parts | null, string] =>
+      chk ? [nz(chk), nz(chk) ? "v" : "-"]
+      : mem ? [mem, "m"]
+      : cst && sumTotals(cst) > 0 ? [parts(cst), "a"] : [null, "-"];
+    const [r, rs] = pick(c?.runs, runs, cs?.runs);
+    const [w, ws] = pick(c?.wickets, wkts, cs?.wickets);
+    const anyChecked = rs === "v" || ws === "v";
+    rows.push(anyChecked || csName
+      ? [name, r, w, rs + ws, csName ?? "", anyChecked ? checked.checked : ""]
+      : [name, r, w, rs + ws]);
   }
 
   // Everyone else from Cricsheet (verified figures and full names where we have
