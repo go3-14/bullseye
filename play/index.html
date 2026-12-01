@@ -8,48 +8,49 @@
 :root{--bg:#0f1a14;--card:#17261d;--line:#2a4033;--text:#eef5ef;--muted:#9bb3a3;--accent:#4ade80;--accent-text:#05220f;--danger:#f87171;--warn:#fbbf24}
 *{box-sizing:border-box}
 html{color-scheme:dark;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-#app{max-width:640px;margin:0 auto;padding:1rem 1rem 4rem}
-h1{font-size:1.6rem;margin:.2rem 0}
-h2{font-size:1.05rem;margin:0 0 .6rem}
-p{margin:.25rem 0 .7rem}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#app{max-width:560px;margin:0 auto;padding:1rem 1rem 4rem}
+h1{font-size:1.6rem;margin:.2rem 0 .4rem}
+h2{font-size:1.1rem;margin:0 0 .6rem}
+p{margin:.3rem 0 .7rem}
 .muted{color:var(--muted)}
 .small{font-size:.85rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;margin:.9rem 0}
-label{display:block;font-size:.85rem;color:var(--muted);margin:.5rem 0 .2rem}
-input,select{width:100%;min-height:46px;padding:.55rem .7rem;border-radius:8px;border:1px solid var(--line);background:#0c1510;color:var(--text);font:inherit}
-input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-button{min-height:46px;padding:.5rem 1rem;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-text);font:inherit;font-weight:600;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem;margin:.9rem 0}
+label{display:block;font-size:.85rem;color:var(--muted);margin:.6rem 0 .25rem}
+input{width:100%;min-height:50px;padding:.6rem .8rem;border-radius:10px;border:1px solid var(--line);background:#0c1510;color:var(--text);font:inherit}
+input:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{min-height:50px;padding:.5rem 1.1rem;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-text);font:inherit;font-weight:650;cursor:pointer}
 button.sec{background:transparent;color:var(--accent)}
 button.danger{background:transparent;border-color:var(--danger);color:var(--danger)}
-button.sm{min-height:36px;padding:.2rem .7rem;font-size:.9rem}
+button.sm{min-height:38px;padding:.2rem .8rem;font-size:.92rem}
+button.wide{width:100%}
 button:disabled{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:.5rem;align-items:center}
-.wrap{flex-wrap:wrap}
 .between{justify-content:space-between}
 .grow{flex:1;min-width:0}
-.stack>*+*{margin-top:.6rem}
-.code{font:700 1.7rem ui-monospace,Menlo,monospace;letter-spacing:.18em;color:var(--accent)}
-.pill{display:inline-block;padding:.05rem .5rem;border-radius:999px;font-size:.75rem;border:1px solid var(--line);color:var(--muted)}
-.pill.ok{color:var(--accent);border-color:var(--accent)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;border:0;border-radius:0;background:transparent;color:var(--text);font-weight:500}
+.seg button.on{background:var(--accent);color:var(--accent-text);font-weight:650}
+.chip{display:inline-flex;align-items:center;gap:.3rem;padding:.25rem .3rem .25rem .8rem;border:1px solid var(--line);border-radius:999px;margin:.2rem .3rem .2rem 0}
+.chip button{min-height:30px;padding:0 .55rem;border:0;background:transparent;color:var(--muted);font-weight:700}
+.pill{display:inline-block;padding:.05rem .55rem;border-radius:999px;font-size:.78rem;border:1px solid var(--line);color:var(--muted)}
 .pill.taken{color:var(--warn);border-color:var(--warn)}
-.pill.ex{color:var(--danger);border-color:var(--danger)}
-.chip{min-height:38px;padding:.2rem .8rem;border-radius:999px;background:transparent;color:var(--text);border:1px solid var(--line);font-weight:500}
-.chip.on{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
 ul.list{list-style:none;margin:0;padding:0}
-ul.list>li{padding:.55rem 0;border-top:1px solid var(--line)}
+ul.list>li{padding:.6rem 0;border-top:1px solid var(--line)}
 ul.list>li:first-child{border-top:0}
-table{width:100%;border-collapse:collapse;font-size:.95rem}
-th,td{text-align:left;padding:.4rem .25rem;border-top:1px solid var(--line)}
-th{color:var(--muted);font-weight:500;border-top:0}
-.num{text-align:right;font-variant-numeric:tabular-nums}
-.big{font-size:1.35rem;font-weight:700}
-.win{color:var(--accent);font-weight:700}
-.err{color:var(--danger)}
+.turn{font-size:1.5rem;font-weight:800;margin:.2rem 0}
+.big{font-size:1.25rem;font-weight:700}
+.win{color:var(--accent);font-weight:800}
+.num{font-variant-numeric:tabular-nums}
+.stepper{display:flex;align-items:center;gap:.8rem}
+.stepper .v{font-size:1.6rem;font-weight:800;min-width:2ch;text-align:center}
 .banner{border:1px solid var(--warn);color:var(--warn);border-radius:10px;padding:.6rem .8rem;margin:.7rem 0}
-.banner.bad{border-color:var(--danger);color:var(--danger)}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1rem + env(safe-area-inset-bottom));background:#0c1510;border:1px solid var(--accent);color:var(--text);padding:.6rem 1rem;border-radius:10px;max-width:90%;z-index:10;box-shadow:0 4px 20px #0008}
-details summary{cursor:pointer;color:var(--accent);min-height:36px;display:flex;align-items:center}
+table{width:100%;border-collapse:collapse}
+td{text-align:left;padding:.45rem .25rem;border-top:1px solid var(--line)}
+tr:first-child td{border-top:0}
+td.r{text-align:right;font-variant-numeric:tabular-nums}
+details summary{cursor:pointer;padding:.3rem 0}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1rem + env(safe-area-inset-bottom));background:#0c1510;border:1px solid var(--accent);padding:.6rem 1rem;border-radius:10px;max-width:90%;z-index:10;box-shadow:0 4px 20px #0008}
 </style>
 </head>
 <body>
@@ -58,101 +59,13 @@ details summary{cursor:pointer;color:var(--accent);min-height:36px;display:flex;
 <script>
 "use strict";
 
-/* ===== Built-in career figures (retired players only, so totals do not change) =====
-   [key, name, country, runs [Test, ODI, T20I] | null, wickets [Test, ODI, T20I] | null]
-   Typed from memory, NOT verified against a database. The host can correct any figure after the reveal,
-   and can add any cricketer (including current players) with figures they look up. */
-const DATA = [
- ["tendulkar","Sachin Tendulkar","IND",[15921,18426,10],null],
- ["ponting","Ricky Ponting","AUS",[13378,13704,401],null],
- ["sangakkara","Kumar Sangakkara","SL",[12400,14234,1382],null],
- ["kallis","Jacques Kallis","SA",[13289,11579,666],[292,273,11]],
- ["dravid","Rahul Dravid","IND",[13288,10889,31],null],
- ["lara","Brian Lara","WI",[11953,10405,0],null],
- ["jayawardene","Mahela Jayawardene","SL",[11814,12650,1493],null],
- ["chanderpaul","Shivnarine Chanderpaul","WI",[11867,8778,343],null],
- ["border","Allan Border","AUS",[11174,6524,0],null],
- ["swaugh","Steve Waugh","AUS",[10927,7569,0],null],
- ["gavaskar","Sunil Gavaskar","IND",[10122,3092,0],null],
- ["younis","Younis Khan","PAK",[10099,7249,442],null],
- ["cook","Alastair Cook","ENG",[12472,3204,61],null],
- ["dhoni","MS Dhoni","IND",[4876,10773,1617],null],
- ["ganguly","Sourav Ganguly","IND",[7212,11363,0],null],
- ["sehwag","Virender Sehwag","IND",[8586,8273,394],null],
- ["laxman","VVS Laxman","IND",[8781,2338,0],null],
- ["gambhir","Gautam Gambhir","IND",[4154,5238,932],null],
- ["dhawan","Shikhar Dhawan","IND",[2315,6793,1759],null],
- ["warner","David Warner","AUS",[8786,6932,3277],null],
- ["devilliers","AB de Villiers","SA",[8765,9577,1672],null],
- ["amla","Hashim Amla","SA",[9282,8113,1277],null],
- ["gayle","Chris Gayle","WI",[7214,10480,1899],null],
- ["inzamam","Inzamam-ul-Haq","PAK",[8830,11739,0],null],
- ["miandad","Javed Miandad","PAK",[8832,7381,0],null],
- ["richards","Viv Richards","WI",[8540,6721,0],null],
- ["bradman","Don Bradman","AUS",[6996,0,0],null],
- ["pietersen","Kevin Pietersen","ENG",[8181,4440,1176],null],
- ["ianbell","Ian Bell","ENG",[7727,3544,188],null],
- ["morgan","Eoin Morgan","ENG",[700,6957,2458],null],
- ["afridi","Shahid Afridi","PAK",[1716,8064,1416],[48,395,98]],
- ["misbah","Misbah-ul-Haq","PAK",[5222,5122,788],null],
- ["clarke","Michael Clarke","AUS",[8643,7981,488],null],
- ["hayden","Matthew Hayden","AUS",[8625,6133,308],null],
- ["gilchrist","Adam Gilchrist","AUS",[5570,9619,272],null],
- ["hussey","Michael Hussey","AUS",[6235,5442,721],null],
- ["gsmith","Graeme Smith","SA",[9265,6989,982],null],
- ["rtaylor","Ross Taylor","NZ",[7683,8607,1909],null],
- ["mccullum","Brendon McCullum","NZ",[6453,6083,2140],null],
- ["azharuddin","Mohammad Azharuddin","IND",[6215,9378,0],null],
- ["markwaugh","Mark Waugh","AUS",[8029,8500,0],null],
- ["botham","Ian Botham","ENG",[5200,2113,0],[383,145,0]],
- ["gooch","Graham Gooch","ENG",[8900,4290,0],null],
- ["atherton","Mike Atherton","ENG",[7728,4541,0],null],
- ["kapil","Kapil Dev","IND",[5248,3783,0],[434,253,0]],
- ["wasim","Wasim Akram","PAK",[2898,3717,0],[414,502,0]],
- ["imran","Imran Khan","PAK",[3807,3709,0],[362,182,0]],
- ["warne","Shane Warne","AUS",[3154,194,0],[708,293,0]],
- ["murali","Muttiah Muralitharan","SL",null,[800,534,13]],
- ["kumble","Anil Kumble","IND",null,[619,337,0]],
- ["mcgrath","Glenn McGrath","AUS",null,[563,381,0]],
- ["waqar","Waqar Younis","PAK",null,[373,416,0]],
- ["brettlee","Brett Lee","AUS",null,[310,380,28]],
- ["steyn","Dale Steyn","SA",null,[439,196,64]],
- ["anderson","James Anderson","ENG",null,[704,269,18]],
- ["broad","Stuart Broad","ENG",null,[604,178,65]],
- ["harbhajan","Harbhajan Singh","IND",null,[417,269,25]],
- ["zaheer","Zaheer Khan","IND",null,[311,282,17]],
- ["pollock","Shaun Pollock","SA",null,[421,393,12]],
- ["vaas","Chaminda Vaas","SL",null,[355,400,2]],
- ["walsh","Courtney Walsh","WI",null,[519,227,0]],
- ["ambrose","Curtly Ambrose","WI",null,[405,225,0]],
- ["donald","Allan Donald","SA",null,[330,272,0]],
- ["shoaib","Shoaib Akhtar","PAK",null,[178,247,19]],
- ["hadlee","Richard Hadlee","NZ",null,[431,158,0]],
- ["lillee","Dennis Lillee","AUS",null,[355,103,0]],
- ["ashwin","Ravichandran Ashwin","IND",null,[537,156,72]],
- ["malinga","Lasith Malinga","SL",null,[101,338,107]],
- ["ajmal","Saeed Ajmal","PAK",null,[178,184,85]],
- ["vettori","Daniel Vettori","NZ",null,[362,305,38]],
- ["herath","Rangana Herath","SL",null,[433,74,11]],
- ["swann","Graeme Swann","ENG",null,[255,104,51]],
- ["tahir","Imran Tahir","SA",null,[57,173,63]],
- ["saqlain","Saqlain Mushtaq","PAK",null,[208,288,0]],
- ["srinath","Javagal Srinath","IND",null,[236,315,0]],
- ["agarkar","Ajit Agarkar","IND",null,[58,288,3]],
- ["ipathan","Irfan Pathan","IND",null,[100,173,28]],
- ["gillespie","Jason Gillespie","AUS",null,[259,142,0]],
- ["cairns","Chris Cairns","NZ",null,[218,201,0]],
- ["willis","Bob Willis","ENG",null,[325,80,0]],
- ["qadir","Abdul Qadir","PAK",null,[236,132,0]]
-];
-
-/* ===== Small helpers ===== */
-const $ = (s, r) => (r || document).querySelector(s);
+/* ===== helpers ===== */
+const $ = s => document.querySelector(s);
 const sum = a => a.reduce((x, y) => x + y, 0);
 const fmt = n => Number(n).toLocaleString("en-GB");
-const clone = o => JSON.parse(JSON.stringify(o));
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-const STAT_LABEL = { runs: "International runs", wickets: "International wickets" };
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+const STAT = { runs: "Runs", wickets: "Wickets" };
+const toInt = s => { const t = String(s == null ? "" : s).replace(/[,\s]/g, ""); return /^\d+$/.test(t) && t.length < 9 ? Number(t) : null; };
 
 function h(tag, props, ...kids) {
   const el = document.createElement(tag);
@@ -160,667 +73,325 @@ function h(tag, props, ...kids) {
     if (v === false || v == null) continue;
     if (k === "class") el.className = v;
     else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
-    else if (k === "value" || k === "disabled" || k === "checked" || k === "hidden") el[k] = v;
+    else if (k === "value" || k === "disabled" || k === "open") el[k] = v;
     else el.setAttribute(k, v === true ? "" : v);
   }
-  for (const kid of kids.flat()) {
+  for (const kid of kids.flat(3)) {
     if (kid == null || kid === false) continue;
     el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
   }
   return el;
 }
 
-/* Append children, skipping null/false (a bare append(null) would print the word "null"). */
-function put(parent, ...kids) { for (const k of kids.flat()) if (k != null && k !== false) parent.append(k.nodeType ? k : document.createTextNode(String(k))); return parent; }
-
-const mk = parts => ({ total: sum(parts), parts });
-const BUILTIN = new Map(DATA.map(d => [d[0], {
-  key: d[0], name: d[1], country: d[2],
-  stats: { runs: d[3] ? mk(d[3]) : null, wickets: d[4] ? mk(d[4]) : null },
-}]));
-
-function playerInfo(meta, key) {
-  if (BUILTIN.has(key)) return BUILTIN.get(key);
-  const c = meta.custom && meta.custom[key];
-  if (!c) return null;
-  return {
-    key, name: c.name, country: "",
-    stats: {
-      runs: c.runs != null ? { total: c.runs, parts: null } : null,
-      wickets: c.wickets != null ? { total: c.wickets, parts: null } : null,
-    },
-  };
+let toastTimer;
+function toast(msg) {
+  const el = $("#toast"); el.textContent = msg; el.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 3500);
 }
-function allInfos(meta) {
-  const out = [...BUILTIN.values()];
-  for (const k of Object.keys(meta.custom || {})) { const i = playerInfo(meta, k); if (i) out.push(i); }
+
+/* ===== player data (players.json: Cricsheet + a legends list) ===== */
+const DB = { loaded: false, failed: false, cutoff: "", rows: [], byName: new Map() };
+async function loadData() {
+  try {
+    const res = await fetch("players.json");
+    if (!res.ok) throw new Error(String(res.status));
+    const d = await res.json();
+    DB.cutoff = d.cutoff || "";
+    DB.rows = d.players.map(([name, r, w, src]) => ({ name, lower: name.toLowerCase(), runs: r, wickets: w, src: { runs: src[0], wickets: src[1] } }));
+    for (const r of DB.rows) DB.byName.set(r.lower, r);
+    DB.loaded = true;
+  } catch (e) {
+    DB.failed = true;
+  }
+  render();
+}
+
+/* ===== storage: all games in one localStorage entry ===== */
+const KEY = "cricket-target-games-v1";
+let saveOk = true;
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (s && Array.isArray(s.games)) return s;
+  } catch (e) { saveOk = false; }
+  return { games: [], openId: null };
+}
+const ST = loadState();
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(ST)); saveOk = true; } catch (e) { saveOk = false; }
+}
+
+/* ===== UI state (not saved) ===== */
+const UI = { screen: ST.openId && ST.games.some(g => g.id === ST.openId) ? "game" : "home",
+  newName: "", newPlayer: "", newPlayers: [], newN: 3,
+  stat: "runs", target: "", search: "", manual: {}, editing: null, editVal: "", confirmDelete: null };
+
+const game = () => ST.games.find(g => g.id === ST.openId) || null;
+const lastRound = g => g.rounds.length ? g.rounds[g.rounds.length - 1] : null;
+const pname = (g, pid) => (g.players.find(p => p.id === pid) || {}).name || "?";
+
+/* ===== rules ===== */
+// Every cricketer picked in this game, in any round: no repeats for the whole game.
+function takenIn(g) {
+  const m = new Map();
+  for (const r of g.rounds) for (const [pid, picks] of Object.entries(r.picks)) for (const p of picks) m.set(p.name.toLowerCase(), pid);
+  return m;
+}
+const totalPicks = r => sum(Object.values(r.picks).map(a => a.length));
+// Same order every pass: A, B, C, A, B, C ... until everyone has N.
+function whoseTurn(g, r) {
+  const done = totalPicks(r);
+  return done >= g.n * r.order.length ? null : r.order[done % r.order.length];
+}
+const pickValue = p => p.fix != null ? p.fix : p.total;
+function results(g, r) {
+  const rows = r.order.map(pid => {
+    const picks = r.picks[pid] || [];
+    const total = sum(picks.map(p => pickValue(p) || 0));
+    return { pid, name: pname(g, pid), picks, total, diff: total - r.target, abs: Math.abs(total - r.target) };
+  });
+  const best = Math.min(...rows.map(x => x.abs));
+  rows.forEach(x => { x.win = x.abs === best; });
+  return rows.sort((a, b) => a.abs - b.abs);
+}
+function scoreboard(g) {
+  const s = new Map(g.players.map(p => [p.id, { pid: p.id, name: p.name, wins: 0 }]));
+  for (const r of g.rounds) if (r.status === "done") for (const x of results(g, r)) if (x.win && s.has(x.pid)) s.get(x.pid).wins++;
+  return [...s.values()].sort((a, b) => b.wins - a.wins);
+}
+const needsTotals = r => Object.values(r.picks).flat().filter(p => p.manual && p.total == null);
+
+/* ===== actions ===== */
+function createGame() {
+  if (UI.newPlayer.trim()) addNewPlayer();
+  if (UI.newPlayers.length < 2) return toast("Add at least two players.");
+  const g = { id: uid(), name: UI.newName.trim() || "Game " + (ST.games.length + 1), created: Date.now(), n: UI.newN,
+    players: UI.newPlayers.map(n => ({ id: uid(), name: n })), rounds: [] };
+  ST.games.unshift(g); ST.openId = g.id; save();
+  Object.assign(UI, { newName: "", newPlayers: [], newPlayer: "", newN: 3, screen: "game", target: "", stat: "runs" });
+  render();
+}
+function addNewPlayer() {
+  const n = UI.newPlayer.trim().slice(0, 24);
+  if (!n) return;
+  if (UI.newPlayers.some(x => x.toLowerCase() === n.toLowerCase())) return toast("That name is already added.");
+  UI.newPlayers.push(n); UI.newPlayer = ""; render();
+}
+function randomTarget() {
+  const g = game();
+  const per = UI.stat === "runs" ? 3000 + Math.random() * 7000 : 100 + Math.random() * 350;
+  const step = UI.stat === "runs" ? 100 : 10;
+  UI.target = String(Math.round((per * g.n) / step) * step);
+  render();
+}
+function startRound() {
+  const g = game(), t = toInt(UI.target);
+  if (!t) return toast("Set a target first.");
+  const k = g.rounds.length % g.players.length;          // the first picker rotates each round
+  const order = [...g.players.slice(k), ...g.players.slice(0, k)].map(p => p.id);
+  g.rounds.push({ no: g.rounds.length + 1, stat: UI.stat, target: t, order, picks: Object.fromEntries(order.map(id => [id, []])), status: "picking" });
+  UI.search = ""; save(); render();
+}
+function pick(row, manualName) {
+  const g = game(), r = lastRound(g), pid = whoseTurn(g, r);
+  if (!pid) return;
+  const name = row ? row.name : manualName.trim().replace(/\s+/g, " ").slice(0, 40);
+  if (!name) return;
+  const by = takenIn(g).get(name.toLowerCase());
+  if (by) return toast(name + " was already picked by " + pname(g, by) + ".");
+  r.picks[pid].push(row
+    ? { name, total: sum(row[r.stat]), parts: row[r.stat], src: row.src[r.stat] }
+    : { name, manual: true, total: null });
+  if (!whoseTurn(g, r)) r.status = needsTotals(r).length ? "totals" : "done";
+  UI.search = ""; save(); render();
+  const next = whoseTurn(g, r);
+  if (next) toast("Pass to " + pname(g, next));
+}
+function undoPick() {
+  const g = game(), r = lastRound(g), done = totalPicks(r);
+  if (!done) return;
+  r.picks[r.order[(done - 1) % r.order.length]].pop();
+  r.status = "picking"; save(); render();
+}
+function submitTotals() {
+  const g = game(), r = lastRound(g), need = needsTotals(r);
+  for (const p of need) if (toInt(UI.manual[p.name]) == null) return toast("Enter a total for " + p.name + ".");
+  for (const p of need) p.total = toInt(UI.manual[p.name]);
+  UI.manual = {}; r.status = "done"; save(); render();
+}
+function saveFix(roundNo, pid, idx) {
+  const g = game(), r = g.rounds.find(x => x.no === roundNo), v = toInt(UI.editVal);
+  if (v == null) return toast("Enter a whole number.");
+  r.picks[pid][idx].fix = v; UI.editing = null; UI.editVal = ""; save(); render();
+}
+function deleteGame(id) {
+  ST.games = ST.games.filter(g => g.id !== id);
+  if (ST.openId === id) ST.openId = null;
+  UI.confirmDelete = null; save(); render();
+}
+function openGame(id) { ST.openId = id; save(); Object.assign(UI, { screen: "game", search: "", target: "", confirmDelete: null }); render(); }
+function home() { ST.openId = null; save(); UI.screen = "home"; render(); }
+
+/* ===== screens ===== */
+function screenHome() {
+  const out = [h("h1", null, "Cricket Challenge"),
+    h("p", { class: "muted" }, "Set a target, everyone picks cricketers, add up their international totals. Closest to the target wins."),
+    h("button", { class: "wide", onclick: () => { UI.screen = "new"; render(); } }, "New game")];
+  if (!saveOk) out.push(h("div", { class: "banner" }, "This browser isn't saving data, so games will be lost when you close the page."));
+  if (!ST.games.length) out.push(h("p", { class: "muted", style: "margin-top:1rem" }, "No games yet."));
+  else out.push(h("h2", { style: "margin-top:1.3rem" }, "Your games"));
+  for (const g of ST.games) {
+    const sb = scoreboard(g), played = g.rounds.filter(r => r.status === "done").length;
+    const top = sb[0] && sb[0].wins > 0 ? sb.filter(x => x.wins === sb[0].wins).map(x => x.name).join(" & ") + " leading" : "No rounds finished yet";
+    out.push(h("div", { class: "card" },
+      h("div", { class: "big" }, g.name),
+      h("div", { class: "muted small" }, g.players.map(p => p.name).join(", ") + " · " + g.n + " each · " + played + " round" + (played === 1 ? "" : "s")),
+      h("div", { class: "small" }, top),
+      h("div", { class: "row", style: "margin-top:.6rem" },
+        h("button", { class: "grow", onclick: () => openGame(g.id) }, "Open"),
+        UI.confirmDelete === g.id
+          ? h("button", { class: "danger", onclick: () => deleteGame(g.id) }, "Delete?")
+          : h("button", { class: "sec", onclick: () => { UI.confirmDelete = g.id; render(); } }, "Delete"))));
+  }
   return out;
 }
 
-const safeId = s => (typeof s === "string" && /^[A-Za-z0-9_.~:@+-]{1,100}$/.test(s) && s !== "." && s !== "..") ? s : null;
-const randId = () => "p" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
-const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-const genCode = () => Array.from({ length: 5 }, () => CODE_ALPHABET[Math.floor(Math.random() * CODE_ALPHABET.length)]).join("");
-const normCode = s => String(s || "").trim().toUpperCase();
-const validCode = s => /^[A-Z0-9]{5}$/.test(s);
-
-function parseNum(input, max) {
-  const t = String(input).replace(/[,\s_]/g, "");
-  if (!/^\d+$/.test(t)) return null;
-  const n = Number(t);
-  return Number.isSafeInteger(n) && n <= (max || 1000000) ? n : null;
-}
-
-/* ===== Scoring: exact 10, then 5/3/1 by closeness, ties share a placement ===== */
-function scoreRound(results) {
-  const rows = Object.entries(results || {}).map(([pid, r], i) => ({ pid, ...r, abs: Math.abs(r.guess - r.actual), i }));
-  rows.sort((a, b) => a.abs - b.abs || a.i - b.i);
-  let place = 0;
-  rows.forEach((r, i) => {
-    if (i === 0 || rows[i - 1].abs !== r.abs) place = i + 1;
-    r.place = place;
-    r.exact = r.abs === 0;
-    r.points = r.exact ? 10 : ([5, 3, 1][place - 1] || 0);
-  });
-  return rows;
-}
-
-/* ===== Derived game state ===== */
-const orderedPlayers = G => Object.entries(G.players || {})
-  .map(([pid, p]) => ({ pid, ...p }))
-  .sort((a, b) => (a.joined || 0) - (b.joined || 0) || String(a.name).localeCompare(String(b.name)));
-const curRound = G => { const r = G.meta.rounds; return r.length ? r[r.length - 1] : null; };
-function takenMap(G) {
-  const m = new Map();
-  for (const [k, c] of Object.entries(G.claims || {})) if (c && c.pid) m.set(k, c.pid);
-  for (const [pid, p] of Object.entries(G.players || {})) for (const pk of Object.values(p.picks || {})) if (pk && pk.key) m.set(pk.key, pid);
-  return m;
-}
-function leaderboard(G) {
-  const rows = new Map(orderedPlayers(G).map(p => [p.pid, { pid: p.pid, name: p.name, points: 0, rounds: 0, exact: 0, wins: 0 }]));
-  for (const r of G.meta.rounds) {
-    if (r.status !== "revealed") continue;
-    for (const s of scoreRound(r.results)) {
-      const row = rows.get(s.pid); if (!row) continue;
-      row.points += s.points; row.rounds++; if (s.exact) row.exact++; if (s.place === 1) row.wins++;
-    }
-  }
-  return [...rows.values()].sort((a, b) => b.points - a.points || b.exact - a.exact || a.name.localeCompare(b.name));
-}
-
-/* ===== Stores: the same interface for one phone (local) and shared (online) ===== */
-function makeLocalStore(initial) {
-  let G = initial; const subs = new Set();
-  const emit = () => {
-    try { localStorage.setItem("cc_local_" + G.meta.code, JSON.stringify(G)); localStorage.setItem("cc_last", JSON.stringify({ mode: "local", code: G.meta.code })); } catch (e) {}
-    subs.forEach(f => f(G));
-  };
-  return {
-    mode: "local",
-    subscribe(f) { subs.add(f); f(G); return () => subs.delete(f); },
-    async saveMeta(meta) { G = { ...G, meta }; emit(); },
-    async savePlayer(pid, p) { G = { ...G, players: { ...G.players, [pid]: p } }; emit(); },
-    async claim(key, pid, round) {
-      const c = G.claims[key];
-      if (c && c.pid) return c.pid === pid;
-      G = { ...G, claims: { ...G.claims, [key]: { pid, round } } }; emit(); return true;
-    },
-    async release(key, pid) {
-      const c = G.claims[key]; if (!c || c.pid !== pid) return;
-      const claims = { ...G.claims }; delete claims[key]; G = { ...G, claims }; emit();
-    },
-  };
-}
-
-function makeOnlineStore(db, code) {
-  const gdoc = db.doc("games/" + code);
-  const chains = new Map();
-  const serial = (path, fn) => {           // one write at a time per document
-    const prev = chains.get(path) || Promise.resolve();
-    const next = prev.catch(() => {}).then(fn);
-    chains.set(path, next);
-    return next;
-  };
-  const state = { meta: null, players: {}, claims: {}, loaded: { meta: false, players: false, claims: false } };
-  const unsubs = [];
-  return {
-    mode: "online",
-    db, gdoc,
-    subscribe(f, onError) {
-      const push = () => f({ meta: state.meta, players: state.players, claims: state.claims, loaded: { ...state.loaded } });
-      const err = e => onError && onError(e);
-      unsubs.push(gdoc.onSnapshot(s => { state.meta = s.exists ? s.data() : null; if (!s.metadata.fromCache || s.exists) state.loaded.meta = true; push(); }, err));
-      unsubs.push(db.collection("games/" + code + "/players").onSnapshot(q => {
-        state.players = Object.fromEntries(q.docs.map(d => [d.id, d.data()])); state.loaded.players = true; push();
-      }, err));
-      unsubs.push(db.collection("games/" + code + "/claims").onSnapshot(q => {
-        state.claims = Object.fromEntries(q.docs.map(d => [d.id, d.data()]).filter(([, v]) => v && v.pid)); state.loaded.claims = true; push();
-      }, err));
-      return () => unsubs.forEach(u => u());
-    },
-    saveMeta(meta) { return serial("meta", () => gdoc.set(meta)); },
-    savePlayer(pid, p) { return serial("p:" + pid, () => db.doc("games/" + code + "/players/" + pid).set(p)); },
-    async claim(key, pid, round) {
-      const ref = db.doc("games/" + code + "/claims/" + key);
-      for (let attempt = 0; attempt < 3; attempt++) {
-        const lease = await ref.acquire({ holder: pid, ttlMs: 4000 });
-        if (!lease.acquired) { await sleep(600 + Math.random() * 400); continue; }
-        const snap = await ref.get();
-        const d = snap.exists ? snap.data() : null;
-        if (d && d.pid) return d.pid === pid;
-        await ref.set({ pid, round });
-        return true;
-      }
-      return false;
-    },
-    async release(key, pid) {
-      const ref = db.doc("games/" + code + "/claims/" + key);
-      const s = await ref.get();
-      if (s.exists && s.data().pid === pid) await ref.delete();
-    },
-  };
-}
-
-/* ===== App state ===== */
-const S = {
-  screen: "home",           // home | game | joinname | loading
-  store: null, unsub: null,
-  G: null, loadedAll: false, slowNote: false,
-  pid: null,                // my id (online)
-  caps: { db: null, user: null, canWrite: null },
-  readOnly: false,
-  code: null,
-};
-const UI = { search: "", exSearch: "", guess: "", localAs: null, toast: "", customName: "", customRuns: "", customWk: "", newPlayer: "",
-  hName: "", hPlayer: "", hMode: "online", jCode: "", jName: "", corr: {}, statNext: "runs", confirmFinish: false, busy: false };
-
-let toastTimer = null;
-function toast(msg) {
-  UI.toast = msg;
-  const el = $("#toast"); el.textContent = msg; el.hidden = false;
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; UI.toast = ""; }, 4500);
-}
-async function run(fn) {
-  try { return await fn(); }
-  catch (e) {
-    console.error(e);
-    if (e && e.code === "invalid_argument") { S.readOnly = true; toast("You can view this game but not play. Ask the host to share it with edit (Contributor) access."); render(); }
-    else toast("Something went wrong. Please try again.");
-  }
-}
-
-/* ===== Capabilities (resolved in the background; the page works without them) ===== */
-function use(name) {
-  const c = window.claude;
-  if (!c || typeof c.use !== "function") return Promise.resolve(null);
-  return Promise.race([c.use(name).catch(() => null), sleep(10000).then(() => null)]);
-}
-async function initCaps() {
-  S.caps.db = await use("db");
-  S.caps.user = await use("user");
-  try { S.caps.canWrite = S.caps.user ? await S.caps.user.can("data.write") : null; } catch (e) { S.caps.canWrite = null; }
-  let uid = null;
-  try { uid = S.caps.user ? safeId(await S.caps.user.id()) : null; } catch (e) {}
-  if (!uid) { try { uid = safeId(localStorage.getItem("cc_pid")); } catch (e) {} }
-  if (!uid) { uid = randId(); try { localStorage.setItem("cc_pid", uid); } catch (e) {} }
-  S.pid = uid;
-  render();
-  // Resume a game after a reload.
-  try {
-    const last = JSON.parse(localStorage.getItem("cc_last") || "null");
-    if (last && S.screen === "home" && last.mode === "online" && S.caps.db && validCode(last.code)) openOnline(last.code, true);
-    else if (last && S.screen === "home" && last.mode === "local") resumeLocal(last.code);
-  } catch (e) {}
-}
-
-/* ===== Entering games ===== */
-function leaveGame() {
-  if (S.unsub) S.unsub();
-  S.unsub = null; S.store = null; S.G = null; S.code = null; S.screen = "home"; S.loadedAll = false; S.slowNote = false;
-  try { localStorage.removeItem("cc_last"); } catch (e) {}
-  render();
-}
-
-function resumeLocal(code) {
-  try {
-    const G = JSON.parse(localStorage.getItem("cc_local_" + code));
-    if (!G || !G.meta) return;
-    S.store = makeLocalStore(G); S.code = code; S.screen = "game"; S.loadedAll = true;
-    UI.localAs = Object.keys(G.players)[0] || null;
-    S.unsub = S.store.subscribe(g => { S.G = g; render(); });
-  } catch (e) {}
-}
-
-async function createLocal() {
-  const name = UI.hName.trim(), host = UI.hPlayer.trim();
-  if (!name || !host) return toast("Enter a game name and your name.");
-  const code = genCode(), pid = randId();
-  const G = {
-    meta: { code, name: name.slice(0, 60), hostPid: pid, rounds: [], excluded: [], custom: {}, finished: false },
-    players: { [pid]: { name: host.slice(0, 30), joined: Date.now(), picks: {} } },
-    claims: {},
-  };
-  S.store = makeLocalStore(G); S.code = code; S.screen = "game"; S.loadedAll = true; UI.localAs = pid;
-  S.unsub = S.store.subscribe(g => { S.G = g; render(); });
-}
-
-async function createOnline() {
-  const name = UI.hName.trim(), host = UI.hPlayer.trim();
-  if (!name || !host) return toast("Enter a game name and your name.");
-  if (!S.caps.db) return toast("Shared games are not available here. Use One phone mode.");
-  if (S.caps.canWrite === false) return toast("You can't write shared data on this page. Use One phone mode.");
-  UI.busy = true; render();
-  await run(async () => {
-    let code = null;
-    for (let i = 0; i < 6; i++) {
-      const c = genCode();
-      const s = await S.caps.db.doc("games/" + c).get();
-      if (!s.exists) { code = c; break; }
-    }
-    if (!code) throw new Error("no code");
-    const meta = { code, name: name.slice(0, 60), hostPid: S.pid, rounds: [], excluded: [], custom: {}, finished: false, created: Date.now() };
-    const store = makeOnlineStore(S.caps.db, code);
-    await store.saveMeta(meta);
-    await store.savePlayer(S.pid, { name: host.slice(0, 30), joined: Date.now(), picks: {} });
-    await attachOnline(store, code);
-  });
-  UI.busy = false; render();
-}
-
-async function openOnline(code, quiet) {
-  if (!S.caps.db) return toast("Shared games are not available here. Ask the host for a link that allows playing, or use One phone mode.");
-  S.screen = "loading"; render();
-  const store = makeOnlineStore(S.caps.db, code);
-  await attachOnline(store, code, quiet);
-}
-
-async function attachOnline(store, code, quiet) {
-  if (S.unsub) S.unsub();
-  S.store = store; S.code = code; S.G = null; S.loadedAll = false; S.slowNote = false; S.screen = "loading";
-  try { localStorage.setItem("cc_last", JSON.stringify({ mode: "online", code })); } catch (e) {}
-  const slow = setTimeout(() => { if (!S.loadedAll) { S.slowNote = true; render(); } }, 10000);
-  S.unsub = store.subscribe(g => {
-    const all = g.loaded.meta && g.loaded.players && g.loaded.claims;
-    S.loadedAll = all; S.G = g;
-    if (all) clearTimeout(slow);
-    if (all && !g.meta) { if (!quiet) toast("No game found with that code."); leaveGame(); return; }
-    if (all) {
-      S.screen = g.players[S.pid] ? "game" : "joinname";
-      reconcile();
-    }
-    render();
-  }, () => { toast("Can't reach the shared data right now."); S.slowNote = true; render(); });
-  render();
-}
-
-async function joinOnline() {
-  const code = normCode(UI.jCode), name = UI.jName.trim();
-  if (!validCode(code)) return toast("Enter the 5 character game code.");
-  if (!name) return toast("Enter your name.");
-  if (!S.caps.db) return toast("Shared games are not available here.");
-  UI.busy = true; render();
-  await run(async () => {
-    const snap = await S.caps.db.doc("games/" + code).get();
-    if (!snap.exists) { toast("No game found with that code."); return; }
-    const store = makeOnlineStore(S.caps.db, code);
-    const mine = await S.caps.db.doc("games/" + code + "/players/" + S.pid).get();
-    if (!mine.exists) await store.savePlayer(S.pid, { name: name.slice(0, 30), joined: Date.now(), picks: {} });
-    await attachOnline(store, code);
-  });
-  UI.busy = false; render();
-}
-
-async function joinNamed(name) {
-  if (!name.trim()) return toast("Enter your name.");
-  await run(() => S.store.savePlayer(S.pid, { name: name.trim().slice(0, 30), joined: Date.now(), picks: {} }));
-}
-
-/* If two people grabbed the same cricketer at the same instant, the claim record decides; the loser's pick is released. */
-let reconciling = false;
-async function reconcile() {
-  if (reconciling || !S.G || !S.G.meta || S.store.mode !== "online") return;
-  const me = S.G.players[S.pid]; if (!me || !me.picks) return;
-  for (const [n, pk] of Object.entries(me.picks)) {
-    const c = S.G.claims[pk.key];
-    if (c && c.pid && c.pid !== S.pid) {
-      reconciling = true;
-      const np = clone(me); delete np.picks[n];
-      try { await S.store.savePlayer(S.pid, np); toast("Someone else picked that cricketer first. Pick again."); } catch (e) {}
-      reconciling = false; return;
-    }
-  }
-}
-
-/* ===== Game actions ===== */
-const myPid = () => S.store && S.store.mode === "local" ? UI.localAs : S.pid;
-const isHost = G => S.store.mode === "local" || G.meta.hostPid === S.pid;
-const canAct = () => !S.readOnly && S.caps.canWrite !== false || (S.store && S.store.mode === "local");
-
-async function addLocalPlayer() {
-  const name = UI.newPlayer.trim(); if (!name) return;
-  const G = S.G;
-  if (orderedPlayers(G).some(p => p.name.toLowerCase() === name.toLowerCase())) return toast("That name is already in the game.");
-  const pid = randId();
-  await S.store.savePlayer(pid, { name: name.slice(0, 30), joined: Date.now(), picks: {} });
-  UI.newPlayer = ""; if (!UI.localAs) UI.localAs = pid; render();
-}
-
-async function startRound() {
-  const G = S.G, meta = clone(G.meta), last = curRound(G);
-  if (last && last.status !== "revealed") return toast("Reveal the current round first.");
-  if (orderedPlayers(G).length < 2) return toast("You need at least two players.");
-  meta.rounds.push({ n: (last ? last.n : 0) + 1, stat: UI.statNext, status: "open" });
-  await run(() => S.store.saveMeta(meta));
-}
-
-async function doPick(key) {
-  const G = S.G, r = curRound(G), pid = myPid();
-  if (!r || r.status !== "open") return toast("There is no open round.");
-  const me = G.players[pid]; if (!me) return toast("Pick who you are first.");
-  if (me.picks && me.picks[r.n]) return toast("You already picked this round.");
-  if (G.meta.excluded.includes(key)) return toast("That cricketer is excluded.");
-  const t = takenMap(G).get(key);
-  if (t && t !== pid) return toast("Already picked by " + ((G.players[t] || {}).name || "someone") + ".");
-  const info = playerInfo(G.meta, key);
-  if (!info || !info.stats[r.stat]) return toast("No figures for that cricketer in this category.");
-  await run(async () => {
-    const ok = await S.store.claim(key, pid, r.n);
-    if (!ok) return toast("Someone just took that cricketer.");
-    const np = clone(me); np.picks = { ...(np.picks || {}), [r.n]: { key } };
-    try { await S.store.savePlayer(pid, np); } catch (e) { await S.store.release(key, pid).catch(() => {}); throw e; }
-    UI.search = ""; UI.guess = "";
-  });
-}
-
-async function doGuess() {
-  const G = S.G, r = curRound(G), pid = myPid();
-  if (!r || r.status !== "open") return toast("This round is locked.");
-  const me = G.players[pid], pk = me && me.picks && me.picks[r.n];
-  if (!pk) return toast("Pick a cricketer first.");
-  const v = parseNum(UI.guess);
-  if (v === null) return toast("Enter a whole number, zero or more.");
-  const np = clone(me); np.picks[r.n].guess = v;
-  await run(() => S.store.savePlayer(pid, np));
-  toast("Guess saved. It stays hidden until the reveal.");
-}
-
-async function doReveal() {
-  const G = S.G, meta = clone(G.meta), r = meta.rounds[meta.rounds.length - 1];
-  if (!r || r.status !== "open") return;
-  const results = {};
-  for (const p of orderedPlayers(G)) {
-    const pk = p.picks && p.picks[r.n]; if (!pk || pk.guess == null) continue;
-    const info = playerInfo(meta, pk.key); const st = info && info.stats[r.stat]; if (!st) continue;
-    results[p.pid] = { key: pk.key, name: info.name, guess: pk.guess, actual: st.total, parts: st.parts };
-  }
-  if (!Object.keys(results).length) return toast("Nobody has submitted a guess yet.");
-  r.status = "revealed"; r.results = results;
-  await run(() => S.store.saveMeta(meta));
-}
-
-async function doCorrect(roundN, pid) {
-  const v = parseNum(UI.corr[roundN + ":" + pid]);
-  if (v === null) return toast("Enter the correct total as a whole number.");
-  const meta = clone(S.G.meta), r = meta.rounds.find(x => x.n === roundN);
-  if (!r || !r.results || !r.results[pid]) return;
-  r.results[pid].actual = v; r.results[pid].parts = null; r.results[pid].corrected = true;
-  delete UI.corr[roundN + ":" + pid];
-  await run(() => S.store.saveMeta(meta));
-  toast("Figure corrected. Scores updated.");
-}
-
-async function toggleExclude(key, on) {
-  const meta = clone(S.G.meta);
-  if (on) {
-    const t = takenMap(S.G).get(key);
-    if (t) return toast("Already picked by " + ((S.G.players[t] || {}).name || "someone") + ", so it can't be excluded.");
-    if (!meta.excluded.includes(key)) meta.excluded.push(key);
-  } else meta.excluded = meta.excluded.filter(k => k !== key);
-  await run(() => S.store.saveMeta(meta));
-}
-
-async function addCustom() {
-  const name = UI.customName.trim();
-  const runs = UI.customRuns.trim() === "" ? null : parseNum(UI.customRuns);
-  const wk = UI.customWk.trim() === "" ? null : parseNum(UI.customWk, 5000);
-  if (!name) return toast("Enter the cricketer's name.");
-  if (runs === null && wk === null) return toast("Enter their career runs and/or wickets (Test + ODI + T20I).");
-  if ((UI.customRuns.trim() !== "" && runs === null) || (UI.customWk.trim() !== "" && wk === null)) return toast("Totals must be whole numbers.");
-  const meta = clone(S.G.meta); meta.custom = meta.custom || {};
-  const key = "c_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-  meta.custom[key] = { name: name.slice(0, 40), runs, wickets: wk };
-  await run(() => S.store.saveMeta(meta));
-  UI.customName = UI.customRuns = UI.customWk = "";
-  toast(name + " added. Search for them to pick.");
-}
-
-async function finishGame() {
-  const meta = clone(S.G.meta); meta.finished = true; UI.confirmFinish = false;
-  await run(() => S.store.saveMeta(meta));
-}
-
-/* ===== Rendering ===== */
-function searchList(G, q, stat, mode) {
-  const needle = q.trim().toLowerCase(); if (needle.length < 2) return [];
-  const taken = takenMap(G);
-  return allInfos(G.meta)
-    .filter(i => (mode === "exclude" || i.stats[stat]) && i.name.toLowerCase().includes(needle))
-    .sort((a, b) => a.name.localeCompare(b.name)).slice(0, 12)
-    .map(i => ({ info: i, excluded: G.meta.excluded.includes(i.key), takenBy: taken.get(i.key) || null }));
-}
-
-function renderHome() {
-  const onlineOk = !!S.caps.db && S.caps.canWrite !== false;
-  const modeNote = S.caps.db ? (S.caps.canWrite === false ? "Shared games are unavailable on this link (you can't write shared data). Use One phone." : "") : "Checking shared game support...";
-  const last = (() => { try { return JSON.parse(localStorage.getItem("cc_last") || "null"); } catch (e) { return null; } })();
-  return [
-    h("h1", null, "Cricket Challenge"),
-    h("p", { class: "muted" }, "Pick a cricketer nobody else has. Guess their international career runs or wickets. Closest wins."),
-    last && validCode(last.code) ? h("div", { class: "card row between" },
-      h("div", null, "Resume your game ", h("strong", null, last.code)),
-      h("button", { onclick: () => last.mode === "local" ? resumeLocal(last.code) : openOnline(last.code) }, "Resume")) : null,
+function screenNew() {
+  return [h("div", { class: "row between" }, h("h1", null, "New game"), h("button", { class: "sec sm", onclick: () => { UI.screen = "home"; render(); } }, "Cancel")),
     h("div", { class: "card" },
-      h("h2", null, "Host a new game"),
-      h("label", { for: "hname" }, "Game name"),
-      h("input", { id: "hname", "data-keep": "hname", value: UI.hName, maxlength: 60, placeholder: "Saturday Cricket Night", oninput: e => { UI.hName = e.target.value; } }),
-      h("label", { for: "hplayer" }, "Your name"),
-      h("input", { id: "hplayer", "data-keep": "hplayer", value: UI.hPlayer, maxlength: 30, oninput: e => { UI.hPlayer = e.target.value; } }),
-      h("label", null, "How are you playing?"),
-      h("div", { class: "row wrap" },
-        h("button", { class: "chip " + (UI.hMode === "online" ? "on" : ""), onclick: () => { UI.hMode = "online"; render(); } }, "Everyone on their own phone"),
-        h("button", { class: "chip " + (UI.hMode === "local" ? "on" : ""), onclick: () => { UI.hMode = "local"; render(); } }, "One phone, pass it round")),
-      UI.hMode === "online" && modeNote ? h("p", { class: "banner" }, modeNote) : null,
-      UI.hMode === "online" ? h("p", { class: "muted small" }, "Friends open this same link, then join with your game code. They need permission to edit or contribute on the shared link, otherwise they can only watch.") : null,
-      h("div", { style: "margin-top:.8rem" },
-        h("button", { disabled: UI.busy || (UI.hMode === "online" && !onlineOk), onclick: () => UI.hMode === "online" ? createOnline() : createLocal() }, UI.busy ? "Creating..." : "Create game"))),
-    h("div", { class: "card" },
-      h("h2", null, "Join a game"),
-      h("label", { for: "jcode" }, "Game code"),
-      h("input", { id: "jcode", "data-keep": "jcode", value: UI.jCode, maxlength: 5, autocapitalize: "characters", autocomplete: "off", oninput: e => { UI.jCode = e.target.value.toUpperCase(); } }),
-      h("label", { for: "jname" }, "Your name"),
-      h("input", { id: "jname", "data-keep": "jname", value: UI.jName, maxlength: 30, oninput: e => { UI.jName = e.target.value; } }),
-      h("div", { style: "margin-top:.8rem" }, h("button", { disabled: UI.busy || !S.caps.db, onclick: joinOnline }, "Join game"))),
-    h("details", { class: "card" },
-      h("summary", null, "How to play"),
-      h("ol", { class: "muted" },
-        h("li", null, "The host starts a round: international runs or wickets (Test + ODI + T20I)."),
-        h("li", null, "Everyone picks one cricketer. Once picked, nobody else can pick them for the whole game."),
-        h("li", null, "Everyone secretly guesses that cricketer's career total."),
-        h("li", null, "The host reveals. Exact guess 10 points, then closest 5, 3, 1. Ties share a place."))),
-    h("p", { class: "muted small" }, "Built-in figures are for retired players only, typed from memory and not verified, so they can be slightly off. The host can correct any figure after a reveal and can add any cricketer, including current players, with totals they look up."),
-  ];
-}
-
-function renderPlayerRow(res, onAction, actionLabel, opts) {
-  const { info, excluded, takenBy } = res;
-  const G = S.G;
-  const status = excluded ? h("span", { class: "pill ex" }, "Excluded")
-    : takenBy ? h("span", { class: "pill taken" }, "Taken by " + ((G.players[takenBy] || {}).name || "someone"))
-    : h("span", { class: "pill ok" }, "Available");
-  return h("li", { class: "row between" },
-    h("div", { class: "grow" }, h("div", null, info.name, info.country ? h("span", { class: "muted small" }, "  " + info.country) : null), status),
-    h("button", { class: "sm " + (opts && opts.danger ? "danger" : ""), disabled: opts && opts.disabled, onclick: onAction }, actionLabel));
-}
-
-function renderGame() {
-  const G = S.G, meta = G.meta, host = isHost(G), pid = myPid();
-  const r = curRound(G), open = r && r.status === "open";
-  const players = orderedPlayers(G);
-  const me = G.players[pid];
-  const myPick = open && me && me.picks && me.picks[r.n];
-  const out = [];
-
-  out.push(h("div", { class: "row between wrap" },
-    h("div", { class: "grow" }, h("h1", null, meta.name), h("div", { class: "muted small" }, S.store.mode === "online" ? "Online game" : "One phone game")),
-    h("div", null, h("div", { class: "muted small" }, "Game code"), h("div", { class: "code" }, meta.code))));
-  if (S.store.mode === "online") {
-    out.push(h("div", { class: "row wrap" },
-      h("button", { class: "sec sm", onclick: async () => { try { await navigator.clipboard.writeText(meta.code); toast("Code copied"); } catch (e) { toast("Code: " + meta.code); } } }, "Copy code"),
-      h("button", { class: "sec sm", onclick: leaveGame }, "Leave")));
-    if (S.readOnly || S.caps.canWrite === false) out.push(h("div", { class: "banner bad" }, "You can watch this game but not play. Ask the host to share the link with edit (Contributor) access."));
-  } else {
-    out.push(h("div", { class: "row wrap" }, h("button", { class: "sec sm", onclick: leaveGame }, "Close game")));
-  }
-  if (meta.finished) out.push(h("div", { class: "banner" }, "The game is finished. Final standings are below."));
-
-  // Local mode: who is playing right now
-  if (S.store.mode === "local") {
-    out.push(h("div", { class: "card" }, h("h2", null, "Whose turn is it?"),
-      h("div", { class: "row wrap" }, players.map(p => h("button", { class: "chip " + (p.pid === pid ? "on" : ""), onclick: () => { UI.localAs = p.pid; UI.guess = ""; UI.search = ""; render(); } }, p.name))),
-      h("p", { class: "muted small", style: "margin-top:.6rem" }, "Pass the phone, then tap your name. Other people's picks stay hidden until the reveal.")));
-  }
-
-  // Players
-  out.push(h("div", { class: "card" }, h("h2", null, "Players (" + players.length + ")"),
-    h("ul", { class: "list" }, players.map(p => h("li", null, p.name, p.pid === meta.hostPid ? h("span", { class: "pill" }, " host") : null, p.pid === pid && S.store.mode === "online" ? h("span", { class: "pill ok" }, " you") : null)))));
-
-  // Current round: pick + guess
-  if (open) {
-    const sec = h("div", { class: "card" }, h("h2", null, "Round " + r.n + ": " + STAT_LABEL[r.stat]));
-    if (!me) put(sec, h("p", { class: "muted" }, "Tap your name above to play."));
-    else if (!myPick) {
-      put(sec, h("p", { class: "muted" }, "Pick one cricketer. Nobody else can pick them for the rest of the game."),
-        h("label", { for: "search" }, "Search cricketers"),
-        h("input", { id: "search", "data-keep": "search", value: UI.search, placeholder: "e.g. Warne", autocomplete: "off", oninput: e => { UI.search = e.target.value; render(); } }));
-      const hits = searchList(G, UI.search, r.stat, "pick");
-      if (UI.search.trim().length >= 2 && !hits.length) put(sec, h("p", { class: "muted small" }, "No match with " + r.stat + " figures. The host can add any cricketer."));
-      put(sec, h("ul", { class: "list" }, hits.map(x => renderPlayerRow(x, () => doPick(x.info.key), "Pick", { disabled: x.excluded || (x.takenBy && x.takenBy !== pid) || !canAct() }))));
-    } else {
-      const info = playerInfo(meta, myPick.key);
-      put(sec, h("div", { class: "muted small" }, "YOUR CRICKETER"), h("div", { class: "big" }, info ? info.name : "?"),
-        h("p", { class: "muted" }, "What is their international career total of " + r.stat + "? (Test + ODI + T20I)"),
-        h("label", { for: "guess" }, "Your guess"),
-        h("div", { class: "row" },
-          h("input", { id: "guess", "data-keep": "guess", inputmode: "numeric", value: UI.guess !== "" ? UI.guess : (myPick.guess != null ? String(myPick.guess) : ""), placeholder: "e.g. 12,000", oninput: e => { UI.guess = e.target.value; } }),
-          h("button", { disabled: !canAct(), onclick: doGuess }, myPick.guess != null ? "Update" : "Submit")),
-        myPick.guess != null ? h("p", { class: "muted small" }, "Saved: " + fmt(myPick.guess) + ". Hidden from others until the reveal.") : null);
-    }
-    put(sec, h("h2", { style: "margin-top:1rem" }, "Picks so far"),
-      h("ul", { class: "list" }, players.map(p => {
-        const pk = p.picks && p.picks[r.n]; const info = pk && playerInfo(meta, pk.key);
-        return h("li", { class: "row between" }, h("span", null, p.name + ": ", info ? h("strong", null, info.name) : h("span", { class: "muted" }, "not picked yet")), pk ? h("span", { class: "pill " + (pk.guess != null ? "ok" : "") }, pk.guess != null ? "guessed" : "thinking") : null);
-      })));
-    out.push(sec);
-  }
-
-  // Host controls
-  if (host && !meta.finished) {
-    const sec = h("div", { class: "card" }, h("h2", null, "Host controls"));
-    if (S.store.mode === "local") {
-      put(sec, h("label", { for: "newp" }, "Add a player"),
-        h("div", { class: "row" }, h("input", { id: "newp", "data-keep": "newp", value: UI.newPlayer, maxlength: 30, placeholder: "Name", oninput: e => { UI.newPlayer = e.target.value; } }), h("button", { onclick: addLocalPlayer }, "Add")));
-    }
-    if (open) {
-      const guessed = players.filter(p => p.picks && p.picks[r.n] && p.picks[r.n].guess != null).length;
-      put(sec, h("p", { class: "muted" }, guessed + " of " + players.length + " players have guessed. Revealing locks guesses for everyone."),
-        h("button", { disabled: guessed === 0 || !canAct(), onclick: doReveal }, "Lock and reveal"));
-    } else {
-      put(sec, h("label", { for: "nstat" }, "Next round"),
-        h("div", { class: "row" },
-          h("select", { id: "nstat", onchange: e => { UI.statNext = e.target.value; } },
-            h("option", { value: "runs", selected: UI.statNext === "runs" }, "International runs"),
-            h("option", { value: "wickets", selected: UI.statNext === "wickets" }, "International wickets")),
-          h("button", { disabled: players.length < 2 || !canAct(), onclick: startRound }, "Start round")),
-        players.length < 2 ? h("p", { class: "muted small" }, "Waiting for at least one friend to join.") : null);
-    }
-    out.push(sec);
-
-    // Exclusions
-    const ex = h("div", { class: "card" }, h("h2", null, "Excluded cricketers"),
-      h("p", { class: "muted small" }, "Excluded cricketers can't be picked by anyone in this game."));
-    const exList = meta.excluded.map(k => playerInfo(meta, k)).filter(Boolean);
-    put(ex, exList.length ? h("ul", { class: "list" }, exList.map(i => h("li", { class: "row between" }, h("span", null, i.name), h("button", { class: "sec sm", onclick: () => toggleExclude(i.key, false) }, "Remove")))) : h("p", { class: "muted" }, "None yet."),
-      h("label", { for: "exs" }, "Search to exclude"),
-      h("input", { id: "exs", "data-keep": "exs", value: UI.exSearch, placeholder: "e.g. Tendulkar", autocomplete: "off", oninput: e => { UI.exSearch = e.target.value; render(); } }));
-    const exHits = searchList(G, UI.exSearch, "runs", "exclude").filter(x => !x.excluded);
-    put(ex, h("ul", { class: "list" }, exHits.map(x => renderPlayerRow(x, () => toggleExclude(x.info.key, true), "Exclude", { danger: true, disabled: !!x.takenBy }))));
-    out.push(ex);
-
-    // Custom cricketer
-    out.push(h("div", { class: "card" }, h("h2", null, "Add a cricketer"),
-      h("p", { class: "muted small" }, "For current players or anyone not listed. Enter career totals (Test + ODI + T20I) from a source you trust. Leave one blank if not needed."),
-      h("label", { for: "cn" }, "Name"), h("input", { id: "cn", "data-keep": "cn", value: UI.customName, maxlength: 40, oninput: e => { UI.customName = e.target.value; } }),
+      h("label", { for: "gname" }, "Game name (optional)"),
+      h("input", { id: "gname", "data-keep": "gname", value: UI.newName, maxlength: 40, placeholder: "Saturday night", oninput: e => { UI.newName = e.target.value; } }),
+      h("label", { for: "pname" }, "Players"),
       h("div", { class: "row" },
-        h("div", { class: "grow" }, h("label", { for: "cr" }, "Career runs"), h("input", { id: "cr", "data-keep": "cr", inputmode: "numeric", value: UI.customRuns, oninput: e => { UI.customRuns = e.target.value; } })),
-        h("div", { class: "grow" }, h("label", { for: "cw" }, "Career wickets"), h("input", { id: "cw", "data-keep": "cw", inputmode: "numeric", value: UI.customWk, oninput: e => { UI.customWk = e.target.value; } }))),
-      h("div", { style: "margin-top:.7rem" }, h("button", { onclick: addCustom }, "Add cricketer"))));
+        h("input", { id: "pname", "data-keep": "pname", value: UI.newPlayer, maxlength: 24, placeholder: "Name", autocomplete: "off",
+          oninput: e => { UI.newPlayer = e.target.value; }, onkeydown: e => { if (e.key === "Enter") { e.preventDefault(); addNewPlayer(); } } }),
+        h("button", { onclick: addNewPlayer }, "Add")),
+      h("div", { style: "margin-top:.5rem" }, UI.newPlayers.map((n, i) => h("span", { class: "chip" }, n,
+        h("button", { "aria-label": "Remove " + n, onclick: () => { UI.newPlayers.splice(i, 1); render(); } }, "×")))),
+      h("label", null, "Cricketers each player picks"),
+      h("div", { class: "stepper" },
+        h("button", { class: "sec", "aria-label": "Fewer", disabled: UI.newN <= 1, onclick: () => { UI.newN--; render(); } }, "−"),
+        h("span", { class: "v" }, UI.newN),
+        h("button", { class: "sec", "aria-label": "More", disabled: UI.newN >= 6, onclick: () => { UI.newN++; render(); } }, "+"))),
+    h("button", { class: "wide", onclick: createGame }, "Create game")];
+}
 
-    // Finish
-    if (!open && meta.rounds.length) {
-      out.push(h("div", { class: "card" }, UI.confirmFinish
-        ? h("div", { class: "row" }, h("button", { class: "danger", onclick: finishGame }, "Yes, finish game"), h("button", { class: "sec", onclick: () => { UI.confirmFinish = false; render(); } }, "Cancel"))
-        : h("button", { class: "sec", onclick: () => { UI.confirmFinish = true; render(); } }, "Finish game")));
-    }
+function roundSetup(g) {
+  return h("div", { class: "card" },
+    h("h2", null, "Round " + (g.rounds.length + 1)),
+    h("div", { class: "seg" },
+      h("button", { class: UI.stat === "runs" ? "on" : "", onclick: () => { UI.stat = "runs"; UI.target = ""; render(); } }, "Runs"),
+      h("button", { class: UI.stat === "wickets" ? "on" : "", onclick: () => { UI.stat = "wickets"; UI.target = ""; render(); } }, "Wickets")),
+    h("label", { for: "target" }, "Target " + UI.stat),
+    h("div", { class: "row" },
+      h("input", { id: "target", "data-keep": "target", inputmode: "numeric", value: UI.target, placeholder: UI.stat === "runs" ? "e.g. 20000" : "e.g. 800", oninput: e => { UI.target = e.target.value; } }),
+      h("button", { class: "sec", onclick: randomTarget }, "Random")),
+    h("p", { class: "muted small", style: "margin-top:.6rem" }, g.players[g.rounds.length % g.players.length].name + " picks first this round."),
+    h("button", { class: "wide", onclick: startRound }, "Start round"));
+}
+
+function picksSoFar(g, r) {
+  return h("div", { class: "card" }, h("h2", null, "Picks so far"),
+    h("ul", { class: "list" }, r.order.map(pid => h("li", null, h("strong", null, pname(g, pid)), " ",
+      h("span", { class: "muted" }, r.picks[pid].map(p => p.name).join(", ") || "none yet")))));
+}
+
+function picking(g, r) {
+  const pid = whoseTurn(g, r), taken = takenIn(g), q = UI.search.trim().toLowerCase();
+  const hits = q.length >= 2 && DB.loaded ? DB.rows.filter(x => x[r.stat] && x.lower.includes(q)).slice(0, 12) : [];
+  const card = h("div", { class: "card" },
+    h("div", { class: "muted small" }, "Round " + r.no + " · " + STAT[r.stat] + " · target " + fmt(r.target)),
+    h("div", { class: "turn" }, pname(g, pid) + "'s pick"),
+    h("div", { class: "muted" }, "Cricketer " + (r.picks[pid].length + 1) + " of " + g.n),
+    h("label", { for: "search" }, "Search"),
+    h("input", { id: "search", "data-keep": "search", value: UI.search, placeholder: "Surname, e.g. Kohli", autocomplete: "off", autocapitalize: "off", oninput: e => { UI.search = e.target.value; render(); } }));
+  if (DB.failed) card.append(h("p", { class: "banner" }, "Couldn't load the player list. Type any name and add it; you'll enter totals at the end."));
+  else if (!DB.loaded) card.append(h("p", { class: "muted small" }, "Loading players..."));
+  card.append(h("ul", { class: "list" }, hits.map(x => {
+    const by = taken.get(x.lower);
+    return h("li", { class: "row between" },
+      h("span", { class: "grow" }, x.name, by ? [" ", h("span", { class: "pill taken" }, "Taken by " + pname(g, by))] : null),
+      h("button", { class: "sm", disabled: !!by, onclick: () => pick(x) }, "Pick"));
+  })));
+  // Offer a hand-typed cricketer only when the list has nothing, so a listed player can't be added twice under another spelling.
+  if (q.length >= 2 && !hits.length) {
+    card.append(h("div", { style: "margin-top:.5rem" },
+      h("button", { class: "sec wide", onclick: () => pick(null, UI.search) }, "Add “" + UI.search.trim() + "” yourself"),
+      h("p", { class: "muted small" }, "Not in the list? Add them and type their total when the round ends.")));
   }
+  card.append(h("div", { style: "margin-top:.8rem" }, h("button", { class: "sec sm", disabled: !totalPicks(r), onclick: undoPick }, "Undo last pick")));
+  return [card, picksSoFar(g, r)];
+}
 
-  // Leaderboard
-  const lb = leaderboard(G);
-  out.push(h("div", { class: "card" }, h("h2", null, "Leaderboard"),
-    h("table", null, h("thead", null, h("tr", null, h("th", null, "#"), h("th", null, "Player"), h("th", { class: "num" }, "Pts"), h("th", { class: "num" }, "Rnds"), h("th", { class: "num" }, "Exact"), h("th", { class: "num" }, "Wins"))),
-      h("tbody", null, lb.map((row, i) => h("tr", null, h("td", null, i + 1), h("td", null, row.name), h("td", { class: "num" }, h("strong", null, row.points)), h("td", { class: "num" }, row.rounds), h("td", { class: "num" }, row.exact), h("td", { class: "num" }, row.wins)))))));
+function totalsForm(g, r) {
+  return h("div", { class: "card" }, h("h2", null, "Enter the missing totals"),
+    h("p", { class: "muted small" }, "These were added by hand. Look up each career " + r.stat + " total (Test + ODI + T20I)."),
+    needsTotals(r).map(p => [h("label", null, p.name),
+      h("input", { "data-keep": "m:" + p.name, inputmode: "numeric", value: UI.manual[p.name] || "", oninput: e => { UI.manual[p.name] = e.target.value; } })]),
+    h("button", { class: "wide", style: "margin-top:.8rem", onclick: submitTotals }, "Show results"));
+}
 
-  // Results, newest first
-  for (const rd of [...meta.rounds].reverse().filter(x => x.status === "revealed")) {
-    const rows = scoreRound(rd.results);
-    out.push(h("div", { class: "card" }, h("h2", null, "Round " + rd.n + " results: " + STAT_LABEL[rd.stat]),
-      h("ul", { class: "list" }, rows.map(s => {
-        const pname = (G.players[s.pid] || {}).name || "?";
-        const key = rd.n + ":" + s.pid;
-        return h("li", null,
-          h("div", { class: "row between" }, h("span", null, s.place === 1 ? h("span", { class: "win" }, s.exact ? "Exact! " : "Closest: ") : null, pname + " picked " + s.name), h("strong", null, "+" + s.points)),
-          h("div", { class: "muted small" }, "Guess " + fmt(s.guess) + " · Actual " + fmt(s.actual) + " · Off by " + fmt(s.abs) + (s.corrected ? " · corrected by host" : "")),
-          s.parts ? h("div", { class: "muted small" }, "Test " + fmt(s.parts[0]) + " · ODI " + fmt(s.parts[1]) + " · T20I " + fmt(s.parts[2])) : null,
-          host && !meta.finished ? h("div", { class: "row", style: "margin-top:.4rem" },
-            h("input", { "data-keep": "corr" + key, inputmode: "numeric", placeholder: "Correct total?", value: UI.corr[key] || "", oninput: e => { UI.corr[key] = e.target.value; } }),
-            h("button", { class: "sec sm", onclick: () => doCorrect(rd.n, s.pid) }, "Fix")) : null);
-      }))));
-  }
+function resultCard(g, r, open) {
+  const rows = results(g, r), winners = rows.filter(x => x.win).map(x => x.name);
+  return h("div", { class: "card" },
+    h("div", { class: "muted small" }, "Round " + r.no + " · " + STAT[r.stat] + " · target " + fmt(r.target)),
+    h("div", { class: "big win" }, (winners.length > 1 ? "Tie: " + winners.join(" & ") : winners[0] + " wins") + " 🏆"),
+    h("ul", { class: "list" }, rows.map(x => h("li", null,
+      h("details", { open: open },
+        h("summary", null, h("span", { class: x.win ? "win" : "" }, x.name), " · ", h("span", { class: "num" }, fmt(x.total)),
+          h("span", { class: "muted" }, x.diff === 0 ? " · exact!" : " · " + fmt(x.abs) + (x.diff > 0 ? " over" : " under"))),
+        h("ul", { class: "list small" }, x.picks.map((p, i) => {
+          const key = r.no + ":" + x.pid + ":" + i, val = pickValue(p);
+          return h("li", null,
+            h("div", { class: "row between" },
+              h("span", { class: "grow" }, p.name),
+              h("span", { class: "num" }, val == null ? "?" : fmt(val), p.fix != null ? " (fixed)" : p.manual ? " (entered)" : p.src === "a" ? " ≈" : ""),
+              UI.editing === key ? null : h("button", { class: "sec sm", onclick: () => { UI.editing = key; UI.editVal = val == null ? "" : String(val); render(); } }, "Fix")),
+            p.parts && p.fix == null ? h("div", { class: "muted" }, "Test " + fmt(p.parts[0]) + " · ODI " + fmt(p.parts[1]) + " · T20I " + fmt(p.parts[2])) : null,
+            UI.editing === key ? h("div", { class: "row", style: "margin-top:.4rem" },
+              h("input", { "data-keep": "fix", inputmode: "numeric", value: UI.editVal, oninput: e => { UI.editVal = e.target.value; } }),
+              h("button", { class: "sm", onclick: () => saveFix(r.no, x.pid, i) }, "Save"),
+              h("button", { class: "sec sm", onclick: () => { UI.editing = null; render(); } }, "Cancel")) : null);
+        })))))));
+}
+
+function screenGame() {
+  const g = game();
+  if (!g) { UI.screen = "home"; return screenHome(); }
+  const r = lastRound(g);
+  const out = [h("div", { class: "row between" }, h("button", { class: "sec sm", onclick: home }, "← All games"), h("span", { class: "muted small" }, g.n + " cricketers each")),
+    h("h1", null, g.name)];
+  if (r && r.status === "picking") out.push(picking(g, r));
+  else if (r && r.status === "totals") out.push(totalsForm(g, r), picksSoFar(g, r));
+  else { if (r) out.push(resultCard(g, r, true)); out.push(roundSetup(g)); }
+
+  out.push(h("div", { class: "card" }, h("h2", null, "Round wins"),
+    h("table", null, h("tbody", null, scoreboard(g).map(s => h("tr", null, h("td", null, s.name), h("td", { class: "r" }, h("strong", null, s.wins))))))));
+
+  const past = g.rounds.filter(x => x.status === "done" && x !== r).reverse();
+  if (past.length) out.push(h("h2", { style: "margin-top:1.2rem" }, "Earlier rounds"), past.map(x => resultCard(g, x, false)));
+  out.push(h("p", { class: "muted small" },
+    "Totals marked ≈ come from Cricsheet ball-by-ball data" + (DB.cutoff ? " up to " + DB.cutoff : "") +
+    " and can be short, especially for older careers. Players listed with full names (e.g. Sachin Tendulkar) use final career figures typed from memory. Tap Fix to correct any total."));
   return out;
 }
 
 function render() {
-  const app = $("#app");
   const active = document.activeElement;
   const keep = active && active.dataset ? active.dataset.keep : null;
-  const selStart = keep ? active.selectionStart : null, selEnd = keep ? active.selectionEnd : null;
+  const sel = keep ? [active.selectionStart, active.selectionEnd] : null;
   const y = window.scrollY;
-  let kids;
-  if (S.screen === "home") kids = renderHome();
-  else if (S.screen === "loading") kids = [h("h1", null, "Cricket Challenge"), h("p", { class: "muted" }, S.slowNote ? "Can't reach the shared game yet. Check your connection, or that this link allows playing. Still trying..." : "Loading game..."), h("button", { class: "sec", onclick: leaveGame }, "Back")];
-  else if (S.screen === "joinname") kids = [h("h1", null, S.G && S.G.meta ? S.G.meta.name : "Join game"), h("div", { class: "card" }, h("h2", null, "Join this game"),
-      h("label", { for: "jn2" }, "Your name"), h("input", { id: "jn2", "data-keep": "jn2", value: UI.jName, maxlength: 30, oninput: e => { UI.jName = e.target.value; } }),
-      h("div", { style: "margin-top:.8rem" }, h("button", { onclick: () => joinNamed(UI.jName) }, "Join"))), h("button", { class: "sec", onclick: leaveGame }, "Back")];
-  else kids = renderGame();
-  app.replaceChildren(...kids.flat().filter(Boolean));
+  const kids = UI.screen === "new" ? screenNew() : UI.screen === "game" ? screenGame() : screenHome();
+  $("#app").replaceChildren(...[kids].flat(3).filter(k => k != null && k !== false));
   if (keep) {
-    const el = document.querySelector('[data-keep="' + keep + '"]');
-    if (el) { el.focus(); try { el.setSelectionRange(selStart, selEnd); } catch (e) {} }
+    const el = document.querySelector('[data-keep="' + CSS.escape(keep) + '"]');
+    if (el) { el.focus(); try { el.setSelectionRange(sel[0], sel[1]); } catch (e) {} }
   }
   window.scrollTo(0, y);
 }
 
 render();
-initCaps();
+loadData();
 </script>
 </body>
 </html>
