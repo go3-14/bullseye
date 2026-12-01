@@ -23,12 +23,12 @@
  *   alias: Cricsheet scorecard name for verified players (searchable); asOf: Cricinfo fetch date.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { aggregateZips, loadPeopleCsv, loadZips } from "../src/ingest/download";
+import { aggregateZips, forEachMatch, loadPeopleCsv, loadZips } from "../src/ingest/download";
 import { parsePeopleCsv } from "../src/ingest/people";
 import { LEGEND_CRICINFO_IDS } from "../src/play/legendIds";
 import { cleanLabel, pickNames } from "../src/play/names";
 import { pickStat } from "../src/play/merge";
-import { sumTotals, type FormatTotals, type PlayerTotals } from "../src/ingest/cricsheet";
+import { BOWLER_WICKET_KINDS, formatOf, sumTotals, type FormatTotals, type PlayerTotals } from "../src/ingest/cricsheet";
 import { parseScrapedFile } from "../src/scrape/loadPlan";
 import type { ScrapedPlayer } from "../src/scrape/types";
 
@@ -146,6 +146,42 @@ function loadWikiLists(file: string): { fetched: string; players: Record<string,
 }
 const listParts = (e: WikiEntry | undefined, stat: "runs" | "wickets"): Parts | null =>
   e ? [e.test?.[stat] ?? 0, e.odi?.[stat] ?? 0, e.t20i?.[stat] ?? 0] : null;
+
+/**
+ * Runs and wickets for composite teams (ICC World XI, Asia XI, Africa XI). These
+ * are official internationals, but per-country lists leave them out, so they are
+ * added back from Cricsheet (which covers every such match, all from 2005 on).
+ */
+const COMPOSITE = new Set(["ICC World XI", "World XI", "Asia XI", "Africa XI"]);
+type Inn = { team?: string; super_over?: boolean; overs?: { deliveries?: { batter?: string; bowler?: string; runs?: { batter?: number }; wickets?: { kind?: string }[] }[] }[] };
+function compositeTotals(zips: Uint8Array[]): Map<string, { runs: Parts; wickets: Parts }> {
+  const out = new Map<string, { runs: Parts; wickets: Parts }>();
+  const idx = { test: 0, odi: 1, t20i: 2 } as const;
+  forEachMatch(zips, (m) => {
+    const i = m.info as (NonNullable<typeof m.info> & { teams?: string[] }) | undefined;
+    if (!i || i.gender !== "male" || !i.teams?.some((t) => COMPOSITE.has(t))) return;
+    const f = formatOf(i);
+    if (!f) return;
+    const people = i.registry?.people ?? {};
+    const get = (name: string) => {
+      const id = people[name];
+      if (!id) return null;
+      const e = out.get(id) ?? { runs: [0, 0, 0] as Parts, wickets: [0, 0, 0] as Parts };
+      out.set(id, e);
+      return e;
+    };
+    for (const inn of (m.innings ?? []) as Inn[]) {
+      if (inn.super_over) continue;
+      const battingComposite = COMPOSITE.has(inn.team ?? "");
+      for (const o of inn.overs ?? []) for (const d of o.deliveries ?? []) {
+        if (battingComposite && d.batter && d.runs?.batter) { const e = get(d.batter); if (e) e.runs[idx[f]] += d.runs.batter; }
+        if (!battingComposite && d.bowler) for (const w of d.wickets ?? []) if (w.kind && BOWLER_WICKET_KINDS.has(w.kind)) { const e = get(d.bowler); if (e) e.wickets[idx[f]] += 1; }
+      }
+    }
+  });
+  return out;
+}
+const addParts = (a: Parts | null, b: Parts | undefined): Parts | null => (a && b ? (a.map((v, i) => v + b[i]!) as Parts) : a);
 const nz = (p: Parts | null): Parts | null => (p && p[0] + p[1] + p[2] > 0 ? p : null);
 
 /** Legends' figures checked by web search (data/legends-verified.json). Null fields were not verified. */
@@ -184,7 +220,9 @@ async function main() {
     return id ? names[id] : undefined;
   };
   const checked = loadCheckedLegends("data/legends-verified.json");
-  const agg = aggregateZips(await loadZips(files), ["male"]);
+  const zips = await loadZips(files);
+  const agg = aggregateZips(zips, ["male"]);
+  const composite = compositeTotals(zips);
   const career = (p: PlayerTotals) => sumTotals(p.runs) + sumTotals(p.wickets) * 20;
   const players = [...agg.players.values()].filter((p) => sumTotals(p.runs) > 0 || sumTotals(p.wickets) > 0 || verified.has(p.externalId));
   const usedTitles = new Set<string>();
@@ -196,7 +234,7 @@ async function main() {
   const weightOf = (r: Parts | null, w: Parts | null) => (r ? r[0] + r[1] + r[2] : 0) + (w ? w[0] + w[1] + w[2] : 0) * 20;
 
   interface Out { base: string; r: Parts | null; w: Parts | null; src: string; alias: string; asof: string; legal: string | null;
-    weight: number; legend: boolean; ballR: Parts | null; ballW: Parts | null; fixed: boolean }
+    weight: number; legend: boolean; ballR: Parts | null; ballW: Parts | null; fixed: boolean; csId?: string }
   const outs: Out[] = [];
   let used = 0;
 
@@ -217,8 +255,9 @@ async function main() {
     const v = cs ? verified.get(cs.externalId) : undefined;
     if (v) used++;
     const c = checked.players[name];
-    const [r, rs] = pickStat({ scraped: v ? parts(v.runs) : undefined, checked: c?.runs ?? undefined, list: listParts(le, "runs"), memory: runs, ball: cs ? parts(cs.runs) : null });
-    const [w, ws] = pickStat({ scraped: v ? parts(v.wickets) : undefined, checked: c?.wickets ?? undefined, list: listParts(le, "wickets"), memory: wkts, ball: cs ? parts(cs.wickets) : null });
+    const comp = cs ? composite.get(cs.externalId) : undefined;
+    const [r, rs] = pickStat({ scraped: v ? parts(v.runs) : undefined, checked: c?.runs ?? undefined, list: addParts(listParts(le, "runs"), comp?.runs), memory: runs, ball: cs ? parts(cs.runs) : null });
+    const [w, ws] = pickStat({ scraped: v ? parts(v.wickets) : undefined, checked: c?.wickets ?? undefined, list: addParts(listParts(le, "wickets"), comp?.wickets), memory: wkts, ball: cs ? parts(cs.wickets) : null });
     const src = rs + ws;
     const legal = pickNames(name, name, n?.legal ?? (n?.wiki ? titles[n.wiki] ?? null : null)).legal;
     const asof = src.includes("c") ? v!.fetchedAt.slice(0, 10) : src.includes("v") ? checked.checked : "";
@@ -232,8 +271,9 @@ async function main() {
     const le = listEntry(n?.wiki);
     const v = verified.get(p.externalId);
     if (v) used++;
-    const [r, rs] = pickStat({ scraped: v ? parts(v.runs) : undefined, list: listParts(le, "runs"), ball: parts(p.runs) });
-    const [w, ws] = pickStat({ scraped: v ? parts(v.wickets) : undefined, list: listParts(le, "wickets"), ball: parts(p.wickets) });
+    const comp = composite.get(p.externalId);
+    const [r, rs] = pickStat({ scraped: v ? parts(v.runs) : undefined, list: addParts(listParts(le, "runs"), comp?.runs), ball: parts(p.runs) });
+    const [w, ws] = pickStat({ scraped: v ? parts(v.wickets) : undefined, list: addParts(listParts(le, "wickets"), comp?.wickets), ball: parts(p.wickets) });
     const { name, legal } = pickNames(p.name, v?.name ?? n?.label ?? null, n?.legal ?? (n?.wiki ? titles[n.wiki] ?? null : null));
     const src = rs + ws;
     if (!le && !v) {
@@ -241,20 +281,21 @@ async function main() {
       unmatchedByName.set(k, unmatchedByName.has(k) ? -1 : outs.length); // -1: ambiguous, never merge by name
     }
     outs.push({ base: name, r, w, src, alias: name !== p.name ? p.name : "", asof: src.includes("c") ? v!.fetchedAt.slice(0, 10) : "",
-      legal, weight: weightOf(r, w), legend: false, ballR: parts(p.runs), ballW: parts(p.wickets), fixed: !!v });
+      legal, weight: weightOf(r, w), legend: false, ballR: parts(p.runs), ballW: parts(p.wickets), fixed: !!v, csId: p.externalId });
   }
 
   // 3. Players only in the Wikipedia lists (Afghanistan, everyone before ball-by-ball records, ...).
   let added = 0, mergedByName = 0;
   for (const [title, le] of Object.entries(lists.players)) {
     if (usedTitles.has(title)) continue;
-    const base = cleanLabel(title) ?? le.name;
+    const base = title.startsWith("~") ? le.name : cleanLabel(title) ?? le.name;
     const idx = unmatchedByName.get(base.toLowerCase());
     if (idx !== undefined && idx >= 0) {
       // Same name as exactly one unmatched Cricsheet player: the same person (link titles can differ from Wikidata's).
       const o = outs[idx]!;
-      const [r, rs] = pickStat({ list: listParts(le, "runs"), ball: o.ballR });
-      const [w, ws] = pickStat({ list: listParts(le, "wickets"), ball: o.ballW });
+      const comp = o.csId ? composite.get(o.csId) : undefined;
+      const [r, rs] = pickStat({ list: addParts(listParts(le, "runs"), comp?.runs), ball: o.ballR });
+      const [w, ws] = pickStat({ list: addParts(listParts(le, "wickets"), comp?.wickets), ball: o.ballW });
       Object.assign(o, { r, w, src: rs + ws, weight: weightOf(r, w), legal: o.legal ?? pickNames(base, base, titles[title] ?? null).legal });
       unmatchedByName.set(base.toLowerCase(), -1);
       usedTitles.add(title);
