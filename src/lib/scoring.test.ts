@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { scoreRound, totalPoints } from "./scoring";
+import { scoreJudged, scoreRound, totalPoints } from "./scoring";
 
 const g = (id: string, value: number) => ({ id, participantId: id, value });
 
@@ -43,6 +43,21 @@ describe("scoreRound", () => {
     expect(() => scoreRound([g("a", -1)], 10)).toThrow(RangeError);
     expect(() => scoreRound([g("a", 1)], -10)).toThrow(RangeError);
     expect(() => scoreRound([g("a", NaN)], 10)).toThrow(RangeError);
+  });
+});
+
+describe("scoreJudged", () => {
+  it("ranks guesses against different actuals by absolute difference", () => {
+    const res = scoreJudged([
+      { id: "a", participantId: "a", value: 27000, actual: 27599 }, // off by 599
+      { id: "b", participantId: "b", value: 500, actual: 520 }, // off by 20
+      { id: "c", participantId: "c", value: 300, actual: 300 }, // exact
+    ]);
+    expect(res.map((r) => [r.id, r.placement, r.points])).toEqual([
+      ["c", 1, 10],
+      ["b", 2, 3],
+      ["a", 3, 1],
+    ]);
   });
 });
 

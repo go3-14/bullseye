@@ -1,62 +1,77 @@
 import { DEFAULT_SCORING, type Guess, type ScoredGuess, type ScoringConfig } from "./types";
 
+/** A guess paired with the actual value it is judged against. */
+export interface JudgedGuess extends Guess {
+  actual: number;
+}
+
+function assertNonNegative(label: string, n: number): void {
+  if (!Number.isFinite(n) || n < 0) {
+    throw new RangeError(`${label} must be a non-negative finite number`);
+  }
+}
+
 /**
- * Score every guess against the actual value.
+ * Score guesses where each one has its own actual value (each participant
+ * picked a different cricketer). Everyone is ranked together by absolute
+ * difference.
  *
  * - Closest guesses rank first; ties share a placement (1, 1, 3, ...).
- * - A guess equal to the actual value earns `exactPoints` instead of the
+ * - A guess equal to its actual value earns `exactPoints` instead of the
  *   placement points.
  * - Otherwise points come from `placementPoints[placement - 1]` (0 if absent).
  *
  * Results are returned in placement order, then in input order for ties.
  */
-export function scoreRound(
-  guesses: Guess[],
-  actual: number,
+export function scoreJudged(
+  guesses: JudgedGuess[],
   config: ScoringConfig = DEFAULT_SCORING,
 ): ScoredGuess[] {
-  if (!Number.isFinite(actual) || actual < 0) {
-    throw new RangeError("actual must be a non-negative finite number");
-  }
   for (const g of guesses) {
-    if (!Number.isFinite(g.value) || g.value < 0) {
-      throw new RangeError(`guess ${g.id} must be a non-negative finite number`);
-    }
+    assertNonNegative(`guess ${g.id}`, g.value);
+    assertNonNegative(`actual for ${g.id}`, g.actual);
   }
 
   const withDiff = guesses.map((g, index) => ({
     g,
     index,
-    difference: g.value - actual,
-    absDifference: Math.abs(g.value - actual),
+    difference: g.value - g.actual,
+    absDifference: Math.abs(g.value - g.actual),
   }));
-
   withDiff.sort((a, b) => a.absDifference - b.absDifference || a.index - b.index);
 
   const scored: ScoredGuess[] = [];
   let placement = 0;
   withDiff.forEach((item, i) => {
     const prev = withDiff[i - 1];
-    if (!prev || prev.absDifference !== item.absDifference) {
-      placement = i + 1;
-    }
+    if (!prev || prev.absDifference !== item.absDifference) placement = i + 1;
     const exact = item.absDifference === 0;
-    const points = exact
-      ? config.exactPoints
-      : (config.placementPoints[placement - 1] ?? 0);
     scored.push({
       id: item.g.id,
       participantId: item.g.participantId,
       guess: item.g.value,
-      actual,
+      actual: item.g.actual,
       difference: item.difference,
       absDifference: item.absDifference,
       placement,
       exact,
-      points,
+      points: exact ? config.exactPoints : (config.placementPoints[placement - 1] ?? 0),
     });
   });
   return scored;
+}
+
+/** Score guesses that all target the same actual value. */
+export function scoreRound(
+  guesses: Guess[],
+  actual: number,
+  config: ScoringConfig = DEFAULT_SCORING,
+): ScoredGuess[] {
+  assertNonNegative("actual", actual);
+  return scoreJudged(
+    guesses.map((g) => ({ ...g, actual })),
+    config,
+  );
 }
 
 /** Sum points per participant across many scored rounds. */
