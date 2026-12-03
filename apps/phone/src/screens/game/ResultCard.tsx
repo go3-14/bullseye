@@ -63,7 +63,7 @@ export function ResultCard({ g, r, db, commit, latest }: { g: Game; r: Round; db
                       <li key={pickKey(p)} className="py-2.5">
                         <div className="flex items-center gap-2">
                           <div className="min-w-0 flex-1">
-                            <div className="truncate text-sm font-medium">{p.name}</div>
+                            <div className="text-sm font-medium break-words">{p.name}</div>
                             {p.legal && p.legal !== p.name && <div className="text-muted-foreground truncate text-xs">{p.legal}</div>}
                           </div>
                           <span className="text-sm font-semibold tabular-nums">
@@ -77,9 +77,9 @@ export function ResultCard({ g, r, db, commit, latest }: { g: Game; r: Round; db
                             </Button>
                           )}
                         </div>
-                        {p.parts && p.fix == null && (
+                        {p.fix == null && (p.parts || source) && (
                           <div className="text-muted-foreground mt-1 text-xs tabular-nums">
-                            Test {fmt(p.parts[0])}, ODI {fmt(p.parts[1])}, T20I {fmt(p.parts[2])}
+                            {p.parts && <span className="block">Test {fmt(p.parts[0])}, ODI {fmt(p.parts[1])}, T20I {fmt(p.parts[2])}</span>}
                             {source && <span className="block">Source: {source}</span>}
                           </div>
                         )}

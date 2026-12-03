@@ -27,6 +27,9 @@
   --win: #FFC53D;
   --win-foreground: #1C1845;
   --warn: #855200;
+  --movies: #6446E8;
+  --cricket: #0B7F63;
+  --on-kind: #FFFFFF;
   --player-foreground: #1C1845;
   --player-1: #FFB4A2;
   --player-2: #9FE3C4;
@@ -37,6 +40,9 @@
 }
 
 .dark {
+  --movies: #AD9CFF;
+  --cricket: #52D3AF;
+  --on-kind: #17142E;
   --background: #17142E;
   --foreground: #F1F0FF;
   --card: #231F45;
@@ -100,6 +106,9 @@
   --color-win: var(--win);
   --color-win-foreground: var(--win-foreground);
   --color-warn: var(--warn);
+  --color-movies: var(--movies);
+  --color-cricket: var(--cricket);
+  --color-on-kind: var(--on-kind);
   --color-player-foreground: var(--player-foreground);
   --color-player-1: var(--player-1);
   --color-player-2: var(--player-2);

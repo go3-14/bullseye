@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { AppBar } from "@/components/AppBar";
+import { kindOf } from "@/game/metrics";
 import { lastRound } from "@/game/rules";
 import type { PlayersState } from "@/game/usePlayers";
 import type { Game } from "@/game/types";
@@ -41,12 +42,19 @@ export function GameScreen({ g, players, commit, onHome }: { g: Game; players: P
           </section>
         )}
         <details className="text-muted-foreground px-1 pb-6 text-sm">
-          <summary className="min-h-11 cursor-pointer py-3">Where the totals come from</summary>
-          <p className="leading-relaxed">
-            Each total shows its source. “Wikipedia” figures come from Wikipedia's per-country player lists and can lag a match or two for
-            active players. “Checked” means a retired great's final figures were checked against published sources. Totals marked ≈ come from
-            Cricsheet ball-by-ball data{db?.cutoff ? ` up to ${db.cutoff}` : ""} and can be short. Tap the pencil to correct any total.
-          </p>
+          <summary className="min-h-11 cursor-pointer py-3">{kindOf(g) === "movies" ? "Where the ratings come from" : "Where the totals come from"}</summary>
+          {kindOf(g) === "movies" ? (
+            <p className="leading-relaxed">
+              Ratings are fetched from MDBList when you reveal a round, then saved with it. MDBList keeps its own copy of Letterboxd and IMDb
+              ratings, which can trail the sites, by months for some older or smaller films. Tap the pencil to correct any rating.
+            </p>
+          ) : (
+            <p className="leading-relaxed">
+              Each total shows its source. “Wikipedia” figures come from Wikipedia's per-country player lists and can lag a match or two for
+              active players. “Checked” means a retired great's final figures were checked against published sources. Totals marked ≈ come from
+              Cricsheet ball-by-ball data{db?.cutoff ? ` up to ${db.cutoff}` : ""} and can be short. Tap the pencil to correct any total.
+            </p>
+          )}
         </details>
       </div>
     </>

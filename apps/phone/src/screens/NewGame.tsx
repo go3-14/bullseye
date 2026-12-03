@@ -8,8 +8,11 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "
 import { AppBar } from "@/components/AppBar";
 import { Chip } from "@/components/Chip";
 import { PlayerAvatar } from "@/components/PlayerAvatar";
+import { KINDS } from "@/game/metrics";
+import type { GameKind } from "@/game/types";
 
-export function NewGame({ onCancel, onCreate }: { onCancel: () => void; onCreate: (name: string, players: string[], n: number) => void }) {
+export function NewGame({ kind, onCancel, onCreate }: { kind: GameKind; onCancel: () => void; onCreate: (name: string, players: string[], n: number) => void }) {
+  const { one } = KINDS[kind];
   const [name, setName] = useState("");
   const [player, setPlayer] = useState("");
   const [players, setPlayers] = useState<string[]>([]);
@@ -36,7 +39,7 @@ export function NewGame({ onCancel, onCreate }: { onCancel: () => void; onCreate
 
   return (
     <>
-      <AppBar title="New game" onBack={onCancel} backLabel="Cancel" />
+      <AppBar title={`New ${kind === "movies" ? "movie" : "cricket"} game`} onBack={onCancel} backLabel="Cancel" />
       <FieldGroup className="gap-7">
         <Field>
           <FieldLabel htmlFor="pname">Who's playing?</FieldLabel>
@@ -63,7 +66,7 @@ export function NewGame({ onCancel, onCreate }: { onCancel: () => void; onCreate
         </Field>
         <Field orientation="horizontal">
           <FieldContent>
-            <FieldTitle id="each-label">Cricketers each</FieldTitle>
+            <FieldTitle id="each-label">{kind === "movies" ? "Movies" : "Cricketers"} each</FieldTitle>
             <FieldDescription>Picked by every player, every round.</FieldDescription>
           </FieldContent>
           <div className="bg-card flex items-center gap-1 rounded-full border p-1" role="group" aria-labelledby="each-label">
@@ -74,7 +77,7 @@ export function NewGame({ onCancel, onCreate }: { onCancel: () => void; onCreate
         </Field>
         <Field>
           <FieldLabel htmlFor="gname">Game name (optional)</FieldLabel>
-          <Input id="gname" className="bg-card h-11" value={name} maxLength={40} placeholder="Saturday night" onChange={(e) => setName(e.target.value)} />
+          <Input id="gname" className="bg-card h-11" value={name} maxLength={40} placeholder={`Saturday ${one} night`} onChange={(e) => setName(e.target.value)} />
         </Field>
         <Button size="lg" className="h-14 w-full rounded-full text-lg" onClick={create}>Create game</Button>
       </FieldGroup>

@@ -61,6 +61,7 @@ export function sourceLabel(src: string | undefined, asof: string | null | undef
     case "v": return "checked" + (asof ? " " + asof : "");
     case "w": return "Wikipedia" + (db?.listsFetched ? ", " + db.listsFetched : "");
     case "a": return "≈ Cricsheet";
+    case "md": return "MDBList" + (asof ? ", updated " + asof : "");
     case "m": return "from memory";
     default: return "";
   }

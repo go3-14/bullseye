@@ -1,4 +1,4 @@
-import { Plus, Trash2, Trophy, Users } from "lucide-react";
+import { Clapperboard, Trash2, Trophy, Users, Volleyball } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -7,13 +7,22 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { Badge } from "@/components/ui/badge";
+import { KeyField } from "@/components/KeyField";
 import { PlayerAvatar } from "@/components/PlayerAvatar";
+import { KINDS, kindOf } from "@/game/metrics";
 import { scoreboard } from "@/game/rules";
-import type { Game } from "@/game/types";
+import type { Game, GameKind } from "@/game/types";
+import { cn } from "@/lib/utils";
 import { plural } from "./game/shared";
 
+const TILES = [
+  { kind: "movies", title: "New movie game", hint: "Letterboxd or IMDb", icon: Clapperboard, colour: "bg-movies" },
+  { kind: "cricket", title: "New cricket game", hint: "Runs or wickets", icon: Volleyball, colour: "bg-cricket" },
+] as const;
+
 export function Home({ games, saveOk, onNew, onOpen, onDelete }: {
-  games: Game[]; saveOk: boolean; onNew: () => void; onOpen: (id: string) => void; onDelete: (id: string) => void;
+  games: Game[]; saveOk: boolean; onNew: (kind: GameKind) => void; onOpen: (id: string) => void; onDelete: (id: string) => void;
 }) {
   return (
     <div className="flex flex-col gap-6 pt-8">
@@ -23,9 +32,18 @@ export function Home({ games, saveOk, onNew, onOpen, onDelete }: {
           Set a target and take turns picking. Whoever's picks add up closest wins the round.
         </p>
       </header>
-      <Button size="lg" className="h-14 w-full rounded-full text-lg" onClick={onNew}>
-        <Plus data-icon="inline-start" /> New game
-      </Button>
+      <div className="grid grid-cols-2 gap-3">
+        {TILES.map(({ kind, title, hint, icon: Icon, colour }) => (
+          <button key={kind} type="button" onClick={() => onNew(kind)}
+            className={cn("focus-visible:ring-ring flex min-h-36 flex-col items-start justify-between gap-3 rounded-3xl p-4 text-left text-on-kind outline-none transition-transform focus-visible:ring-[3px] focus-visible:ring-offset-2 active:scale-[0.98]", colour)}>
+            <Icon className="size-8" />
+            <span>
+              <span className="font-display block text-xl leading-tight font-extrabold">{title}</span>
+              <span className="block text-sm">{hint}</span>
+            </span>
+          </button>
+        ))}
+      </div>
       {!saveOk && (
         <Alert>
           <AlertDescription>This browser isn't saving data, so games will be lost when you close the page.</AlertDescription>
@@ -55,7 +73,10 @@ export function Home({ games, saveOk, onNew, onOpen, onDelete }: {
                       {g.name}
                     </button>
                   </CardTitle>
-                  <CardDescription>{g.n} each, {plural(played, "round")} played</CardDescription>
+                  <CardDescription className="flex flex-wrap items-center gap-2">
+                    <Badge variant="secondary" className="rounded-full">{KINDS[kindOf(g)].label}</Badge>
+                    <span>{g.n} each, {plural(played, "round")} played</span>
+                  </CardDescription>
                   <CardAction className="relative z-[1]">
                     <AlertDialog>
                       <AlertDialogTrigger asChild>
@@ -96,6 +117,7 @@ export function Home({ games, saveOk, onNew, onOpen, onDelete }: {
           })}
         </section>
       )}
+      <div className="pb-6"><KeyField /></div>
     </div>
   );
 }
