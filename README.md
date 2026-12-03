@@ -89,6 +89,7 @@ A separate app for playing on one phone, no server of its own. It has two kinds 
 - Each player's picks are added up; closest to the target wins the round, and ties share the win. At the reveal a line shows who landed under or over the target.
 - Any figure can be fixed after the reveal.
 - Light or dark following the phone, built with React, Tailwind and [shadcn/ui](https://ui.shadcn.com).
+- Published at https://gopi.is-a.dev/cricket-game/ by `.github/workflows/pages.yml` on every push to `main` or `feat/movie-game` that touches the phone app.
 - `npm run dev:phone` runs it locally; `npm run build` writes the static site to `apps/phone/dist/`.
 
 ### Movie games
@@ -121,7 +122,7 @@ Cricinfo blocks cloud servers, so this has to run from your own internet connect
    ```
 3. It first checks one page (Virat Kohli). If it stops there, copy what it printed (not the saved HTML file) and send it to Claude so the page reader can be adjusted.
 4. You can stop it with Ctrl+C at any time and run it again; pages already fetched are cached and skipped.
-5. When it finishes, push the new data and ask Claude to republish the game:
+5. When it finishes, push the new data. GitHub Pages republishes the game a minute or two later:
    ```bash
    git add apps/phone/public/players.json
    git commit -m "data: refresh player figures from Cricinfo"
