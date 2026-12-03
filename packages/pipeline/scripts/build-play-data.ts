@@ -18,11 +18,13 @@
  *
  * Relative paths (including --file and --scraped) are from packages/pipeline.
  *
- * Output: { cutoff, listsFetched, players: [[name, runs|null, wickets|null, sources, alias?, asOf?, legalName?]] }
+ * Output: { cutoff, listsFetched, teams, players: [[name, runs|null, wickets|null, sources, alias?, asOf?, legalName?, team?, lastYear?]] }
  *   runs / wickets: [test, odi, t20i]
  *   sources: two characters, runs then wickets: "c" Cricinfo, "v" checked by web search
  *     (data/legends-verified.json), "w" Wikipedia list, "a" approximate (Cricsheet), "-" none.
  *   alias: Cricsheet scorecard name for verified players (searchable); asOf: Cricinfo fetch date.
+ *   team: index into `teams` (0 = unknown) of the countries in the Wikipedia lists, e.g. "India";
+ *   lastYear: their last international year there.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
@@ -37,11 +39,11 @@ import type { ScrapedPlayer } from "../src/scrape/types";
 
 const OUT = "../../apps/phone/public/players.json";
 const parts = (t: FormatTotals): Parts => [t.test, t.odi, t.t20i];
-/** [display name, runs, wickets, sources, alias?, as-of date?, full legal name?] */
-type Row = [string, Parts | null, Parts | null, string, string?, string?, string?];
+/** [display name, runs, wickets, sources, alias?, as-of date?, full legal name?, team?, last year?] */
+type Row = [string, Parts | null, Parts | null, string, string?, string?, string?, number?, number?];
 /** Build a row, dropping empty trailing optional fields to keep the file small. */
-function row(name: string, r: Parts | null, w: Parts | null, src: string, alias = "", asOf = "", legal = ""): Row {
-  const out: Row = [name, r, w, src, alias, asOf, legal];
+function row(name: string, r: Parts | null, w: Parts | null, src: string, alias = "", asOf = "", legal = "", team = 0, last = 0): Row {
+  const out: Row = [name, r, w, src, alias, asOf, legal, team, last];
   while (out.length > 4 && !out[out.length - 1]) out.pop();
   return out;
 }
@@ -147,10 +149,11 @@ async function main() {
     usedTitles.add(title);
     return lists.players[title];
   };
+  const teamOf = (le: WikiEntry | undefined) => ({ team: le?.countries.join(" and ") ?? "", last: le?.last ?? 0 });
   const weightOf = (r: Parts | null, w: Parts | null) => (r ? r[0] + r[1] + r[2] : 0) + (w ? w[0] + w[1] + w[2] : 0) * 20;
 
   interface Out { base: string; r: Parts | null; w: Parts | null; src: string; alias: string; asof: string; legal: string | null;
-    weight: number; legend: boolean; ballR: Parts | null; ballW: Parts | null; csId?: string }
+    weight: number; legend: boolean; ballR: Parts | null; ballW: Parts | null; csId?: string; team: string; last: number }
   const outs: Out[] = [];
   let used = 0;
 
@@ -179,7 +182,7 @@ async function main() {
     const src = rs + ws;
     const legal = pickNames(name, name, n?.legal ?? (n?.wiki ? titles[n.wiki] ?? null : null)).legal;
     const asof = src.includes("c") ? v!.fetchedAt.slice(0, 10) : src.includes("v") ? checked.checked : "";
-    outs.push({ base: name, r, w, src, alias: csName ?? "", asof, legal, weight: Infinity, legend: true, ballR: null, ballW: null });
+    outs.push({ base: name, r, w, src, alias: csName ?? "", asof, legal, weight: Infinity, legend: true, ballR: null, ballW: null, ...teamOf(le) });
   }
 
   // 2. Everyone in Cricsheet, raised to their Wikipedia list figures where matched by article title.
@@ -199,7 +202,7 @@ async function main() {
       unmatchedByName.set(k, unmatchedByName.has(k) ? -1 : outs.length); // -1: ambiguous, never merge by name
     }
     outs.push({ base: name, r, w, src, alias: name !== p.name ? p.name : "", asof: src.includes("c") ? v!.fetchedAt.slice(0, 10) : "",
-      legal, weight: weightOf(r, w), legend: false, ballR: parts(p.runs), ballW: parts(p.wickets), csId: p.externalId });
+      legal, weight: weightOf(r, w), legend: false, ballR: parts(p.runs), ballW: parts(p.wickets), csId: p.externalId, ...teamOf(le) });
   }
 
   // 3. Players only in the Wikipedia lists (Afghanistan, everyone before ball-by-ball records, ...).
@@ -207,6 +210,8 @@ async function main() {
   for (const [title, le] of Object.entries(lists.players)) {
     if (usedTitles.has(title)) continue;
     const base = title.startsWith("~") ? le.name : cleanLabel(title) ?? le.name;
+    // Links in the lists sometimes point at another list page, not a player.
+    if (/^List of /i.test(base)) continue;
     const idx = unmatchedByName.get(base.toLowerCase());
     // Only treat as the same person if the list player was active in the ball-by-ball era (2001 on)
     // and has played every format the ball-by-ball data has, so namesakes from earlier eras stay apart.
@@ -220,7 +225,7 @@ async function main() {
       const comp = o.csId ? composite.get(o.csId) : undefined;
       const [r, rs] = pickStat({ list: addParts(listParts(le, "runs"), comp?.runs), ball: o.ballR });
       const [w, ws] = pickStat({ list: addParts(listParts(le, "wickets"), comp?.wickets), ball: o.ballW });
-      Object.assign(o, { r, w, src: rs + ws, weight: weightOf(r, w), legal: o.legal ?? pickNames(base, base, titles[title] ?? null).legal });
+      Object.assign(o, { r, w, src: rs + ws, weight: weightOf(r, w), legal: o.legal ?? pickNames(base, base, titles[title] ?? null).legal, ...teamOf(le) });
       unmatchedByName.set(base.toLowerCase(), -1);
       usedTitles.add(title);
       mergedByName++;
@@ -230,22 +235,34 @@ async function main() {
     const [w, ws] = pickStat({ list: listParts(le, "wickets") });
     if (!r && !w) continue;
     outs.push({ base, r, w, src: rs + ws, alias: le.name !== base ? le.name : "", asof: "", legal: pickNames(base, base, titles[title] ?? null).legal,
-      weight: weightOf(r, w), legend: false, ballR: null, ballW: null });
+      weight: weightOf(r, w), legend: false, ballR: null, ballW: null, ...teamOf(le) });
     usedTitles.add(title);
     added++;
   }
 
   // 4. Order (legends first, then biggest careers) and unique display names.
-  const ordered = [...outs.filter((o) => o.legend), ...outs.filter((o) => !o.legend).sort((a, b) => b.weight - a.weight)];
+  // The same person reached twice (same name and identical figures) is kept once.
+  const twice = new Set<string>();
+  const ordered = [...outs.filter((o) => o.legend), ...outs.filter((o) => !o.legend).sort((a, b) => b.weight - a.weight)].filter((o) => {
+    const k = JSON.stringify([o.base.toLowerCase(), o.r, o.w]);
+    return twice.has(k) ? false : (twice.add(k), true);
+  });
+  // Namesakes get "(2)", "(3)", ...; skipping any name already taken, such as a player listed as "Muhammad Usman (3)".
+  const taken = new Set(ordered.map((o) => o.base.toLowerCase()));
+  const teams = ["", ...new Set(ordered.map((o) => o.team).filter(Boolean))];
+  const teamIndex = new Map(teams.map((t, i) => [t, i]));
   const seen = new Map<string, number>();
   const rows: Row[] = ordered.map((o) => {
-    const k = o.base.toLowerCase(), n = (seen.get(k) ?? 0) + 1;
+    const k = o.base.toLowerCase();
+    let n = seen.get(k) ?? 0, name = o.base;
+    do { n++; name = n === 1 ? o.base : `${o.base} (${n})`; } while (n > 1 && taken.has(name.toLowerCase()));
     seen.set(k, n);
-    return row(n === 1 ? o.base : `${o.base} (${n})`, o.r, o.w, o.src, o.alias, o.asof, o.legal ?? "");
+    if (n > 1) taken.add(name.toLowerCase());
+    return row(name, o.r, o.w, o.src, o.alias, o.asof, o.legal ?? "", teamIndex.get(o.team) ?? 0, o.last);
   });
 
   mkdirSync(dirname(OUT), { recursive: true });
-  const out = JSON.stringify({ cutoff: agg.cutoffDate, listsFetched: lists.fetched, players: rows });
+  const out = JSON.stringify({ cutoff: agg.cutoffDate, listsFetched: lists.fetched, teams, players: rows });
   writeFileSync(OUT, out);
   const count = (code: string) => rows.filter((x) => x[3].includes(code)).length;
   console.log(`Wrote ${rows.length} players to ${OUT}, ${(out.length / 1024).toFixed(0)} KB. ` +
