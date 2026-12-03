@@ -35,7 +35,7 @@ export function KeyField() {
         <InputGroupInput id="mdb-key" type="password" autoComplete="off" value={value} placeholder="Paste your MDBList key"
           onChange={(e) => setValue(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") save(); }} />
         <InputGroupAddon align="inline-end">
-          <InputGroupButton size="sm" variant="secondary" className="h-9 rounded-full px-4" onClick={save}>Save</InputGroupButton>
+          <InputGroupButton size="sm" variant="secondary" className="relative h-9 after:absolute after:-inset-1 rounded-full px-4" onClick={save}>Save</InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
       <FieldDescription>

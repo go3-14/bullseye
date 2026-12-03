@@ -47,7 +47,7 @@ export function NewGame({ kind, onCancel, onCreate }: { kind: GameKind; onCancel
             <InputGroupInput id="pname" className="pl-4 text-base md:text-base" value={player} maxLength={24} placeholder="Name" autoComplete="off"
               onChange={(e) => setPlayer(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); add(); } }} />
             <InputGroupAddon align="inline-end">
-              <InputGroupButton size="sm" variant="secondary" className="h-9 rounded-full px-4" onClick={add}>Add</InputGroupButton>
+              <InputGroupButton size="sm" variant="secondary" className="relative h-9 after:absolute after:-inset-1 rounded-full px-4" onClick={add}>Add</InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
           {players.length > 0 ? (

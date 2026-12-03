@@ -45,7 +45,7 @@ export function RoundSetup({ g, commit }: { g: Game; commit: Commit }) {
                 placeholder={metric.example} onChange={(e) => setTarget(e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter") start(); }} />
               <InputGroupAddon align="inline-end">
-                <InputGroupButton size="sm" variant="secondary" className="h-9" onClick={() => setTarget(metric.format(randomTarget(stat, g.n)).replaceAll(",", ""))}>
+                <InputGroupButton size="sm" variant="secondary" className="relative h-9 after:absolute after:-inset-1" onClick={() => setTarget(metric.format(randomTarget(stat, g.n)).replaceAll(",", ""))}>
                   <Shuffle data-icon="inline-start" /> Random
                 </InputGroupButton>
               </InputGroupAddon>
