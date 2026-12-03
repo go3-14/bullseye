@@ -1,12 +1,13 @@
 import { useState } from "react";
-import { Minus, Plus, X } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldTitle } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
 import { AppBar } from "@/components/AppBar";
+import { Chip } from "@/components/Chip";
+import { PlayerAvatar } from "@/components/PlayerAvatar";
 
 export function NewGame({ onCancel, onCreate }: { onCancel: () => void; onCreate: (name: string, players: string[], n: number) => void }) {
   const [name, setName] = useState("");
@@ -36,53 +37,47 @@ export function NewGame({ onCancel, onCreate }: { onCancel: () => void; onCreate
   return (
     <>
       <AppBar title="New game" onBack={onCancel} backLabel="Cancel" />
-      <Card className="gap-5 py-5">
-        <CardContent className="flex flex-col gap-5 px-4">
-          <div className="grid gap-2">
-            <Label htmlFor="gname">Game name <span className="text-muted-foreground font-normal">(optional)</span></Label>
-            <Input id="gname" className="h-11 text-base" value={name} maxLength={40} placeholder="Saturday night" onChange={(e) => setName(e.target.value)} />
-          </div>
-          <div className="grid gap-2">
-            <Label htmlFor="pname">Players</Label>
-            <div className="flex gap-2">
-              <Input
-                id="pname" className="h-11 text-base" value={player} maxLength={24} placeholder="Name" autoComplete="off"
-                onChange={(e) => setPlayer(e.target.value)}
-                onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); add(); } }}
-              />
-              <Button variant="secondary" className="h-11 px-4" onClick={add}>Add</Button>
+      <FieldGroup className="gap-7">
+        <Field>
+          <FieldLabel htmlFor="pname">Who's playing?</FieldLabel>
+          <InputGroup className="bg-card h-12 rounded-full">
+            <InputGroupInput id="pname" className="pl-4 text-base md:text-base" value={player} maxLength={24} placeholder="Name" autoComplete="off"
+              onChange={(e) => setPlayer(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); add(); } }} />
+            <InputGroupAddon align="inline-end">
+              <InputGroupButton size="sm" variant="secondary" className="h-9 rounded-full px-4" onClick={add}>Add</InputGroupButton>
+            </InputGroupAddon>
+          </InputGroup>
+          {players.length > 0 ? (
+            <div className="flex flex-wrap gap-2 pt-1">
+              {players.map((p, i) => (
+                <Chip key={p} label={p} className="gap-2 pl-1" onRemove={() => setPlayers(players.filter((_, j) => j !== i))}>
+                  <span className="inline-flex items-center gap-2">
+                    <PlayerAvatar name={p} index={i} className="size-7" /> {p}
+                  </span>
+                </Chip>
+              ))}
             </div>
-            {players.length > 0 && (
-              <div className="flex flex-wrap gap-2 pt-1">
-                {players.map((p, i) => (
-                  <Badge key={p} variant="secondary" className="h-9 gap-1 rounded-full pr-1 pl-3 text-sm">
-                    {p}
-                    <button
-                      className="hover:bg-background/60 relative grid size-7 place-items-center rounded-full after:absolute after:-inset-2"
-                      aria-label={`Remove ${p}`}
-                      onClick={() => setPlayers(players.filter((_, j) => j !== i))}
-                    >
-                      <X className="size-3.5" />
-                    </button>
-                  </Badge>
-                ))}
-              </div>
-            )}
+          ) : (
+            <FieldDescription>Add at least two names.</FieldDescription>
+          )}
+        </Field>
+        <Field orientation="horizontal">
+          <FieldContent>
+            <FieldTitle id="each-label">Cricketers each</FieldTitle>
+            <FieldDescription>Picked by every player, every round.</FieldDescription>
+          </FieldContent>
+          <div className="bg-card flex items-center gap-1 rounded-full border p-1" role="group" aria-labelledby="each-label">
+            <Button variant="ghost" size="icon" className="size-11 rounded-full" aria-label="Fewer" disabled={n <= 1} onClick={() => setN(n - 1)}><Minus /></Button>
+            <span className="font-display w-8 text-center text-2xl font-bold tabular-nums" aria-live="polite">{n}</span>
+            <Button variant="ghost" size="icon" className="size-11 rounded-full" aria-label="More" disabled={n >= 6} onClick={() => setN(n + 1)}><Plus /></Button>
           </div>
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <Label>Cricketers each</Label>
-              <p className="text-muted-foreground mt-1 text-sm">picked by every player per round</p>
-            </div>
-            <div className="flex items-center gap-1 rounded-lg border p-1">
-              <Button variant="ghost" size="icon" className="size-11" aria-label="Fewer" disabled={n <= 1} onClick={() => setN(n - 1)}><Minus /></Button>
-              <span className="w-8 text-center text-xl font-semibold tabular-nums" aria-live="polite">{n}</span>
-              <Button variant="ghost" size="icon" className="size-11" aria-label="More" disabled={n >= 6} onClick={() => setN(n + 1)}><Plus /></Button>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-      <Button size="lg" className="mt-4 h-12 w-full text-base" onClick={create}>Create game</Button>
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="gname">Game name (optional)</FieldLabel>
+          <Input id="gname" className="bg-card h-11" value={name} maxLength={40} placeholder="Saturday night" onChange={(e) => setName(e.target.value)} />
+        </Field>
+        <Button size="lg" className="h-14 w-full rounded-full text-lg" onClick={create}>Create game</Button>
+      </FieldGroup>
     </>
   );
 }

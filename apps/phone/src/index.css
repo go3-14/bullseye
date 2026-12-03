@@ -27,6 +27,13 @@
   --win: #FFC53D;
   --win-foreground: #1C1845;
   --warn: #855200;
+  --player-foreground: #1C1845;
+  --player-1: #FFB4A2;
+  --player-2: #9FE3C4;
+  --player-3: #C3B6FF;
+  --player-4: #FFDB85;
+  --player-5: #A5DAFF;
+  --player-6: #F6B8E2;
 }
 
 .dark {
@@ -93,6 +100,13 @@
   --color-win: var(--win);
   --color-win-foreground: var(--win-foreground);
   --color-warn: var(--warn);
+  --color-player-foreground: var(--player-foreground);
+  --color-player-1: var(--player-1);
+  --color-player-2: var(--player-2);
+  --color-player-3: var(--player-3);
+  --color-player-4: var(--player-4);
+  --color-player-5: var(--player-5);
+  --color-player-6: var(--player-6);
 }
 
 @layer base {

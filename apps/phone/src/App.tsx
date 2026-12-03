@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { Home } from "@/screens/Home";
 import { NewGame } from "@/screens/NewGame";
@@ -12,6 +12,14 @@ export default function App() {
   const players = usePlayers();
   const [creating, setCreating] = useState(false);
   const g = st.openId ? st.games.find((x) => x.id === st.openId) ?? null : null;
+
+  const kind = !creating && g ? "cricket" : null;
+  // The theme swaps its primary colour per game type (see index.css).
+  useEffect(() => {
+    if (kind) document.documentElement.dataset.game = kind;
+    else delete document.documentElement.dataset.game;
+    window.scrollTo(0, 0);
+  }, [kind, creating]);
 
   let screen;
   if (creating) {
