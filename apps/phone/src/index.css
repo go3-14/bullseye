@@ -3,7 +3,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* "Closest Call", arcade cabinet. Always dark; data-game on <html> swaps the primary colour per game type. */
+/* "Bullseye", arcade cabinet. Always dark; data-game on <html> swaps the primary colour per game type. */
 :root {
   color-scheme: dark;
   --radius: 0px;
