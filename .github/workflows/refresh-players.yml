@@ -1,0 +1,53 @@
+# Rebuilds the cricket player data (apps/phone/public/players.json) every week from
+# Wikipedia's per-country lists and Cricsheet, commits it if anything changed, and republishes the site.
+# Scheduled runs only start from the default branch (main); run it by hand on any branch.
+name: Refresh player data
+
+on:
+  schedule:
+    - cron: "0 4 * * 1"   # Mondays, 04:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: refresh-players
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run fetch:lists
+      - run: npm run fetch:names
+      - run: npm run build:play
+      - run: npm test -w @cricket/phone
+      - name: Commit the new data
+        id: commit
+        run: |
+          git add apps/phone/public/players.json packages/pipeline/data/wiki-lists/players.json packages/pipeline/data/player-names.json
+          if git diff --cached --quiet; then
+            echo "No changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: weekly player refresh"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # A push made with the workflow's own token doesn't start other workflows, so start the publish here.
+      - name: Republish the site
+        if: steps.commit.outputs.changed == 'true'
+        run: gh workflow run pages.yml --ref "${{ github.ref_name }}"
+        env:
+          GH_TOKEN: ${{ github.token }}

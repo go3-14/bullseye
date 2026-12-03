@@ -52,7 +52,7 @@ The two games trust different data:
 - **Web game:** only Cricinfo or manual figures. Cricsheet is ball-by-ball data and undercounts careers from before the mid-2000s by thousands of runs, so it is used for identity and sanity checks only. The `latest_stat_snapshots` view excludes `cricsheet` rows.
 - **Phone game:** `players.json` merges several sources and labels each figure with its origin; `src/play/merge.ts` (`pickStat`) decides which wins per statistic. Retired greats are listed in `src/play/legendIds.ts`, with their web-checked figures in `data/legends-verified.json`.
 
-`players.json` is generated but committed. Its rows are positional arrays, written by `scripts/build-play-data.ts` (format documented at the top) and decoded in `apps/phone/src/game/data.ts`.
+`players.json` is generated but committed; `.github/workflows/refresh-players.yml` regenerates it weekly (fetch:lists, fetch:names, build:play) and commits it. Its rows are positional arrays, written by `scripts/build-play-data.ts` (format documented at the top) and decoded in `apps/phone/src/game/data.ts`.
 
 Cricinfo blocks cloud servers and the scraper's parser has not been verified against real Cricinfo pages. Scraping is for private use only (the `data/scraped`, `data/cache` and `data/probe` folders are gitignored).
 
