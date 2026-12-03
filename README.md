@@ -1,6 +1,6 @@
 # Cricket Game
 
-Two games for friends about landing closest to a number: a multiplayer cricket statistics guessing game (`apps/web`), and [Closest Call](#phone-game-closest-call-appsphone), a one-phone game for movies and cricket (`apps/phone`). The status and setup sections below are about the web game.
+Two games for friends about landing closest to a number: a multiplayer cricket statistics guessing game (`apps/web`), and [Bullseye](#phone-game-bullseye-appsphone), a one-phone game for movies and cricket (`apps/phone`). The status and setup sections below are about the web game.
 
 ## Status
 
@@ -30,7 +30,7 @@ One npm workspace; run `npm install` once at the root.
 | Folder | What it is |
 | --- | --- |
 | `apps/web` | Multiplayer guessing game (Next.js + Supabase) |
-| `apps/phone` | Closest Call, the single-phone movie and cricket game (Vite + React) |
+| `apps/phone` | Bullseye, the single-phone movie and cricket game (Vite + React) |
 | `packages/pipeline` | Scripts that fetch and build player data; its inputs are in `packages/pipeline/data` |
 | `supabase/` | Database migrations for the web game |
 | `docs/` | Requirements, data sources, schema, roadmap |
@@ -80,7 +80,7 @@ npm run load
 - Older players who are not in Cricsheet: add their Cricinfo ids to `packages/pipeline/data/extra-players.csv`. File paths passed to pipeline commands are relative to `packages/pipeline`.
 - `npm run ingest` (Cricsheet) only registers players by default. Its totals are incomplete and never used by the game.
 
-## Phone game: Closest Call (`apps/phone`)
+## Phone game: Bullseye (`apps/phone`)
 
 A separate app for playing on one phone, no server of its own. It has two kinds of game, movies and cricket. Games are saved on the phone (localStorage).
 
@@ -89,7 +89,7 @@ A separate app for playing on one phone, no server of its own. It has two kinds 
 - Each player's picks are added up; closest to the target wins the round, and ties share the win. At the reveal a line shows who landed under or over the target.
 - Any figure can be fixed after the reveal.
 - Light or dark following the phone, built with React, Tailwind and [shadcn/ui](https://ui.shadcn.com).
-- Published at https://gopi.is-a.dev/cricket-game/ by `.github/workflows/pages.yml` on every push to `main` or `feat/movie-game` that touches the phone app.
+- Published at https://gopi.is-a.dev/bullseye/ by `.github/workflows/pages.yml` on every push to `main` or `feat/movie-game` that touches the phone app.
 - `npm run dev:phone` runs it locally; `npm run build` writes the static site to `apps/phone/dist/`.
 
 ### Movie games
@@ -115,8 +115,8 @@ Cricinfo blocks cloud servers, so this has to run from your own internet connect
 1. Install Node.js (version 20 or later) from https://nodejs.org and Git from https://git-scm.com.
 2. Open a terminal (Windows: "Terminal" or "Command Prompt"; Mac: "Terminal") and run:
    ```bash
-   git clone https://github.com/go3-14/cricket-game.git
-   cd cricket-game
+   git clone https://github.com/go3-14/bullseye.git
+   cd bullseye
    npm install
    npm run play:refresh
    ```

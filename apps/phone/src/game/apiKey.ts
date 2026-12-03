@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 
 /** The user's own MDBList key, kept only on this phone. */
+// Named after the game's old title; kept so saved keys still load.
 const KEY = "closest-call-mdblist-key";
 const listeners = new Set<() => void>();
 let memory: string | null = null;
