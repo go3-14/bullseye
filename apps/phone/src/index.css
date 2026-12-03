@@ -3,55 +3,71 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* shadcn/ui "neutral" tokens with a cricket-field green as the primary colour. */
+/* "Closest Call" tokens. Each game type swaps the primary colour via data-game on <html>. */
 :root {
-  --radius: 0.75rem;
-  --background: oklch(0.985 0.002 150);
-  --foreground: oklch(0.18 0.01 150);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.01 150);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.01 150);
-  --primary: oklch(0.52 0.14 150);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.955 0.01 150);
-  --secondary-foreground: oklch(0.22 0.01 150);
-  --muted: oklch(0.955 0.006 150);
-  --muted-foreground: oklch(0.48 0.012 150);
-  --accent: oklch(0.95 0.02 150);
-  --accent-foreground: oklch(0.22 0.01 150);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.91 0.006 150);
-  --input: oklch(0.89 0.008 150);
-  --ring: oklch(0.6 0.12 150);
-  --win: oklch(0.52 0.14 150);
-  --warn: oklch(0.5 0.13 65);
+  --radius: 1rem;
+  --background: #F4F5FF;
+  --foreground: #1C1845;
+  --card: #FFFFFF;
+  --card-foreground: #1C1845;
+  --popover: #FFFFFF;
+  --popover-foreground: #1C1845;
+  --primary: #6446E8;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E7E8FA;
+  --secondary-foreground: #1C1845;
+  --muted: #EBECFB;
+  --muted-foreground: #55527A;
+  --accent: #E3E0FC;
+  --accent-foreground: #1C1845;
+  --destructive: #C42F3D;
+  --border: #DADCF1;
+  --input: #C9CCEC;
+  --ring: #6446E8;
+  --win: #FFC53D;
+  --win-foreground: #1C1845;
+  --warn: #855200;
 }
 
 .dark {
-  --background: oklch(0.16 0.012 155);
-  --foreground: oklch(0.96 0.006 150);
-  --card: oklch(0.205 0.014 155);
-  --card-foreground: oklch(0.96 0.006 150);
-  --popover: oklch(0.225 0.014 155);
-  --popover-foreground: oklch(0.96 0.006 150);
-  --primary: oklch(0.79 0.17 152);
-  --primary-foreground: oklch(0.2 0.04 152);
-  --secondary: oklch(0.27 0.014 155);
-  --secondary-foreground: oklch(0.96 0.006 150);
-  --muted: oklch(0.26 0.012 155);
-  --muted-foreground: oklch(0.72 0.02 150);
-  --accent: oklch(0.29 0.02 155);
-  --accent-foreground: oklch(0.96 0.006 150);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.6 0.12 152);
-  --win: oklch(0.79 0.17 152);
-  --warn: oklch(0.82 0.15 80);
+  --background: #17142E;
+  --foreground: #F1F0FF;
+  --card: #231F45;
+  --card-foreground: #F1F0FF;
+  --popover: #2A2552;
+  --popover-foreground: #F1F0FF;
+  --primary: #AD9CFF;
+  --primary-foreground: #17142E;
+  --secondary: #302A5C;
+  --secondary-foreground: #F1F0FF;
+  --muted: #2A2650;
+  --muted-foreground: #B5B1DB;
+  --accent: #3A3470;
+  --accent-foreground: #F1F0FF;
+  --destructive: #C93845;
+  --border: rgb(255 255 255 / 12%);
+  --input: rgb(255 255 255 / 18%);
+  --ring: #AD9CFF;
+  --win: #FFC53D;
+  --win-foreground: #1C1845;
+  --warn: #FFD27A;
+}
+
+:root[data-game="cricket"] {
+  --primary: #0B7F63;
+  --ring: #0B7F63;
+  --accent: #D6F1E9;
+}
+
+.dark[data-game="cricket"] {
+  --primary: #52D3AF;
+  --ring: #52D3AF;
+  --accent: #1F4A52;
 }
 
 @theme inline {
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Figtree Variable", ui-sans-serif, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -75,6 +91,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-win: var(--win);
+  --color-win-foreground: var(--win-foreground);
   --color-warn: var(--warn);
 }
 
@@ -87,8 +104,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-background text-foreground antialiased;
-    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    @apply bg-background text-foreground font-sans antialiased;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
 }
