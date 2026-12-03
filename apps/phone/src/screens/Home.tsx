@@ -35,7 +35,7 @@ export function Home({ games, saveOk, onNew, onOpen, onDelete }: {
       <div className="grid grid-cols-2 gap-3">
         {TILES.map(({ kind, title, hint, icon: Icon, colour }) => (
           <button key={kind} type="button" onClick={() => onNew(kind)}
-            className={cn("focus-visible:ring-ring flex min-h-36 flex-col items-start justify-between gap-3 rounded-3xl p-4 text-left text-on-kind outline-none transition-transform focus-visible:ring-[3px] focus-visible:ring-offset-2 active:scale-[0.98]", colour)}>
+            className={cn("focus-visible:ring-ring flex min-h-36 flex-col items-start justify-between gap-3 rounded-none p-4 text-left text-on-kind outline-none transition-transform focus-visible:ring-[3px] focus-visible:ring-offset-2 active:scale-[0.98]", colour)}>
             <Icon className="size-8" />
             <span>
               <span className="font-display block text-xl leading-tight font-extrabold">{title}</span>
@@ -68,19 +68,19 @@ export function Home({ games, saveOk, onNew, onOpen, onDelete }: {
               <Card key={g.id} className="active:bg-accent relative gap-3 py-4">
                 <CardHeader className="px-4">
                   <CardTitle className="font-display min-w-0 text-lg font-bold">
-                    <button type="button" className="max-w-full truncate text-left outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-ring focus-visible:after:ring-2"
+                    <button type="button" className="max-w-full truncate text-left outline-none after:absolute after:inset-0 after:rounded-none focus-visible:after:ring-ring focus-visible:after:ring-2"
                       onClick={() => onOpen(g.id)} aria-label={`Open ${g.name}`}>
                       {g.name}
                     </button>
                   </CardTitle>
                   <CardDescription className="flex flex-wrap items-center gap-2">
-                    <Badge variant="secondary" className="rounded-full">{KINDS[kindOf(g)].label}</Badge>
+                    <Badge variant="secondary" className="rounded-none">{KINDS[kindOf(g)].label}</Badge>
                     <span>{g.n} each, {plural(played, "round")} played</span>
                   </CardDescription>
                   <CardAction className="relative z-[1]">
                     <AlertDialog>
                       <AlertDialogTrigger asChild>
-                        <Button variant="ghost" size="icon" className="text-muted-foreground -mt-2 -mr-2 size-11 rounded-full" aria-label={`Delete ${g.name}`}>
+                        <Button variant="ghost" size="icon" className="text-muted-foreground -mt-2 -mr-2 size-11 rounded-none" aria-label={`Delete ${g.name}`}>
                           <Trash2 />
                         </Button>
                       </AlertDialogTrigger>

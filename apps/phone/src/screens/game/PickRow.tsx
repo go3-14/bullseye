@@ -10,9 +10,9 @@ export function PickRow({ title, detail, takenBy, onPick }: { title: string; det
         {detail && <div className="text-muted-foreground truncate text-sm">{detail}</div>}
         {takenBy && <Badge variant="outline" className="border-warn text-warn mt-1 max-w-full"><span className="truncate">Taken by {takenBy}</span></Badge>}
       </div>
-      <Button className="h-11 rounded-full px-5" disabled={!!takenBy} onClick={onPick} aria-label={`Pick ${title}${detail ? `, ${detail}` : ""}`}>Pick</Button>
+      <Button className="h-11 rounded-none px-5" disabled={!!takenBy} onClick={onPick} aria-label={`Pick ${title}${detail ? `, ${detail}` : ""}`}>Pick</Button>
     </li>
   );
 }
 
-export const resultList = "bg-card flex flex-col divide-y overflow-hidden rounded-xl border";
+export const resultList = "bg-card flex flex-col divide-y overflow-hidden rounded-none border";

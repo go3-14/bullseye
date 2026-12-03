@@ -47,7 +47,7 @@ export function ResultCard({ g, r, db, commit, latest }: { g: Game; r: Round; db
           {rows.map((x) => (
             <div key={x.pid}>
               <Separator />
-              <button type="button" className="focus-visible:ring-ring/50 flex min-h-16 w-full items-center gap-3 rounded-md py-2 text-left outline-none focus-visible:ring-[3px]"
+              <button type="button" className="focus-visible:ring-ring/50 flex min-h-16 w-full items-center gap-3 rounded-none py-2 text-left outline-none focus-visible:ring-[3px]"
                 aria-expanded={open.has(x.pid)} onClick={() => toggle(x.pid)}>
                 <PlayerAvatar name={x.name} index={seat(g, x.pid)} className={cn(x.win && "ring-win ring-3")} />
                 <span className="min-w-0 flex-1">
@@ -60,7 +60,7 @@ export function ResultCard({ g, r, db, commit, latest }: { g: Game; r: Round; db
                 <ChevronDown className={cn("text-muted-foreground size-4 shrink-0 transition-transform", open.has(x.pid) && "rotate-180")} />
               </button>
               {open.has(x.pid) && (
-                <ul className="bg-muted mb-3 flex flex-col divide-y rounded-xl px-3">
+                <ul className="bg-muted mb-3 flex flex-col divide-y rounded-none px-3">
                   {x.picks.map((p, i) => {
                     const key = `${x.pid}:${i}`, val = pickValue(p);
                     const source = sourceLabel(p.src, p.asof, db);
@@ -76,7 +76,7 @@ export function ResultCard({ g, r, db, commit, latest }: { g: Game; r: Round; db
                             <span className="text-muted-foreground font-normal">{p.fix != null ? " (fixed)" : p.manual ? " (entered)" : p.src === "a" ? " ≈" : ""}</span>
                           </span>
                           {editing !== key && (
-                            <Button variant="ghost" size="icon" className="text-muted-foreground -mr-2 size-11 rounded-full" aria-label={`Fix ${p.name}`}
+                            <Button variant="ghost" size="icon" className="text-muted-foreground -mr-2 size-11 rounded-none" aria-label={`Fix ${p.name}`}
                               onClick={() => { setEditing(key); setEditVal(val == null ? "" : metric.format(val).replaceAll(",", "")); }}>
                               <Pencil />
                             </Button>

@@ -23,19 +23,19 @@ export function KeyField() {
       <div className="text-muted-foreground flex items-center gap-2 text-sm">
         <KeyRound className="size-4 shrink-0" />
         <span className="flex-1">Movie ratings key saved</span>
-        <Button variant="ghost" className="h-11 rounded-full" onClick={() => setEditing(true)}>Change</Button>
+        <Button variant="ghost" className="h-11 rounded-none" onClick={() => setEditing(true)}>Change</Button>
       </div>
     );
   }
   return (
     <Field>
       <FieldLabel htmlFor="mdb-key">Key for movie ratings</FieldLabel>
-      <InputGroup className="bg-card h-12 rounded-full">
+      <InputGroup className="bg-card h-12 rounded-none">
         <InputGroupAddon><KeyRound /></InputGroupAddon>
         <InputGroupInput id="mdb-key" type="password" autoComplete="off" value={value} placeholder="Paste your MDBList key"
           onChange={(e) => setValue(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") save(); }} />
         <InputGroupAddon align="inline-end">
-          <InputGroupButton size="sm" variant="secondary" className="relative h-9 after:absolute after:-inset-1 rounded-full px-4" onClick={save}>Save</InputGroupButton>
+          <InputGroupButton size="sm" variant="secondary" className="relative h-9 after:absolute after:-inset-1 rounded-none px-4" onClick={save}>Save</InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
       <FieldDescription>

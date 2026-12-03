@@ -3,88 +3,68 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* "Closest Call" tokens. Each game type swaps the primary colour via data-game on <html>. */
+/* "Closest Call", arcade cabinet. Always dark; data-game on <html> swaps the primary colour per game type. */
 :root {
-  --radius: 1rem;
-  --background: #F4F5FF;
-  --foreground: #1C1845;
-  --card: #FFFFFF;
-  --card-foreground: #1C1845;
-  --popover: #FFFFFF;
-  --popover-foreground: #1C1845;
-  --primary: #6446E8;
-  --primary-foreground: #FFFFFF;
-  --secondary: #E7E8FA;
-  --secondary-foreground: #1C1845;
-  --muted: #EBECFB;
-  --muted-foreground: #55527A;
-  --accent: #E3E0FC;
-  --accent-foreground: #1C1845;
-  --destructive: #C42F3D;
-  --border: #DADCF1;
-  --input: #C9CCEC;
-  --ring: #6446E8;
-  --win: #FFC53D;
-  --win-foreground: #1C1845;
-  --warn: #855200;
-  --movies: #6446E8;
-  --cricket: #0B7F63;
-  --on-kind: #FFFFFF;
-  --player-foreground: #1C1845;
-  --player-1: #FFB4A2;
-  --player-2: #9FE3C4;
-  --player-3: #C3B6FF;
-  --player-4: #FFDB85;
-  --player-5: #A5DAFF;
-  --player-6: #F6B8E2;
-}
-
-.dark {
-  --movies: #AD9CFF;
-  --cricket: #52D3AF;
-  --on-kind: #17142E;
-  --background: #17142E;
-  --foreground: #F1F0FF;
-  --card: #231F45;
-  --card-foreground: #F1F0FF;
-  --popover: #2A2552;
-  --popover-foreground: #F1F0FF;
-  --primary: #AD9CFF;
-  --primary-foreground: #17142E;
-  --secondary: #302A5C;
-  --secondary-foreground: #F1F0FF;
-  --muted: #2A2650;
-  --muted-foreground: #B5B1DB;
-  --accent: #3A3470;
-  --accent-foreground: #F1F0FF;
-  --destructive: #C93845;
-  --border: rgb(255 255 255 / 12%);
-  --input: rgb(255 255 255 / 18%);
-  --ring: #AD9CFF;
-  --win: #FFC53D;
-  --win-foreground: #1C1845;
-  --warn: #FFD27A;
+  color-scheme: dark;
+  --radius: 0px;
+  --background: #110D24;
+  --foreground: #F3F0FF;
+  --card: #1C1638;
+  --card-foreground: #F3F0FF;
+  --popover: #241D47;
+  --popover-foreground: #F3F0FF;
+  --primary: #FF4FA3;
+  --primary-foreground: #110D24;
+  --primary-edge: #A3226A;
+  --secondary: #2A2252;
+  --secondary-foreground: #F3F0FF;
+  --muted: #1C1638;
+  --muted-foreground: #A9A2D6;
+  --accent: #2E2560;
+  --accent-foreground: #F3F0FF;
+  --destructive: #FF6B6B;
+  --border: #3A3170;
+  --input: #776BC0;
+  --ring: #FF4FA3;
+  --edge: #07050F;
+  --win: #FFD23F;
+  --win-foreground: #110D24;
+  --warn: #FFB86B;
+  --movies: #FF4FA3;
+  --cricket: #3FD8FF;
+  --on-kind: #110D24;
+  --player-foreground: #110D24;
+  --player-1: #FF8A80;
+  --player-2: #7CF29C;
+  --player-3: #B69CFF;
+  --player-4: #FFE066;
+  --player-5: #6FD6FF;
+  --player-6: #FF9CE0;
 }
 
 :root[data-game="cricket"] {
-  --primary: #0B7F63;
-  --ring: #0B7F63;
-  --accent: #D6F1E9;
-}
-
-.dark[data-game="cricket"] {
-  --primary: #52D3AF;
-  --ring: #52D3AF;
-  --accent: #1F4A52;
+  --primary: #3FD8FF;
+  --primary-edge: #1A7A99;
+  --ring: #3FD8FF;
 }
 
 @theme inline {
-  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque Variable", "Figtree Variable", ui-sans-serif, sans-serif;
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  /* Pixelify for reading, Press Start 2P (arcade) only for big titles and numbers. */
+  --font-sans: "Pixelify Sans Variable", ui-monospace, monospace;
+  --font-display: "Pixelify Sans Variable", ui-monospace, monospace;
+  --font-arcade: "Press Start 2P", ui-monospace, monospace;
+  /* Pixel type reads small: nothing under 14px. */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.35;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.4;
+  --text-base: 1.0625rem;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --color-primary-edge: var(--primary-edge);
+  --color-edge: var(--edge);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -135,13 +115,17 @@
 /* The reveal: markers run along the target line, then the closest lights up. */
 @theme {
   --animate-run: run 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-light: light 500ms ease-out 1100ms both;
+  --animate-light: light 600ms steps(1) 1100ms both;
+  --animate-blink: blink 1s steps(1) infinite;
 
   @keyframes run {
     from { left: 0%; }
   }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
   @keyframes light {
-    0% { box-shadow: 0 0 0 2px var(--card); }
-    60% { box-shadow: 0 0 0 4px var(--win), 0 0 18px 6px var(--win); }
+    0%, 40%, 80% { outline: 4px solid var(--win); outline-offset: 2px; }
+    20%, 60% { outline: 4px solid transparent; outline-offset: 2px; }
   }
 }

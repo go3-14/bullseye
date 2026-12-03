@@ -27,7 +27,7 @@ export function PicksCard({ g, r, onRemove }: { g: Game; r: Round; onRemove?: (p
                     <Chip key={pickKey(pk)} label={pk.name} onRemove={onRemove && (() => onRemove(pid, i))}>{pk.name}</Chip>
                   ))}
                   {Array.from({ length: Math.max(0, g.n - mine.length) }, (_, i) => (
-                    <span key={`e${i}`} className="border-input h-9 w-14 rounded-full border border-dashed" aria-hidden />
+                    <span key={`e${i}`} className="border-input h-9 w-14 rounded-none border border-dashed" aria-hidden />
                   ))}
                 </div>
               </div>

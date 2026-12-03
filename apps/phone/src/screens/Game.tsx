@@ -19,7 +19,7 @@ export function GameScreen({ g, players, commit, onHome }: { g: Game; players: P
   return (
     <>
       <AppBar title={g.name} onBack={onHome} backLabel="All games"
-        right={<Badge variant="secondary" className="mr-2 shrink-0 rounded-full px-3 py-1">{g.n} each</Badge>} />
+        right={<Badge variant="secondary" className="mr-2 shrink-0 rounded-none px-3 py-1">{g.n} each</Badge>} />
       <div className="flex flex-col gap-5">
         {r?.status === "picking" ? (
           <Picking g={g} r={r} players={players} commit={commit} />

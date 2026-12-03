@@ -39,8 +39,8 @@ export function TotalsForm({ r, commit }: { r: Round; commit: Commit }) {
               {!cricket && <LetterboxdLink pick={p} />}
             </Field>
           ))}
-          <Button size="lg" className="h-12 rounded-full text-base" onClick={submit}>Show results</Button>
-          <Button variant="ghost" className="h-11 rounded-full" onClick={() => commit(() => { r.status = "picking"; })}>Back to picks</Button>
+          <Button size="lg" className="h-12 rounded-none text-base" onClick={submit}>Show results</Button>
+          <Button variant="ghost" className="h-11 rounded-none" onClick={() => commit(() => { r.status = "picking"; })}>Back to picks</Button>
         </FieldGroup>
       </CardContent>
     </Card>

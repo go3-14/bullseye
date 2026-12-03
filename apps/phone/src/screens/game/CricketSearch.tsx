@@ -54,7 +54,7 @@ export function CricketSearch({ stat, players, takenBy, onPick }: {
             <EmptyDescription>Add them yourself and type their total before the results.</EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <Button variant="outline" className="h-11 max-w-full rounded-full" onClick={() => pick({ name: typed, manual: true, total: null })}>
+            <Button variant="outline" className="h-11 max-w-full rounded-none" onClick={() => pick({ name: typed, manual: true, total: null })}>
               <span className="truncate">Add “{typed}”</span>
             </Button>
           </EmptyContent>

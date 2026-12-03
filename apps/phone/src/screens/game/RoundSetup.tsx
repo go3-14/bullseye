@@ -51,7 +51,7 @@ export function RoundSetup({ g, commit }: { g: Game; commit: Commit }) {
               </InputGroupAddon>
             </InputGroup>
           </Field>
-          <Button size="lg" className="h-12 rounded-full text-base" onClick={start}>Start round</Button>
+          <Button size="lg" className="h-12 rounded-none text-base" onClick={start}>Start round</Button>
         </FieldGroup>
       </CardContent>
     </Card>

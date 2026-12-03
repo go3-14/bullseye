@@ -47,12 +47,12 @@ export function Reveal({ g, r, commit, busy, setBusy }: { g: Game; r: Round; com
           {problem === "key" && <KeyField />}
         </>
       )}
-      <Button size="lg" className="h-14 rounded-full text-lg" disabled={busy} onClick={reveal}>
+      <Button size="lg" className="h-14 rounded-none text-lg" disabled={busy} onClick={reveal}>
         {busy ? <Spinner data-icon="inline-start" /> : <Trophy data-icon="inline-start" />}
         {busy ? "Fetching ratings" : "Reveal results"}
       </Button>
       {problem && !busy && (
-        <Button variant="ghost" className="h-11 rounded-full" onClick={() => commit(() => { typeInstead(r); finishPicking(g, r); })}>
+        <Button variant="ghost" className="h-11 rounded-none" onClick={() => commit(() => { typeInstead(r); finishPicking(g, r); })}>
           Type the ratings myself
         </Button>
       )}

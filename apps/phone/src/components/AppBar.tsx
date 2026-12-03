@@ -5,7 +5,7 @@ export function AppBar({ title, onBack, backLabel, right }: { title: string; onB
   return (
     <header className="bg-background/85 sticky top-0 z-10 -mx-4 mb-4 flex h-16 items-center gap-1 px-2 backdrop-blur">
       {onBack ? (
-        <Button variant="ghost" size="icon" className="size-11 rounded-full" onClick={onBack} aria-label={backLabel ?? "Back"}>
+        <Button variant="ghost" size="icon" className="size-11 rounded-none" onClick={onBack} aria-label={backLabel ?? "Back"}>
           <ChevronLeft className="size-6" />
         </Button>
       ) : (
