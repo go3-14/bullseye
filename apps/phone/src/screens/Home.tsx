@@ -26,7 +26,8 @@ export function Home({ games, saveOk, onNew, onOpen, onDelete }: {
   return (
     <div className="flex flex-col gap-8 pt-10">
       <header className="flex flex-col gap-4">
-        <h1 className="font-arcade text-[2.5rem] leading-[1.15] uppercase">Closest<br />Call</h1>
+        <img src="./logo.svg" alt="" width={96} height={96} className="size-24 [image-rendering:pixelated]" />
+        <h1 className="font-arcade text-[2.25rem] leading-none uppercase">Bullseye</h1>
         <div className="border-win h-2 border-y-2" />
         <p className="text-muted-foreground max-w-xs text-lg leading-snug">Pick so your total lands closest to the target.</p>
       </header>
