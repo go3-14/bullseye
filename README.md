@@ -1,6 +1,6 @@
 # Cricket Game
 
-A multiplayer cricket statistics guessing game for friends. Pick a cricketer nobody else has picked, guess their international career runs or wickets, and score points for being closest to the real number.
+Two games for friends about landing closest to a number: a multiplayer cricket statistics guessing game (`apps/web`), and [Closest Call](#phone-game-closest-call-appsphone), a one-phone game for movies and cricket (`apps/phone`). The status and setup sections below are about the web game.
 
 ## Status
 
@@ -30,7 +30,7 @@ One npm workspace; run `npm install` once at the root.
 | Folder | What it is |
 | --- | --- |
 | `apps/web` | Multiplayer guessing game (Next.js + Supabase) |
-| `apps/phone` | Single-phone game (Vite + React), no server |
+| `apps/phone` | Closest Call, the single-phone movie and cricket game (Vite + React) |
 | `packages/pipeline` | Scripts that fetch and build player data; its inputs are in `packages/pipeline/data` |
 | `supabase/` | Database migrations for the web game |
 | `docs/` | Requirements, data sources, schema, roadmap |
@@ -80,17 +80,32 @@ npm run load
 - Older players who are not in Cricsheet: add their Cricinfo ids to `packages/pipeline/data/extra-players.csv`. File paths passed to pipeline commands are relative to `packages/pipeline`.
 - `npm run ingest` (Cricsheet) only registers players by default. Its totals are incomplete and never used by the game.
 
-## Phone game (`apps/phone`)
+## Phone game: Closest Call (`apps/phone`)
 
-A separate version for playing on one phone, no server needed. Games are saved on the phone (localStorage).
+A separate app for playing on one phone, no server of its own. It has two kinds of game, movies and cricket. Games are saved on the phone (localStorage).
 
-- Saved games list; each game has its own players, number of cricketers per player (N) and rounds.
-- Each round: choose runs or wickets and a target. Picking is free: tap any player who still has an empty slot and pick for them. A cricketer can only be picked once per game.
-- Each player's cricketers' international totals (Test + ODI + T20I) are added up; closest to the target wins the round. Ties share the win.
-- Players not in the list can be typed in, with their total entered at the end. Any total can be fixed after the reveal.
+- Saved games list; each game has its own players, number of picks per player (N) and rounds.
+- Each round: choose what to add up and a target. Picking is free: tap any player who still has an empty slot and pick for them. Nothing can be picked twice in one game.
+- Each player's picks are added up; closest to the target wins the round, and ties share the win. At the reveal a line shows who landed under or over the target.
+- Any figure can be fixed after the reveal.
 - Light or dark following the phone, built with React, Tailwind and [shadcn/ui](https://ui.shadcn.com).
 - `npm run dev:phone` runs it locally; `npm run build` writes the static site to `apps/phone/dist/`.
-- `npm run build:play` rebuilds `apps/phone/public/players.json` from Wikipedia's per-country Test / ODI / T20I lists, Cricsheet ball-by-ball data and checked figures for retired greats (see the sources note in the game).
+
+### Movie games
+
+Players pick films whose **Letterboxd** (out of 5) or **IMDb** (out of 10) ratings add up closest to the target.
+
+- You need a free key from [mdblist.com](https://mdblist.com/preferences/) (Preferences, API). Paste it on the home screen once; it is stored only on that phone and never goes in this repository. The free key allows 1,000 requests a day: each search uses one to three, and each film revealed uses one.
+- Movie games need an internet connection, and a host that lets the page call `api.mdblist.com`.
+- Search matches titles from their first word. Adding a year ("heat 1995") narrows it down.
+- Ratings are fetched at the reveal and saved with the round. They are MDBList's copy of the two sites, which can be days old, or months for some films. Each result links to the film on Letterboxd.
+- Films with no rating yet, or that search can't find, can be typed in.
+
+### Cricket games
+
+Players pick cricketers whose international runs or wickets (Test + ODI + T20I) add up closest to the target. This works offline. Cricketers not in the list can be typed in, with their total entered at the end.
+
+`npm run build:play` rebuilds `apps/phone/public/players.json` from Wikipedia's per-country Test / ODI / T20I lists, Cricsheet ball-by-ball data and checked figures for retired greats (see the sources note in the game).
 
 ### Getting accurate Cricinfo figures (run on your own computer)
 
