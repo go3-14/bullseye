@@ -106,6 +106,8 @@ Players pick films whose **Letterboxd** (out of 5) or **IMDb** (out of 10) ratin
 
 Players pick cricketers whose international runs or wickets (Test + ODI + T20I) add up closest to the target. This works offline. Cricketers not in the list can be typed in, with their total entered at the end.
 
+Player figures refresh automatically every Monday (`.github/workflows/refresh-players.yml`), which commits any changes and republishes the site; it can also be run by hand from the repository's Actions tab. Search shows each player's country and last year played.
+
 `npm run build:play` rebuilds `apps/phone/public/players.json` from Wikipedia's per-country Test / ODI / T20I lists, Cricsheet ball-by-ball data and checked figures for retired greats (see the sources note in the game).
 
 ### Getting accurate Cricinfo figures (run on your own computer)

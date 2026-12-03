@@ -95,11 +95,11 @@ describe("player data", () => {
     ["Virat Kohli", [9230, 14181, 4188], [0, 5, 4], "ww", "V Kohli", undefined, "Virat Kohli"],
     ["MS Dhoni", [4876, 10773, 1617], null, "w-", "MS Dhoni", undefined, "Mahendra Singh Dhoni"],
   ] });
-  it("searches common, scorecard and legal names, only with the statistic", () => {
+  it("searches common, scorecard and legal names", () => {
     expect(search(db, "kohli", "runs").map((x) => x.name)).toEqual(["Virat Kohli"]);
     expect(search(db, "v kohli", "runs")).toHaveLength(1);
     expect(search(db, "mahendra", "runs").map((x) => x.name)).toEqual(["MS Dhoni"]);
-    expect(search(db, "dhoni", "wickets")).toEqual([]);
+    expect(search(db, "dhoni", "wickets").map((x) => x.wickets)).toEqual([[0, 0, 0]]);
     expect(search(db, "k", "runs")).toEqual([]);
   });
   it("labels sources", () => {
