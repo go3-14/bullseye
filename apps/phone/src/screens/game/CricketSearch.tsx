@@ -4,7 +4,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
-import { search } from "@/game/data";
+import { search, teamLine } from "@/game/data";
 import { sum } from "@/game/rules";
 import type { PlayersState } from "@/game/usePlayers";
 import type { CricketStat, Pick } from "@/game/types";
@@ -38,7 +38,7 @@ export function CricketSearch({ stat, players, takenBy, onPick }: {
       {hits.length > 0 && (
         <ul className={resultList}>
           {hits.map((x) => (
-            <PickRow key={x.name} title={x.name}
+            <PickRow key={x.name} title={x.name} note={teamLine(x)}
               detail={x.legal && x.legal !== x.name ? x.legal : x.alias && x.alias !== x.name ? x.alias : null}
               takenBy={takenBy(x.lower) ?? (x.aliasLower ? takenBy(x.aliasLower) : undefined)}
               onPick={() => pick({ name: x.name, total: sum(x[stat]!), parts: x[stat]!, src: x.src[stat], asof: x.asof, legal: x.legal })} />
