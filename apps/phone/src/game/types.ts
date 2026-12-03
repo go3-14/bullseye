@@ -8,6 +8,8 @@ export interface Pick {
   name: string;
   /** The film's id at the ratings service; cricketers and hand-typed picks have none. */
   ref?: string;
+  /** The film's page on Letterboxd, known once its rating has been looked up. */
+  link?: string;
   total: number | null;
   parts?: Parts;
   src?: string;

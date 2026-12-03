@@ -4,15 +4,16 @@ import { newGame, pickKey, results, startRound, takenIn } from "./rules";
 
 describe("ratings", () => {
   it("stores ratings as whole numbers and shows them again", () => {
-    expect(parseScore("letterboxd", "4.3")).toBe(430);
-    expect(parseScore("letterboxd", "4,25")).toBe(425);
+    expect(parseScore("letterboxd", "4.3")).toBe(43);
+    expect(parseScore("letterboxd", "4,5")).toBe(45);
     expect(parseScore("imdb", "8.7")).toBe(87);
-    expect(METRICS.letterboxd.format(430)).toBe("4.30");
+    expect(METRICS.letterboxd.format(43)).toBe("4.3");
     expect(METRICS.imdb.format(87)).toBe("8.7");
   });
 
   it("rejects values outside the scale or with too many decimals", () => {
-    expect(parseScore("letterboxd", "5.01")).toBeNull();
+    expect(parseScore("letterboxd", "5.1")).toBeNull();
+    expect(parseScore("letterboxd", "4.25")).toBeNull();
     expect(parseScore("imdb", "8.75")).toBeNull();
     expect(parseScore("imdb", "-1")).toBeNull();
     expect(parseScore("letterboxd", "")).toBeNull();
@@ -20,7 +21,7 @@ describe("ratings", () => {
   });
 
   it("only accepts targets the picks can reach", () => {
-    expect(parseTarget("letterboxd", "15", 3)).toBe(1500);
+    expect(parseTarget("letterboxd", "15", 3)).toBe(150);
     expect(parseTarget("letterboxd", "15.1", 3)).toBeNull();
     expect(parseTarget("imdb", "0", 3)).toBeNull();
     expect(parseTarget("runs", "90000", 1)).toBe(90000);

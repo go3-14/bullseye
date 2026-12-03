@@ -1,0 +1,65 @@
+{
+ "search": [
+  {
+   "title": "Heat",
+   "year": 1995,
+   "score": 83,
+   "score_average": 83,
+   "type": "movie",
+   "ids": {
+    "imdbid": "tt0113277",
+    "tmdbid": 949,
+    "traktid": 789,
+    "malid": null,
+    "tvdbid": 1305,
+    "mdblist": "pd"
+   }
+  },
+  {
+   "title": "Heathers: The Musical",
+   "year": 2022,
+   "score": 78,
+   "score_average": 78,
+   "type": "movie",
+   "ids": {
+    "imdbid": "tt21435716",
+    "tmdbid": 941605,
+    "traktid": 755720,
+    "malid": null,
+    "tvdbid": 340203,
+    "mdblist": "2vm6d"
+   }
+  },
+  {
+   "title": "Heathers",
+   "year": 1989,
+   "score": 75,
+   "score_average": 75,
+   "type": "movie",
+   "ids": {
+    "imdbid": "tt0097493",
+    "tmdbid": 2640,
+    "traktid": 1781,
+    "malid": null,
+    "tvdbid": 5325,
+    "mdblist": "c13f"
+   }
+  },
+  {
+   "title": "Heat",
+   "year": 1972,
+   "score": 68,
+   "score_average": 68,
+   "type": "movie",
+   "ids": {
+    "imdbid": "tt0068688",
+    "tmdbid": 4579,
+    "traktid": 2701,
+    "malid": null,
+    "tvdbid": 35559,
+    "mdblist": "vr9"
+   }
+  }
+ ],
+ "total": 4
+}

@@ -10,7 +10,7 @@ export const fmt = (n: number) => Number(n).toLocaleString("en-GB");
 
 export interface Metric {
   label: string;
-  /** What a player types, e.g. "4.3" -> 430. Scores are stored as whole numbers so sums and ties are exact. */
+  /** What a player types, e.g. "4.3" -> 43. Scores are stored as whole numbers so sums and ties are exact. */
   parse: (s: unknown) => number | null;
   format: (n: number) => string;
   /** Highest value one pick can have; undefined when there is no limit. */
@@ -45,7 +45,7 @@ function rating(label: string, decimals: number, outOf: number, example: string,
 export const METRICS: Record<Stat, Metric> = {
   runs: counting("Runs", "20000", { min: 3000, spread: 7000, step: 100 }),
   wickets: counting("Wickets", "800", { min: 100, spread: 350, step: 10 }),
-  letterboxd: rating("Letterboxd", 2, 5, "11.5", 2.8, 4.3),
+  letterboxd: rating("Letterboxd", 1, 5, "11.5", 2.8, 4.3),
   imdb: rating("IMDb", 1, 10, "22.5", 5.5, 8.5),
 };
 
