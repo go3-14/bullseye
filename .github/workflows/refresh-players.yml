@@ -1,12 +1,16 @@
 # Rebuilds the cricket player data (apps/phone/public/players.json) every week from
 # Wikipedia's per-country lists and Cricsheet, commits it if anything changed, and republishes the site.
-# Scheduled runs only start from the default branch (main); run it by hand on any branch.
+# Scheduled runs only start from the default branch (main).
 name: Refresh player data
 
 on:
   schedule:
     - cron: "0 4 * * 1"   # Mondays, 04:00 UTC
   workflow_dispatch:
+  # Also when this file changes, so a new version is tried straight away.
+  push:
+    branches: [main, feat/movie-game]
+    paths: [".github/workflows/refresh-players.yml"]
 
 permissions:
   contents: write
