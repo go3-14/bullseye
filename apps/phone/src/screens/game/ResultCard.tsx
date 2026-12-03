@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronDown, Pencil, Trophy } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -7,11 +7,13 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { PlayerAvatar } from "@/components/PlayerAvatar";
 import { sourceLabel, type PlayerDb } from "@/game/data";
-import { METRICS, parseScore } from "@/game/metrics";
+import { METRICS, kindOf, parseScore } from "@/game/metrics";
 import { fmt, pickKey, pickValue, results } from "@/game/rules";
 import type { Game, Round } from "@/game/types";
 import { cn } from "@/lib/utils";
+import { LetterboxdLink } from "./LetterboxdLink";
 import { RoundHeader, seat, type Commit } from "./shared";
+import { TargetLine } from "./TargetLine";
 
 export function ResultCard({ g, r, db, commit, latest }: { g: Game; r: Round; db: PlayerDb | null; commit: Commit; latest?: boolean }) {
   const rows = results(g, r);
@@ -21,6 +23,8 @@ export function ResultCard({ g, r, db, commit, latest }: { g: Game; r: Round; db
   const [editing, setEditing] = useState<string | null>(null);
   const [editVal, setEditVal] = useState("");
   const toggle = (pid: string) => { const s = new Set(open); if (s.has(pid)) s.delete(pid); else s.add(pid); setOpen(s); };
+  // A fresh result replaces the picking screen further down the page: bring it into view for the race.
+  useEffect(() => { if (latest) window.scrollTo(0, 0); }, [latest]);
   const save = (pid: string, i: number) => {
     const v = parseScore(r.stat, editVal);
     if (v == null) return void toast.error(metric.max ? `Enter a number up to ${metric.format(metric.max)}.` : "Enter a whole number.");
@@ -38,6 +42,7 @@ export function ResultCard({ g, r, db, commit, latest }: { g: Game; r: Round; db
       </div>
       <CardContent className="flex flex-col gap-3 px-4 pb-3">
         <RoundHeader r={r} />
+        <TargetLine g={g} rows={rows} run={latest} />
         <div className="flex flex-col">
           {rows.map((x) => (
             <div key={x.pid}>
@@ -83,6 +88,7 @@ export function ResultCard({ g, r, db, commit, latest }: { g: Game; r: Round; db
                             {source && <span className="block">Source: {source}</span>}
                           </div>
                         )}
+                        {kindOf(g) === "movies" && <LetterboxdLink pick={p} />}
                         {editing === key && (
                           <div className="mt-2 flex gap-2">
                             <Input aria-label={`Corrected total for ${p.name}`} className="bg-card h-11" inputMode={metric.inputMode} autoFocus value={editVal}

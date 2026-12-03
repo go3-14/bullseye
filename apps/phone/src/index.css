@@ -131,3 +131,17 @@
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
 }
+
+/* The reveal: markers run along the target line, then the closest lights up. */
+@theme {
+  --animate-run: run 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-light: light 500ms ease-out 1100ms both;
+
+  @keyframes run {
+    from { left: 0%; }
+  }
+  @keyframes light {
+    0% { box-shadow: 0 0 0 2px var(--card); }
+    60% { box-shadow: 0 0 0 4px var(--win), 0 0 18px 6px var(--win); }
+  }
+}

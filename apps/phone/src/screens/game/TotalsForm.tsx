@@ -1,3 +1,4 @@
+import { LetterboxdLink } from "./LetterboxdLink";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -35,6 +36,7 @@ export function TotalsForm({ r, commit }: { r: Round; commit: Commit }) {
               <FieldLabel htmlFor={`m-${pickKey(p)}`}>{p.name}</FieldLabel>
               <Input id={`m-${pickKey(p)}`} className="h-11" inputMode={metric.inputMode} value={vals[pickKey(p)] ?? ""}
                 onChange={(e) => setVals({ ...vals, [pickKey(p)]: e.target.value })} />
+              {!cricket && <LetterboxdLink pick={p} />}
             </Field>
           ))}
           <Button size="lg" className="h-12 rounded-full text-base" onClick={submit}>Show results</Button>
