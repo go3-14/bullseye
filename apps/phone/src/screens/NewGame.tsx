@@ -43,11 +43,11 @@ export function NewGame({ kind, onCancel, onCreate }: { kind: GameKind; onCancel
       <FieldGroup className="gap-7">
         <Field>
           <FieldLabel htmlFor="pname">Who's playing?</FieldLabel>
-          <InputGroup className="bg-card h-12 rounded-full">
+          <InputGroup className="bg-card h-12 rounded-none">
             <InputGroupInput id="pname" className="pl-4 text-base md:text-base" value={player} maxLength={24} placeholder="Name" autoComplete="off"
               onChange={(e) => setPlayer(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); add(); } }} />
             <InputGroupAddon align="inline-end">
-              <InputGroupButton size="sm" variant="secondary" className="relative h-9 after:absolute after:-inset-1 rounded-full px-4" onClick={add}>Add</InputGroupButton>
+              <InputGroupButton size="sm" variant="secondary" className="relative h-9 after:absolute after:-inset-1 rounded-none px-4" onClick={add}>Add</InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
           {players.length > 0 ? (
@@ -69,17 +69,17 @@ export function NewGame({ kind, onCancel, onCreate }: { kind: GameKind; onCancel
             <FieldTitle id="each-label">{kind === "movies" ? "Movies" : "Cricketers"} each</FieldTitle>
             <FieldDescription>Picked by every player, every round.</FieldDescription>
           </FieldContent>
-          <div className="bg-card flex items-center gap-1 rounded-full border p-1" role="group" aria-labelledby="each-label">
-            <Button variant="ghost" size="icon" className="size-11 rounded-full" aria-label="Fewer" disabled={n <= 1} onClick={() => setN(n - 1)}><Minus /></Button>
-            <span className="font-display w-8 text-center text-2xl font-bold tabular-nums" aria-live="polite">{n}</span>
-            <Button variant="ghost" size="icon" className="size-11 rounded-full" aria-label="More" disabled={n >= 6} onClick={() => setN(n + 1)}><Plus /></Button>
+          <div className="bg-card flex items-center gap-1 rounded-none border p-1" role="group" aria-labelledby="each-label">
+            <Button variant="ghost" size="icon" className="size-11 rounded-none" aria-label="Fewer" disabled={n <= 1} onClick={() => setN(n - 1)}><Minus /></Button>
+            <span className="font-arcade w-8 text-center text-xl" aria-live="polite">{n}</span>
+            <Button variant="ghost" size="icon" className="size-11 rounded-none" aria-label="More" disabled={n >= 6} onClick={() => setN(n + 1)}><Plus /></Button>
           </div>
         </Field>
         <Field>
           <FieldLabel htmlFor="gname">Game name (optional)</FieldLabel>
           <Input id="gname" className="bg-card h-11" value={name} maxLength={40} placeholder={`Saturday ${one} night`} onChange={(e) => setName(e.target.value)} />
         </Field>
-        <Button size="lg" className="h-14 w-full rounded-full text-lg" onClick={create}>Create game</Button>
+        <Button size="lg" className="h-14 w-full rounded-none text-lg" onClick={create}>Create game</Button>
       </FieldGroup>
     </>
   );

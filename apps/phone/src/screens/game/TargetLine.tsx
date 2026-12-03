@@ -18,7 +18,7 @@ export function TargetLine({ g, rows, run }: { g: Game; rows: ResultRow[]; run?:
   return (
     <div aria-hidden className="pt-1">
       <div className="relative mx-4" style={{ height: lanes * LANE + 28 }}>
-        <div className="bg-border absolute inset-x-0 bottom-1 h-1 rounded-full" />
+        <div className="bg-border absolute inset-x-0 bottom-1 h-1 rounded-none" />
         <div className="bg-foreground absolute bottom-1 left-1/2 w-0.5 -translate-x-1/2" style={{ height: lanes * LANE + 8 }} />
         <Flag className="fill-win text-foreground absolute top-0 left-1/2 size-5 -translate-x-[3px]" />
         {markers.map(({ row, at, lane }) => (

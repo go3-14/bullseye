@@ -36,7 +36,7 @@ export function ResultCard({ g, r, db, commit, latest }: { g: Game; r: Round; db
     <Card className="gap-4 overflow-hidden py-0">
       <div className={cn("flex items-center gap-3 px-4", latest ? "bg-win text-win-foreground py-5" : "bg-secondary py-3")}>
         <Trophy className={cn("shrink-0", latest ? "size-8" : "size-5")} />
-        <p className={cn("font-display min-w-0 font-extrabold tracking-tight break-words", latest ? "text-3xl leading-tight" : "text-lg")}>
+        <p className={cn("font-arcade min-w-0 uppercase break-words", latest ? "text-xl leading-snug" : "text-sm leading-snug")}>
           {winners.length > 1 ? `Tie: ${winners.join(" and ")}` : `${winners[0]} wins`}
         </p>
       </div>
@@ -47,7 +47,7 @@ export function ResultCard({ g, r, db, commit, latest }: { g: Game; r: Round; db
           {rows.map((x) => (
             <div key={x.pid}>
               <Separator />
-              <button type="button" className="focus-visible:ring-ring/50 flex min-h-16 w-full items-center gap-3 rounded-md py-2 text-left outline-none focus-visible:ring-[3px]"
+              <button type="button" className="focus-visible:ring-ring/50 flex min-h-16 w-full items-center gap-3 rounded-none py-2 text-left outline-none focus-visible:ring-[3px]"
                 aria-expanded={open.has(x.pid)} onClick={() => toggle(x.pid)}>
                 <PlayerAvatar name={x.name} index={seat(g, x.pid)} className={cn(x.win && "ring-win ring-3")} />
                 <span className="min-w-0 flex-1">
@@ -56,11 +56,11 @@ export function ResultCard({ g, r, db, commit, latest }: { g: Game; r: Round; db
                     {x.diff === 0 ? "Exactly on target" : `${metric.format(x.abs)} ${x.diff > 0 ? "over" : "under"}`}
                   </span>
                 </span>
-                <span className="font-display text-2xl font-bold tabular-nums">{metric.format(x.total)}</span>
+                <span className="font-arcade text-lg">{metric.format(x.total)}</span>
                 <ChevronDown className={cn("text-muted-foreground size-4 shrink-0 transition-transform", open.has(x.pid) && "rotate-180")} />
               </button>
               {open.has(x.pid) && (
-                <ul className="bg-muted mb-3 flex flex-col divide-y rounded-xl px-3">
+                <ul className="bg-muted mb-3 flex flex-col divide-y rounded-none px-3">
                   {x.picks.map((p, i) => {
                     const key = `${x.pid}:${i}`, val = pickValue(p);
                     const source = sourceLabel(p.src, p.asof, db);
@@ -76,7 +76,7 @@ export function ResultCard({ g, r, db, commit, latest }: { g: Game; r: Round; db
                             <span className="text-muted-foreground font-normal">{p.fix != null ? " (fixed)" : p.manual ? " (entered)" : p.src === "a" ? " ≈" : ""}</span>
                           </span>
                           {editing !== key && (
-                            <Button variant="ghost" size="icon" className="text-muted-foreground -mr-2 size-11 rounded-full" aria-label={`Fix ${p.name}`}
+                            <Button variant="ghost" size="icon" className="text-muted-foreground -mr-2 size-11 rounded-none" aria-label={`Fix ${p.name}`}
                               onClick={() => { setEditing(key); setEditVal(val == null ? "" : metric.format(val).replaceAll(",", "")); }}>
                               <Pencil />
                             </Button>

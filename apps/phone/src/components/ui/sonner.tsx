@@ -1,17 +1,16 @@
 import { Toaster as Sonner, type ToasterProps } from "sonner";
-import { useColorScheme } from "@/lib/theme";
 
 const Toaster = (props: ToasterProps) => {
-  const scheme = useColorScheme();
   return (
     <Sonner
-      theme={scheme}
+      theme="dark"
       className="toaster group"
       style={
         {
           "--normal-bg": "var(--popover)",
           "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
+          "--normal-border": "var(--input)",
+          "--border-radius": "0px",
           fontFamily: "var(--font-sans)",
         } as React.CSSProperties
       }

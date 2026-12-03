@@ -41,7 +41,7 @@ export function Picking({ g, r, players, commit }: { g: Game; r: Round; players:
           const k = slots(r, p).length, full = k >= g.n;
           return (
             <ToggleGroupItem key={p} value={p} disabled={full}
-              className="bg-card data-[state=on]:border-primary data-[state=on]:ring-primary h-12 max-w-full gap-2 rounded-full pr-4 pl-2 data-[state=on]:ring-2">
+              className="bg-card data-[state=on]:border-primary data-[state=on]:ring-primary h-12 max-w-full gap-2 rounded-none pr-4 pl-2 data-[state=on]:ring-2">
               <PlayerAvatar name={pname(g, p)} index={seat(g, p)} />
               <span className="max-w-32 truncate">{pname(g, p)}</span>
               {full ? <Check aria-label="done" /> : <span className="text-muted-foreground tabular-nums">{k}/{g.n}</span>}

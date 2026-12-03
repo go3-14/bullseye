@@ -57,7 +57,7 @@ export function MovieSearch({ takenBy, onPick }: { takenBy: (key: string) => str
         </Empty>
       ))}
       {typed.length >= 2 && found.status !== "searching" && (
-        <Button variant="ghost" className="text-muted-foreground h-11 max-w-full self-start rounded-full" onClick={() => pick({ name: typed, manual: true, total: null })}>
+        <Button variant="ghost" className="text-muted-foreground h-11 max-w-full self-start rounded-none" onClick={() => pick({ name: typed, manual: true, total: null })}>
           <Plus data-icon="inline-start" /> <span className="truncate">Add “{typed}” and type its rating</span>
         </Button>
       )}

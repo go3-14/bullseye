@@ -24,7 +24,7 @@ export function RoundSetup({ g, commit }: { g: Game; commit: Commit }) {
   return (
     <Card className="gap-4 py-5">
       <CardHeader className="px-4">
-        <CardTitle className="font-display text-2xl font-bold">Round {g.rounds.length + 1}</CardTitle>
+        <CardTitle className="font-arcade text-lg leading-normal uppercase">Round {g.rounds.length + 1}</CardTitle>
         <CardDescription>Everyone picks {plural(g.n, kind.one)}, in any order.</CardDescription>
       </CardHeader>
       <CardContent className="px-4">
@@ -41,7 +41,7 @@ export function RoundSetup({ g, commit }: { g: Game; commit: Commit }) {
           <Field>
             <FieldLabel htmlFor="target">Target {metric.label}{metric.max ? ` total, up to ${metric.format(metric.max * g.n)}` : ""}</FieldLabel>
             <InputGroup className="h-12">
-              <InputGroupInput id="target" className="font-display text-xl font-bold tabular-nums md:text-xl" inputMode={metric.inputMode} value={target}
+              <InputGroupInput id="target" className="font-arcade text-lg md:text-lg" inputMode={metric.inputMode} value={target}
                 placeholder={metric.example} onChange={(e) => setTarget(e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter") start(); }} />
               <InputGroupAddon align="inline-end">
@@ -51,7 +51,7 @@ export function RoundSetup({ g, commit }: { g: Game; commit: Commit }) {
               </InputGroupAddon>
             </InputGroup>
           </Field>
-          <Button size="lg" className="h-12 rounded-full text-base" onClick={start}>Start round</Button>
+          <Button size="lg" className="h-12 rounded-none text-base" onClick={start}>Start round</Button>
         </FieldGroup>
       </CardContent>
     </Card>
