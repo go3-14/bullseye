@@ -17,7 +17,7 @@ export function RoundHeader({ r }: { r: Round }) {
       </div>
       <p className="text-right">
         <span className="text-muted-foreground block text-sm">Target</span>
-        <span className="font-display text-primary block text-4xl leading-none font-extrabold tracking-tight tabular-nums">{METRICS[r.stat].format(r.target)}</span>
+        <span className="font-arcade text-win block text-3xl leading-none">{METRICS[r.stat].format(r.target)}</span>
       </p>
     </div>
   );

@@ -36,7 +36,7 @@ export function ResultCard({ g, r, db, commit, latest }: { g: Game; r: Round; db
     <Card className="gap-4 overflow-hidden py-0">
       <div className={cn("flex items-center gap-3 px-4", latest ? "bg-win text-win-foreground py-5" : "bg-secondary py-3")}>
         <Trophy className={cn("shrink-0", latest ? "size-8" : "size-5")} />
-        <p className={cn("font-display min-w-0 font-extrabold tracking-tight break-words", latest ? "text-3xl leading-tight" : "text-lg")}>
+        <p className={cn("font-arcade min-w-0 uppercase break-words", latest ? "text-xl leading-snug" : "text-sm leading-snug")}>
           {winners.length > 1 ? `Tie: ${winners.join(" and ")}` : `${winners[0]} wins`}
         </p>
       </div>
@@ -56,7 +56,7 @@ export function ResultCard({ g, r, db, commit, latest }: { g: Game; r: Round; db
                     {x.diff === 0 ? "Exactly on target" : `${metric.format(x.abs)} ${x.diff > 0 ? "over" : "under"}`}
                   </span>
                 </span>
-                <span className="font-display text-2xl font-bold tabular-nums">{metric.format(x.total)}</span>
+                <span className="font-arcade text-lg">{metric.format(x.total)}</span>
                 <ChevronDown className={cn("text-muted-foreground size-4 shrink-0 transition-transform", open.has(x.pid) && "rotate-180")} />
               </button>
               {open.has(x.pid) && (
