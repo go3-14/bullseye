@@ -1,0 +1,40 @@
+{
+ "title": "Heat",
+ "year": 1995,
+ "released": "1995-12-15",
+ "status": "Released",
+ "updated": "2026-11-29T11:00:01.000Z",
+ "ids": {
+  "imdb": "tt0113277",
+  "trakt": 789,
+  "tmdb": 949,
+  "tvdb": 1305,
+  "mal": null,
+  "mdblist": "pd"
+ },
+ "type": "movie",
+ "ratings": [
+  {
+   "source": "imdb",
+   "value": 8.3,
+   "score": 83,
+   "votes": 826540,
+   "url": 141
+  },
+  {
+   "source": "tomatoes",
+   "value": 84,
+   "score": 84,
+   "votes": 157,
+   "url": "/m/heat_1995",
+   "fresh": 1
+  },
+  {
+   "source": "letterboxd",
+   "value": 4.3,
+   "score": 86,
+   "votes": 1368554,
+   "url": "/film/heat-1995/"
+  }
+ ]
+}

@@ -14,21 +14,6 @@ There is no official, free, public ICC or ESPNcricinfo API for career statistics
 
 Coverage and limits of paid or freemium providers were not verified in depth and must be checked on each provider's site before adoption.
 
-## Original approach (superseded, see "Current approach" below)
-
-1. **Primary:** ingest Cricsheet international matches and compute per-format career runs and wickets per player.
-2. **Fallback:** manual host override per statistic.
-3. **Optional later:** a paid API behind the same `StatsProvider` interface.
-
-## Ingestion pipeline
-
-1. Scheduled job (daily) downloads the Cricsheet international JSON archives.
-2. Parse each match: batting runs per batter, wickets per bowler. Only count dismissal kinds credited to the bowler (exclude run out, retired hurt, obstructing the field, etc.).
-3. Map Cricsheet person IDs to the `players` table using the Cricsheet people register.
-4. Aggregate by player and format (Test, ODI, T20I). Total = sum.
-5. Write a new immutable row to `stat_snapshots` with `source`, `retrieved_at`, `cutoff_date` and per-format values. Never update old rows.
-6. Validate against a small hand-verified list of well-known players and fail the job on large discrepancies.
-
 ## Snapshot pinning
 
 When a session starts it records the latest snapshot ID for each cricketer at selection time (`selections.snapshot_id`). Reveal and history always read that snapshot, so later ingestion runs never change past results.
@@ -62,7 +47,7 @@ Career totals come from **ESPNcricinfo player profile pages**, scraped on the ow
 
 Flow:
 
-1. `npm run scrape` builds a player list (Cricsheet players with at least 15 internationals, mapped to Cricinfo ids, plus `data/extra-players.csv`), fetches one profile page at a time with a delay, caches the HTML, parses Test, ODI and T20I runs and wickets, and writes `data/scraped/stats.json`.
+1. `npm run scrape` builds a player list (Cricsheet players with at least 15 internationals, mapped to Cricinfo ids, plus `packages/pipeline/data/extra-players.csv`), fetches one profile page at a time with a delay, caches the HTML, parses Test, ODI and T20I runs and wickets, and writes `packages/pipeline/data/scraped/stats.json`.
 2. `npm run load` upserts players and inserts immutable `stat_snapshots` with `source = 'cricinfo'`. Only changed totals create new rows.
 3. The app reads `latest_stat_snapshots`, which excludes `cricsheet` rows.
 
@@ -76,7 +61,7 @@ Safeguards:
 Limits and responsibilities:
 
 - **The parser has not been verified against real Cricinfo pages** (the site is blocked in the development environment). Run `npm run scrape -- --probe 253802` first and adjust the parser if the output is incomplete.
-- Older players who are not in Cricsheet must be added by Cricinfo id in `data/extra-players.csv`. Automatic discovery is not built.
+- Older players who are not in Cricsheet must be added by Cricinfo id in `packages/pipeline/data/extra-players.csv`. Automatic discovery is not built.
 - Scraping may breach the site's terms of service. This setup is intended only for private local use; do not redistribute the scraped data or expose it as a public service.
 
 ## Known caveats

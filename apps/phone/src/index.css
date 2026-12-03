@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* "Closest Call" tokens. Each game type swaps the primary colour via data-game on <html>. */
+:root {
+  --radius: 1rem;
+  --background: #F4F5FF;
+  --foreground: #1C1845;
+  --card: #FFFFFF;
+  --card-foreground: #1C1845;
+  --popover: #FFFFFF;
+  --popover-foreground: #1C1845;
+  --primary: #6446E8;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E7E8FA;
+  --secondary-foreground: #1C1845;
+  --muted: #EBECFB;
+  --muted-foreground: #55527A;
+  --accent: #E3E0FC;
+  --accent-foreground: #1C1845;
+  --destructive: #C42F3D;
+  --border: #DADCF1;
+  --input: #C9CCEC;
+  --ring: #6446E8;
+  --win: #FFC53D;
+  --win-foreground: #1C1845;
+  --warn: #855200;
+  --movies: #6446E8;
+  --cricket: #0B7F63;
+  --on-kind: #FFFFFF;
+  --player-foreground: #1C1845;
+  --player-1: #FFB4A2;
+  --player-2: #9FE3C4;
+  --player-3: #C3B6FF;
+  --player-4: #FFDB85;
+  --player-5: #A5DAFF;
+  --player-6: #F6B8E2;
+}
+
+.dark {
+  --movies: #AD9CFF;
+  --cricket: #52D3AF;
+  --on-kind: #17142E;
+  --background: #17142E;
+  --foreground: #F1F0FF;
+  --card: #231F45;
+  --card-foreground: #F1F0FF;
+  --popover: #2A2552;
+  --popover-foreground: #F1F0FF;
+  --primary: #AD9CFF;
+  --primary-foreground: #17142E;
+  --secondary: #302A5C;
+  --secondary-foreground: #F1F0FF;
+  --muted: #2A2650;
+  --muted-foreground: #B5B1DB;
+  --accent: #3A3470;
+  --accent-foreground: #F1F0FF;
+  --destructive: #C93845;
+  --border: rgb(255 255 255 / 12%);
+  --input: rgb(255 255 255 / 18%);
+  --ring: #AD9CFF;
+  --win: #FFC53D;
+  --win-foreground: #1C1845;
+  --warn: #FFD27A;
+}
+
+:root[data-game="cricket"] {
+  --primary: #0B7F63;
+  --ring: #0B7F63;
+  --accent: #D6F1E9;
+}
+
+.dark[data-game="cricket"] {
+  --primary: #52D3AF;
+  --ring: #52D3AF;
+  --accent: #1F4A52;
+}
+
+@theme inline {
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Figtree Variable", ui-sans-serif, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-win: var(--win);
+  --color-win-foreground: var(--win-foreground);
+  --color-warn: var(--warn);
+  --color-movies: var(--movies);
+  --color-cricket: var(--cricket);
+  --color-on-kind: var(--on-kind);
+  --color-player-foreground: var(--player-foreground);
+  --color-player-1: var(--player-1);
+  --color-player-2: var(--player-2);
+  --color-player-3: var(--player-3);
+  --color-player-4: var(--player-4);
+  --color-player-5: var(--player-5);
+  --color-player-6: var(--player-6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+}
+
+/* The reveal: markers run along the target line, then the closest lights up. */
+@theme {
+  --animate-run: run 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-light: light 500ms ease-out 1100ms both;
+
+  @keyframes run {
+    from { left: 0%; }
+  }
+  @keyframes light {
+    0% { box-shadow: 0 0 0 2px var(--card); }
+    60% { box-shadow: 0 0 0 4px var(--win), 0 0 18px 6px var(--win); }
+  }
+}
