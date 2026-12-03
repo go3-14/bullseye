@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Chip } from "@/components/Chip";
 import { PlayerAvatar } from "@/components/PlayerAvatar";
-import { pname, slots } from "@/game/rules";
+import { pickKey, pname, slots } from "@/game/rules";
 import type { Game, Round } from "@/game/types";
 import { seat } from "./shared";
 
@@ -24,7 +24,7 @@ export function PicksCard({ g, r, onRemove }: { g: Game; r: Round; onRemove?: (p
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {mine.map((pk, i) => (
-                    <Chip key={pk.name} label={pk.name} onRemove={onRemove && (() => onRemove(pid, i))}>{pk.name}</Chip>
+                    <Chip key={pickKey(pk)} label={pk.name} onRemove={onRemove && (() => onRemove(pid, i))}>{pk.name}</Chip>
                   ))}
                   {Array.from({ length: Math.max(0, g.n - mine.length) }, (_, i) => (
                     <span key={`e${i}`} className="border-input h-9 w-14 rounded-full border border-dashed" aria-hidden />

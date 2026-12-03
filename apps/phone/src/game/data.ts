@@ -1,4 +1,4 @@
-import type { Parts, Stat } from "./types";
+import type { CricketStat, Parts } from "./types";
 
 export interface Cricketer {
   name: string;
@@ -9,7 +9,7 @@ export interface Cricketer {
   legalLower: string;
   runs: Parts | null;
   wickets: Parts | null;
-  src: Record<Stat, string>;
+  src: Record<CricketStat, string>;
   asof: string | null;
 }
 
@@ -41,7 +41,7 @@ export function parsePlayers(d: { cutoff?: string; listsFetched?: string; player
 }
 
 /** Search by common name, scorecard name or full legal name; only players with that statistic. */
-export function search(db: PlayerDb, query: string, stat: Stat, limit = 12): Cricketer[] {
+export function search(db: PlayerDb, query: string, stat: CricketStat, limit = 12): Cricketer[] {
   const q = query.trim().toLowerCase();
   if (q.length < 2) return [];
   const out: Cricketer[] = [];

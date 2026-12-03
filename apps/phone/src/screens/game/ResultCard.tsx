@@ -7,21 +7,23 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { PlayerAvatar } from "@/components/PlayerAvatar";
 import { sourceLabel, type PlayerDb } from "@/game/data";
-import { fmt, pickValue, results, toInt } from "@/game/rules";
+import { METRICS, parseScore } from "@/game/metrics";
+import { fmt, pickKey, pickValue, results } from "@/game/rules";
 import type { Game, Round } from "@/game/types";
 import { cn } from "@/lib/utils";
 import { RoundHeader, seat, type Commit } from "./shared";
 
 export function ResultCard({ g, r, db, commit, latest }: { g: Game; r: Round; db: PlayerDb | null; commit: Commit; latest?: boolean }) {
   const rows = results(g, r);
+  const metric = METRICS[r.stat];
   const winners = rows.filter((x) => x.win).map((x) => x.name);
   const [open, setOpen] = useState<Set<string>>(() => new Set(latest ? rows.filter((x) => x.win).map((x) => x.pid) : []));
   const [editing, setEditing] = useState<string | null>(null);
   const [editVal, setEditVal] = useState("");
   const toggle = (pid: string) => { const s = new Set(open); if (s.has(pid)) s.delete(pid); else s.add(pid); setOpen(s); };
   const save = (pid: string, i: number) => {
-    const v = toInt(editVal);
-    if (v == null) return void toast.error("Enter a whole number.");
+    const v = parseScore(r.stat, editVal);
+    if (v == null) return void toast.error(metric.max ? `Enter a number up to ${metric.format(metric.max)}.` : "Enter a whole number.");
     commit(() => { r.picks[pid]![i]!.fix = v; });
     setEditing(null);
   };
@@ -46,10 +48,10 @@ export function ResultCard({ g, r, db, commit, latest }: { g: Game; r: Round; db
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-medium">{x.name}{x.win && <span className="sr-only">, winner</span>}</span>
                   <span className="text-muted-foreground block text-sm tabular-nums">
-                    {x.diff === 0 ? "Exactly on target" : `${fmt(x.abs)} ${x.diff > 0 ? "over" : "under"}`}
+                    {x.diff === 0 ? "Exactly on target" : `${metric.format(x.abs)} ${x.diff > 0 ? "over" : "under"}`}
                   </span>
                 </span>
-                <span className="font-display text-2xl font-bold tabular-nums">{fmt(x.total)}</span>
+                <span className="font-display text-2xl font-bold tabular-nums">{metric.format(x.total)}</span>
                 <ChevronDown className={cn("text-muted-foreground size-4 shrink-0 transition-transform", open.has(x.pid) && "rotate-180")} />
               </button>
               {open.has(x.pid) && (
@@ -58,19 +60,19 @@ export function ResultCard({ g, r, db, commit, latest }: { g: Game; r: Round; db
                     const key = `${x.pid}:${i}`, val = pickValue(p);
                     const source = sourceLabel(p.src, p.asof, db);
                     return (
-                      <li key={p.name} className="py-2.5">
+                      <li key={pickKey(p)} className="py-2.5">
                         <div className="flex items-center gap-2">
                           <div className="min-w-0 flex-1">
                             <div className="truncate text-sm font-medium">{p.name}</div>
                             {p.legal && p.legal !== p.name && <div className="text-muted-foreground truncate text-xs">{p.legal}</div>}
                           </div>
                           <span className="text-sm font-semibold tabular-nums">
-                            {val == null ? "?" : fmt(val)}
+                            {val == null ? "?" : metric.format(val)}
                             <span className="text-muted-foreground font-normal">{p.fix != null ? " (fixed)" : p.manual ? " (entered)" : p.src === "a" ? " ≈" : ""}</span>
                           </span>
                           {editing !== key && (
                             <Button variant="ghost" size="icon" className="text-muted-foreground -mr-2 size-11 rounded-full" aria-label={`Fix ${p.name}`}
-                              onClick={() => { setEditing(key); setEditVal(val == null ? "" : String(val)); }}>
+                              onClick={() => { setEditing(key); setEditVal(val == null ? "" : metric.format(val).replaceAll(",", "")); }}>
                               <Pencil />
                             </Button>
                           )}
@@ -83,7 +85,7 @@ export function ResultCard({ g, r, db, commit, latest }: { g: Game; r: Round; db
                         )}
                         {editing === key && (
                           <div className="mt-2 flex gap-2">
-                            <Input aria-label={`Corrected total for ${p.name}`} className="bg-card h-11" inputMode="numeric" autoFocus value={editVal}
+                            <Input aria-label={`Corrected total for ${p.name}`} className="bg-card h-11" inputMode={metric.inputMode} autoFocus value={editVal}
                               onChange={(e) => setEditVal(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") save(x.pid, i); }} />
                             <Button className="h-11" onClick={() => save(x.pid, i)}>Save</Button>
                             <Button variant="ghost" className="h-11" onClick={() => setEditing(null)}>Cancel</Button>

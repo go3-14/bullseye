@@ -1,24 +1,20 @@
-import type { Game, Pick, Round, Stat } from "./types";
+import type { Game, GameKind, Pick, Round, Stat } from "./types";
 
 export const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
-export const fmt = (n: number) => Number(n).toLocaleString("en-GB");
 export const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
-export const STAT: Record<Stat, string> = { runs: "Runs", wickets: "Wickets" };
-
-/** "12,000" -> 12000; anything that isn't a whole number -> null. */
-export const toInt = (s: unknown): number | null => {
-  const t = String(s ?? "").replace(/[,\s]/g, "");
-  return /^\d+$/.test(t) && t.length < 9 ? Number(t) : null;
-};
+export { fmt, randomTarget, toInt } from "./metrics";
 
 export const lastRound = (g: Game): Round | null => (g.rounds.length ? g.rounds[g.rounds.length - 1]! : null);
 export const pname = (g: Game, pid: string) => g.players.find((p) => p.id === pid)?.name ?? "?";
 export const slots = (r: Round, pid: string): Pick[] => (r.picks[pid] ??= []);
 
-/** Every cricketer picked in this game, in any round (lower-cased name -> player id): no repeats in a game. */
+/** What makes two picks the same one: the film's id where there is one, else the name. */
+export const pickKey = (p: { name: string; ref?: string }) => (p.ref ? `id:${p.ref}` : p.name.toLowerCase());
+
+/** Everything picked in this game, in any round (pick key -> player id): no repeats in a game. */
 export function takenIn(g: Game): Map<string, string> {
   const m = new Map<string, string>();
-  for (const r of g.rounds) for (const [pid, picks] of Object.entries(r.picks)) for (const p of picks) m.set(p.name.toLowerCase(), pid);
+  for (const r of g.rounds) for (const [pid, picks] of Object.entries(r.picks)) for (const p of picks) m.set(pickKey(p), pid);
   return m;
 }
 
@@ -71,8 +67,8 @@ export function scoreboard(g: Game) {
   return [...s.values()].sort((a, b) => b.wins - a.wins);
 }
 
-export function newGame(name: string, players: string[], n: number, existing: number): Game {
-  return { id: uid(), name: name.trim() || `Game ${existing + 1}`, created: Date.now(), n, players: players.map((p) => ({ id: uid(), name: p })), rounds: [] };
+export function newGame(name: string, players: string[], n: number, existing: number, kind: GameKind = "cricket"): Game {
+  return { id: uid(), kind, name: name.trim() || `Game ${existing + 1}`, created: Date.now(), n, players: players.map((p) => ({ id: uid(), name: p })), rounds: [] };
 }
 
 /** Start the next round; the first picker rotates each round. */
@@ -82,10 +78,4 @@ export function startRound(g: Game, stat: Stat, target: number): Round {
   const r: Round = { no: g.rounds.length + 1, stat, target, order, picks: Object.fromEntries(order.map((id) => [id, []])), status: "picking" };
   g.rounds.push(r);
   return r;
-}
-
-export function randomTarget(stat: Stat, n: number, rand = Math.random): number {
-  const per = stat === "runs" ? 3000 + rand() * 7000 : 100 + rand() * 350;
-  const step = stat === "runs" ? 100 : 10;
-  return Math.round((per * n) / step) * step;
 }

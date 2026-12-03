@@ -1,8 +1,13 @@
-export type Stat = "runs" | "wickets";
+export type GameKind = "cricket" | "movies";
+export type CricketStat = "runs" | "wickets";
+export type MovieStat = "letterboxd" | "imdb";
+export type Stat = CricketStat | MovieStat;
 export type Parts = [number, number, number];
 
 export interface Pick {
   name: string;
+  /** The film's id at the ratings service; cricketers and hand-typed picks have none. */
+  ref?: string;
   total: number | null;
   parts?: Parts;
   src?: string;
@@ -29,6 +34,8 @@ export interface Player {
 
 export interface Game {
   id: string;
+  /** Missing on games saved before movies existed: cricket. */
+  kind?: GameKind;
   name: string;
   created: number;
   n: number;

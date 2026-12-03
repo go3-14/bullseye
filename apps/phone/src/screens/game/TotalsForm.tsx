@@ -4,30 +4,37 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { needsTotals, toInt } from "@/game/rules";
+import { METRICS, parseScore } from "@/game/metrics";
+import { needsTotals, pickKey } from "@/game/rules";
 import type { Round } from "@/game/types";
 import type { Commit } from "./shared";
 
 export function TotalsForm({ r, commit }: { r: Round; commit: Commit }) {
   const [vals, setVals] = useState<Record<string, string>>({});
   const need = needsTotals(r);
+  const metric = METRICS[r.stat];
+  const cricket = r.stat === "runs" || r.stat === "wickets";
   const submit = () => {
-    for (const p of need) if (toInt(vals[p.name]) == null) return void toast.error(`Enter a total for ${p.name}.`);
-    commit(() => { for (const p of need) p.total = toInt(vals[p.name]); r.status = "done"; });
+    const value = (name: string) => parseScore(r.stat, vals[name]);
+    for (const p of need) if (value(pickKey(p)) == null) return void toast.error(`Enter a valid ${metric.label} number for ${p.name}.`);
+    commit(() => { for (const p of need) p.total = value(pickKey(p)); r.status = "done"; });
   };
   return (
     <Card className="gap-4 py-5">
       <CardHeader className="px-4">
-        <CardTitle className="font-display text-2xl font-bold">Enter the missing totals</CardTitle>
-        <CardDescription>These were added by hand. Look up each career {r.stat} total across Tests, ODIs and T20Is.</CardDescription>
+        <CardTitle className="font-display text-2xl font-bold">{cricket ? "Enter the missing totals" : "Enter the missing ratings"}</CardTitle>
+        <CardDescription>
+          {cricket ? `These were added by hand. Look up each career ${r.stat} total across Tests, ODIs and T20Is.`
+            : `These have no ${metric.label} rating yet. Look each one up and type it, out of ${metric.format(metric.max!)}.`}
+        </CardDescription>
       </CardHeader>
       <CardContent className="px-4">
         <FieldGroup className="gap-4">
           {need.map((p) => (
-            <Field key={p.name}>
-              <FieldLabel htmlFor={`m-${p.name}`}>{p.name}</FieldLabel>
-              <Input id={`m-${p.name}`} className="h-11" inputMode="numeric" value={vals[p.name] ?? ""}
-                onChange={(e) => setVals({ ...vals, [p.name]: e.target.value })} />
+            <Field key={pickKey(p)}>
+              <FieldLabel htmlFor={`m-${pickKey(p)}`}>{p.name}</FieldLabel>
+              <Input id={`m-${pickKey(p)}`} className="h-11" inputMode={metric.inputMode} value={vals[pickKey(p)] ?? ""}
+                onChange={(e) => setVals({ ...vals, [pickKey(p)]: e.target.value })} />
             </Field>
           ))}
           <Button size="lg" className="h-12 rounded-full text-base" onClick={submit}>Show results</Button>

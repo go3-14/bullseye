@@ -10,9 +10,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { PlayerAvatar } from "@/components/PlayerAvatar";
 import { search, type Cricketer } from "@/game/data";
+import { KINDS, kindOf } from "@/game/metrics";
 import { isFull, needsTotals, nextOpenAfter, pickerFor, pname, slots, sum, takenIn } from "@/game/rules";
 import type { PlayersState } from "@/game/usePlayers";
-import type { Game, Round } from "@/game/types";
+import type { CricketStat, Game, Round } from "@/game/types";
 import { PicksCard } from "./PicksCard";
 import { RoundHeader, plural, seat, type Commit } from "./shared";
 
@@ -22,7 +23,8 @@ export function Picking({ g, r, players, commit }: { g: Game; r: Round; players:
   const pid = pickerFor(g, r, selected);
   const taken = takenIn(g);
   const db = players.status === "ready" ? players.db : null;
-  const hits = db ? search(db, q, r.stat) : [];
+  const stat = r.stat as CricketStat;
+  const hits = db ? search(db, q, stat) : [];
   const typed = q.trim();
 
   const pick = (row: Cricketer | null) => {
@@ -33,7 +35,7 @@ export function Picking({ g, r, players, commit }: { g: Game; r: Round; players:
     if (by) return void toast.error(`${name} was already picked by ${pname(g, by)}.`);
     commit(() => {
       slots(r, pid).push(row
-        ? { name, total: sum(row[r.stat]!), parts: row[r.stat]!, src: row.src[r.stat], asof: row.asof, legal: row.legal }
+        ? { name, total: sum(row[stat]!), parts: row[stat]!, src: row.src[stat], asof: row.asof, legal: row.legal }
         : { name, manual: true, total: null });
     });
     // Stay on this player until their slots are full, then move to the next player who still needs picks.
@@ -62,9 +64,9 @@ export function Picking({ g, r, players, commit }: { g: Game; r: Round; players:
 
       {!pid ? (
         <div className="flex flex-col gap-3">
-          <p>Everyone has {plural(g.n, "cricketer")}. Remove one to swap it, or reveal.</p>
+          <p>Everyone has {plural(g.n, KINDS[kindOf(g)].one)}. Remove one to swap it, or reveal.</p>
           <Button size="lg" className="h-12 rounded-full text-base" onClick={() => {
-            if (!isFull(g, r)) return void toast.error(`Everyone needs ${plural(g.n, "cricketer")} first.`);
+            if (!isFull(g, r)) return void toast.error(`Everyone needs ${plural(g.n, KINDS[kindOf(g)].one)} first.`);
             commit(() => { r.status = needsTotals(r).length ? "totals" : "done"; });
           }}>
             <Trophy data-icon="inline-start" /> Reveal results
