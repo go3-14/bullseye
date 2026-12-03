@@ -23,6 +23,18 @@ See [`docs/`](docs) for the PRD, viability, data strategy, schema and roadmap.
 
 Both support **international runs** and **international wickets** (Test + ODI + T20I).
 
+## Layout
+
+One npm workspace; run `npm install` once at the root.
+
+| Folder | What it is |
+| --- | --- |
+| `apps/web` | Multiplayer guessing game (Next.js + Supabase) |
+| `apps/phone` | Single-phone game (Vite + React), no server |
+| `packages/pipeline` | Scripts that fetch and build player data; its inputs are in `packages/pipeline/data` |
+| `supabase/` | Database migrations for the web game |
+| `docs/` | Requirements, data sources, schema, roadmap |
+
 ## Stack
 
 Next.js 15 (App Router, TypeScript) + Supabase Postgres. All database access happens in server code with the service role key. Row Level Security is enabled with no public policies, so browsers cannot read hidden guesses or career totals before the reveal. Pages poll every few seconds to show new picks.
@@ -30,9 +42,9 @@ Next.js 15 (App Router, TypeScript) + Supabase Postgres. All database access hap
 ## Setup
 
 1. Create a Supabase project and apply the migrations in order:
-   `0001_init.sql`, `0002_rls_views_constraints.sql`, then `0003_cricinfo_source.sql` (all in `supabase/migrations/`)
+   `0001_init.sql`, `0002_rls_views_constraints.sql`, `0003_cricinfo_source.sql`, then `0004_drop_select_player.sql` (all in `supabase/migrations/`)
    (SQL editor, or `supabase db push` with the CLI).
-2. Copy `.env.example` to `.env.local` and fill in `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`.
+2. Copy `apps/web/.env.example` to `apps/web/.env.local` and fill in `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`.
    The service role key is a secret. Never expose it to the browser or commit it.
 3. Load player statistics (see below).
 4. Run the app:
@@ -53,11 +65,11 @@ npm run scrape -- --probe 253802
 # 2. Try a few players without writing anything.
 npm run scrape -- --ids 253802,50710,10617 --dry-run
 
-# 3. Scrape. Most-capped players first; resumable (pages are cached in data/cache).
+# 3. Scrape. Most-capped players first; resumable (pages are cached in packages/pipeline/data/cache).
 npm run scrape -- --limit 100
 npm run scrape
 
-# 4. Load into Supabase (needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY).
+# 4. Load into Supabase (needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY exported in your shell).
 npm run load -- --dry-run
 npm run load
 ```
@@ -65,10 +77,10 @@ npm run load
 - The parser is **not yet verified against real Cricinfo pages**. If `--probe` reports incomplete parsing, it prints a description of the page structure to adjust the parser.
 - Anchors: Sangakkara (50710) must come out at 12,400 Test, 14,234 ODI and 1,382 T20I runs. Mismatching anchor players are rejected.
 - The scraper is slow on purpose (one request at a time) and stops if the site starts refusing requests.
-- Older players who are not in Cricsheet: add their Cricinfo ids to `data/extra-players.csv`.
+- Older players who are not in Cricsheet: add their Cricinfo ids to `packages/pipeline/data/extra-players.csv`. File paths passed to pipeline commands are relative to `packages/pipeline`.
 - `npm run ingest` (Cricsheet) only registers players by default. Its totals are incomplete and never used by the game.
 
-## Phone game (`play/`)
+## Phone game (`apps/phone`)
 
 A separate version for playing on one phone, no server needed. Games are saved on the phone (localStorage).
 
@@ -76,13 +88,9 @@ A separate version for playing on one phone, no server needed. Games are saved o
 - Each round: choose runs or wickets and a target. Picking is free: tap any player who still has an empty slot and pick for them. A cricketer can only be picked once per game.
 - Each player's cricketers' international totals (Test + ODI + T20I) are added up; closest to the target wins the round. Ties share the win.
 - Players not in the list can be typed in, with their total entered at the end. Any total can be fixed after the reveal.
-- `npm run build:play` rebuilds `play/players.json` from Wikipedia's per-country Test / ODI / T20I lists, Cricsheet ball-by-ball data and checked figures for retired greats (see the sources note in the game).
-
-Two front ends share that data and the same saved games:
-
-- **`play-app/`** (the published version): React + Tailwind + [shadcn/ui](https://ui.shadcn.com) components, light or dark following the phone.
-  `cd play-app && npm install && npm run build` writes a static site to `play-app/dist/` (it copies `play/players.json` in). `npm test` runs the game-logic tests.
-- **`play/index.html`**: the original single-file version, no build step. Serve the `play/` folder and open it.
+- Light or dark following the phone, built with React, Tailwind and [shadcn/ui](https://ui.shadcn.com).
+- `npm run dev:phone` runs it locally; `npm run build` writes the static site to `apps/phone/dist/`.
+- `npm run build:play` rebuilds `apps/phone/public/players.json` from Wikipedia's per-country Test / ODI / T20I lists, Cricsheet ball-by-ball data and checked figures for retired greats (see the sources note in the game).
 
 ### Getting accurate Cricinfo figures (run on your own computer)
 
@@ -100,7 +108,7 @@ Cricinfo blocks cloud servers, so this has to run from your own internet connect
 4. You can stop it with Ctrl+C at any time and run it again; pages already fetched are cached and skipped.
 5. When it finishes, push the new data and ask Claude to republish the game:
    ```bash
-   git add play/players.json
+   git add apps/phone/public/players.json
    git commit -m "data: refresh player figures from Cricinfo"
    git push
    ```
@@ -119,7 +127,6 @@ npm run build
 ## Docs
 
 - [Product requirements](docs/PRD.md)
-- [Viability](docs/VIABILITY.md)
 - [Stats data sources](docs/DATA_SOURCES.md)
 - [Database schema](docs/SCHEMA.md)
 - [Roadmap](docs/ROADMAP.md)

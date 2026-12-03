@@ -1,0 +1,28 @@
+{
+  "name": "@cricket/pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build:play": "tsx scripts/build-play-data.ts",
+    "play:list": "tsx scripts/play-list.ts",
+    "play:refresh": "tsx scripts/play-refresh.ts",
+    "fetch:names": "tsx scripts/fetch-names.ts",
+    "fetch:lists": "tsx scripts/fetch-wiki-lists.ts",
+    "ingest": "tsx scripts/ingest.ts",
+    "scrape": "tsx scripts/scrape.ts",
+    "load": "tsx scripts/load.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "cheerio": "^1.2.0",
+    "fflate": "^0.8.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

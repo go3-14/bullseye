@@ -3,35 +3,24 @@
   "version": "0.1.0",
   "private": true,
   "description": "Multiplayer cricket statistics guessing game",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "ingest": "tsx scripts/ingest.ts",
-    "scrape": "tsx scripts/scrape.ts",
-    "load": "tsx scripts/load.ts",
-    "build:play": "tsx scripts/build-play-data.ts",
-    "play:list": "tsx scripts/play-list.ts",
-    "play:refresh": "tsx scripts/play-refresh.ts",
-    "fetch:names": "tsx scripts/fetch-names.ts",
-    "fetch:lists": "tsx scripts/fetch-wiki-lists.ts"
-  },
-  "dependencies": {
-    "@supabase/supabase-js": "^2.120.0",
-    "cheerio": "^1.2.0",
-    "fflate": "^0.8.3",
-    "next": "^15.0.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
-  },
-  "devDependencies": {
-    "@types/node": "^22.0.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.3.0",
-    "tsx": "^4.23.15",
-    "typescript": "^5.6.0",
-    "vitest": "^2.1.0"
+    "dev": "npm run dev -w @cricket/web --",
+    "dev:phone": "npm run dev -w @cricket/phone --",
+    "start": "npm run start -w @cricket/web --",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build:play": "npm run build:play -w @cricket/pipeline --",
+    "play:list": "npm run play:list -w @cricket/pipeline --",
+    "play:refresh": "npm run play:refresh -w @cricket/pipeline --",
+    "fetch:names": "npm run fetch:names -w @cricket/pipeline --",
+    "fetch:lists": "npm run fetch:lists -w @cricket/pipeline --",
+    "ingest": "npm run ingest -w @cricket/pipeline --",
+    "scrape": "npm run scrape -w @cricket/pipeline --",
+    "load": "npm run load -w @cricket/pipeline --"
   }
 }
