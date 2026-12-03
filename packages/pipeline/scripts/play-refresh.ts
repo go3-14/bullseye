@@ -54,7 +54,7 @@ async function main() {
   console.log(
     "\nDone. To put the new figures in the game, commit and push apps/phone/public/players.json:\n" +
       "  git add apps/phone/public/players.json && git commit -m \"data: refresh player figures from Cricinfo\" && git push\n" +
-      "Then ask Claude to republish the game.",
+      "GitHub Pages republishes the game a minute or two after the push.",
   );
 }
 

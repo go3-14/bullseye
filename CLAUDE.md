@@ -75,7 +75,7 @@ Cricinfo blocks cloud servers and the scraper's parser has not been verified aga
 - Use GET requests only with MDBList: it rejects the browser preflight, so its batch POST calls fail from the page. Read ratings from `score` (out of 100), because Letterboxd's `value` is out of 5 on single lookups and out of 10 on others.
 - Never show ratings before the reveal. They are fetched then (`src/game/reveal.ts`) and saved on the picks.
 - Theme colours are variables in `src/index.css`; `data-game` on the root element switches the primary colour for cricket.
-- Vite uses `base: "./"` and the app fetches `players.json` by relative path, because the published build is served from a sub-path.
+- Vite uses `base: "./"` and the app fetches `players.json` by relative path, because the published build is served from a sub-path: GitHub Pages at `/cricket-game/`, built and deployed by `.github/workflows/pages.yml` on pushes to `main` and `feat/movie-game`.
 
 ## Further reading
 
