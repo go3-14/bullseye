@@ -3,6 +3,15 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Digits for reading text: Pixelify's small numbers blur together (5 looks like S), so body text takes its digits from Jersey 10, scaled up to match. */
+@font-face {
+  font-family: "Score Digits";
+  src: url("@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0030-0039;
+  size-adjust: 128%;
+  font-display: swap;
+}
+
 /* "Bullseye", arcade cabinet. Always dark; data-game on <html> swaps the primary colour per game type. */
 :root {
   color-scheme: dark;
@@ -49,10 +58,11 @@
 }
 
 @theme inline {
-  /* Pixelify for reading, Press Start 2P (arcade) only for big titles and numbers. */
-  --font-sans: "Pixelify Sans Variable", ui-monospace, monospace;
+  /* Pixelify for reading, Jersey 10 (scoreboard) for headings and numbers, Press Start 2P only for the game's name. */
+  --font-sans: "Score Digits", "Pixelify Sans Variable", ui-monospace, monospace;
   --font-display: "Pixelify Sans Variable", ui-monospace, monospace;
-  --font-arcade: "Press Start 2P", ui-monospace, monospace;
+  --font-arcade: "Jersey 10", "Pixelify Sans Variable", ui-monospace, monospace;
+  --font-title: "Press Start 2P", ui-monospace, monospace;
   /* Pixel type reads small: nothing under 14px. */
   --text-xs: 0.875rem;
   --text-xs--line-height: 1.35;
@@ -108,6 +118,8 @@
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    /* Jersey 10 has one weight; a faked bold smudges its digits. */
+    font-synthesis-weight: none;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
 }

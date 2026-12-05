@@ -71,7 +71,7 @@ export function NewGame({ kind, onCancel, onCreate }: { kind: GameKind; onCancel
           </FieldContent>
           <div className="bg-card flex items-center gap-1 rounded-none border p-1" role="group" aria-labelledby="each-label">
             <Button variant="ghost" size="icon" className="size-11 rounded-none" aria-label="Fewer" disabled={n <= 1} onClick={() => setN(n - 1)}><Minus /></Button>
-            <span className="font-arcade w-8 text-center text-xl" aria-live="polite">{n}</span>
+            <span className="font-arcade w-8 text-center text-4xl leading-none" aria-live="polite">{n}</span>
             <Button variant="ghost" size="icon" className="size-11 rounded-none" aria-label="More" disabled={n >= 6} onClick={() => setN(n + 1)}><Plus /></Button>
           </div>
         </Field>

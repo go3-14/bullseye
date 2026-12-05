@@ -27,7 +27,7 @@ export function Home({ games, saveOk, onNew, onOpen, onDelete }: {
     <div className="flex flex-col gap-8 pt-10">
       <header className="flex flex-col gap-4">
         <img src="./logo.svg" alt="" width={96} height={96} className="size-24 [image-rendering:pixelated]" />
-        <h1 className="font-arcade text-[2.25rem] leading-none uppercase">Bullseye</h1>
+        <h1 className="font-title text-[2.25rem] leading-none uppercase">Bullseye</h1>
         <div className="border-win h-2 border-y-2" />
         <p className="text-muted-foreground max-w-xs text-lg leading-snug">Pick so your total lands closest to the target.</p>
       </header>
@@ -38,7 +38,7 @@ export function Home({ games, saveOk, onNew, onOpen, onDelete }: {
             className={cn("group bg-card flex min-h-20 items-center gap-3 border-2 border-transparent px-3 text-left outline-none active:translate-y-0.5", edge)}>
             <span aria-hidden className={cursor}>▶</span>
             <span className="flex min-w-0 flex-col gap-2">
-              <span className={cn("font-arcade text-xl uppercase", colour)}>{KINDS[kind].label}</span>
+              <span className={cn("font-arcade text-5xl leading-none uppercase", colour)}>{KINDS[kind].label}</span>
               <span className="text-muted-foreground">{hint}</span>
             </span>
           </button>
@@ -52,7 +52,7 @@ export function Home({ games, saveOk, onNew, onOpen, onDelete }: {
       )}
 
       <section aria-labelledby="saved" className="flex flex-col gap-3">
-        <h2 id="saved" className="font-arcade text-sm uppercase">Saved games</h2>
+        <h2 id="saved" className="font-arcade text-3xl leading-none uppercase">Saved games</h2>
         {games.length === 0 ? (
           <p className="text-muted-foreground border-border border-y-2 py-5">No saved games. Pick a mode to start.</p>
         ) : (
