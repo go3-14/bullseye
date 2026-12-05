@@ -12,6 +12,15 @@
   font-display: swap;
 }
 
+/* The same digits (with their comma and point) for headings and big numbers, sized to stand as tall as Press Start 2P's letters. */
+@font-face {
+  font-family: "Arcade Digits";
+  src: url("@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0030-0039, U+002C, U+002E;
+  size-adjust: 150%;
+  font-display: swap;
+}
+
 /* "Bullseye", arcade cabinet. Always dark; data-game on <html> swaps the primary colour per game type. */
 :root {
   color-scheme: dark;
@@ -58,11 +67,10 @@
 }
 
 @theme inline {
-  /* Pixelify for reading, Jersey 10 (scoreboard) for headings and numbers, Press Start 2P only for the game's name. */
+  /* Pixelify for reading, Press Start 2P (arcade) for headings; both take their digits from Jersey 10, which reads more clearly. */
   --font-sans: "Score Digits", "Pixelify Sans Variable", ui-monospace, monospace;
   --font-display: "Pixelify Sans Variable", ui-monospace, monospace;
-  --font-arcade: "Jersey 10", "Pixelify Sans Variable", ui-monospace, monospace;
-  --font-title: "Press Start 2P", ui-monospace, monospace;
+  --font-arcade: "Arcade Digits", "Press Start 2P", ui-monospace, monospace;
   /* Pixel type reads small: nothing under 14px. */
   --text-xs: 0.875rem;
   --text-xs--line-height: 1.35;

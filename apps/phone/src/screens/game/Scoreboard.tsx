@@ -19,7 +19,7 @@ export function Scoreboard({ g }: { g: Game }) {
               <PlayerAvatar name={s.name} index={seat(g, s.pid)} className="size-7" />
               <span className="min-w-0 flex-1 truncate">{s.name}</span>
               {top > 0 && s.wins === top && <Trophy className="text-primary size-4" aria-label="leading" />}
-              <span className="font-arcade text-3xl leading-none" aria-label={plural(s.wins, "win")}>{s.wins}</span>
+              <span className="font-arcade text-base" aria-label={plural(s.wins, "win")}>{s.wins}</span>
             </div>
           </li>
         ))}

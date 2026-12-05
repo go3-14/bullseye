@@ -11,7 +11,7 @@ export function AppBar({ title, onBack, backLabel, right }: { title: string; onB
       ) : (
         <span className="w-2" />
       )}
-      <h1 className="font-arcade min-w-0 flex-1 truncate text-3xl leading-none uppercase">{title}</h1>
+      <h1 className="font-arcade min-w-0 flex-1 truncate text-sm leading-normal uppercase">{title}</h1>
       {right}
     </header>
   );
