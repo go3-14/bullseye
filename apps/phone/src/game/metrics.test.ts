@@ -52,8 +52,9 @@ describe("movie rounds", () => {
     const g = newGame("Films", ["Ann", "Bob"], 2, 0, "movies");
     const r = startRound(g, "imdb", 100);
     r.picks[r.order[0]!] = [{ name: "Heat (1995)", ref: "949", total: null }];
-    expect(takenIn(g).has(pickKey({ name: "Heat (1995)", ref: "11" }))).toBe(false);
-    expect(takenIn(g).has(pickKey({ name: "Heat", ref: "949" }))).toBe(true);
+    expect(takenIn(g, "imdb").has(pickKey({ name: "Heat (1995)", ref: "11" }))).toBe(false);
+    expect(takenIn(g, "imdb").has(pickKey({ name: "Heat", ref: "949" }))).toBe(true);
+    expect(takenIn(g, "letterboxd").has(pickKey({ name: "Heat", ref: "949" }))).toBe(false);
   });
 
   it("treats games without a kind as cricket", () => {

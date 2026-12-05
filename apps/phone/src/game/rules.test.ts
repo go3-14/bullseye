@@ -31,11 +31,16 @@ describe("rounds and free picking", () => {
     expect(pickerFor(g, r, a)).toBeNull();
   });
 
-  it("tracks every pick in the game for no repeats", () => {
+  it("allows each pick once per statistic in a game", () => {
     const g = game();
     const r = startRound(g, "runs", 100);
     r.picks[r.order[0]!] = [{ name: "Virat Kohli", total: 1 }];
-    expect(takenIn(g).get("virat kohli")).toBe(r.order[0]);
+    expect(takenIn(g, "runs").get("virat kohli")).toBe(r.order[0]);
+    expect(takenIn(g, "wickets").has("virat kohli")).toBe(false);
+    const w = startRound(g, "wickets", 10);
+    w.picks[w.order[0]!] = [{ name: "Virat Kohli", total: 0 }];
+    expect(takenIn(g, "wickets").get("virat kohli")).toBe(w.order[0]);
+    expect(takenIn(g, "runs").get("virat kohli")).toBe(r.order[0]);
   });
 });
 
