@@ -3,56 +3,74 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Digits for reading text: Pixelify's small numbers blur together (5 looks like S), so body text takes its digits from Jersey 10, scaled up to match. */
+@font-face {
+  font-family: "Score Digits";
+  src: url("@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0030-0039;
+  size-adjust: 128%;
+  font-display: swap;
+}
+
+/* The same digits (with their comma and point) for headings and big numbers, sized to stand as tall as Press Start 2P's letters. */
+@font-face {
+  font-family: "Arcade Digits";
+  src: url("@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0030-0039, U+002C, U+002E;
+  size-adjust: 150%;
+  font-display: swap;
+}
+
 /* "Bullseye", arcade cabinet. Always dark; data-game on <html> swaps the primary colour per game type. */
 :root {
   color-scheme: dark;
   --radius: 0px;
-  --background: #110D24;
-  --foreground: #F3F0FF;
-  --card: #1C1638;
-  --card-foreground: #F3F0FF;
-  --popover: #241D47;
-  --popover-foreground: #F3F0FF;
-  --primary: #FF4FA3;
-  --primary-foreground: #110D24;
-  --primary-edge: #A3226A;
-  --secondary: #2A2252;
-  --secondary-foreground: #F3F0FF;
-  --muted: #1C1638;
-  --muted-foreground: #A9A2D6;
-  --accent: #2E2560;
-  --accent-foreground: #F3F0FF;
-  --destructive: #FF6B6B;
-  --border: #3A3170;
-  --input: #776BC0;
-  --ring: #FF4FA3;
-  --edge: #07050F;
-  --win: #FFD23F;
-  --win-foreground: #110D24;
-  --warn: #FFB86B;
-  --movies: #FF4FA3;
-  --cricket: #3FD8FF;
-  --on-kind: #110D24;
-  --player-foreground: #110D24;
-  --player-1: #FF8A80;
-  --player-2: #7CF29C;
-  --player-3: #B69CFF;
-  --player-4: #FFE066;
-  --player-5: #6FD6FF;
-  --player-6: #FF9CE0;
+  --background: #17142B;
+  --foreground: #E9E5F5;
+  --card: #221E3A;
+  --card-foreground: #E9E5F5;
+  --popover: #2A2547;
+  --popover-foreground: #E9E5F5;
+  --primary: #E07BA6;
+  --primary-foreground: #17142B;
+  --primary-edge: #8E4466;
+  --secondary: #2E2950;
+  --secondary-foreground: #E9E5F5;
+  --muted: #221E3A;
+  --muted-foreground: #A8A2C4;
+  --accent: #332D59;
+  --accent-foreground: #E9E5F5;
+  --destructive: #E07A7A;
+  --border: #3B355F;
+  --input: #7A72A8;
+  --ring: #E07BA6;
+  --edge: #0C0A18;
+  --win: #E6C25C;
+  --win-foreground: #17142B;
+  --warn: #E3A86F;
+  --movies: #E07BA6;
+  --cricket: #62BFCB;
+  --on-kind: #17142B;
+  --player-foreground: #17142B;
+  --player-1: #E8A196;
+  --player-2: #99CFA4;
+  --player-3: #B6A8E0;
+  --player-4: #E3CD8C;
+  --player-5: #8FC2D8;
+  --player-6: #D9A5C6;
 }
 
 :root[data-game="cricket"] {
-  --primary: #3FD8FF;
-  --primary-edge: #1A7A99;
-  --ring: #3FD8FF;
+  --primary: #62BFCB;
+  --primary-edge: #357A84;
+  --ring: #62BFCB;
 }
 
 @theme inline {
-  /* Pixelify for reading, Press Start 2P (arcade) only for big titles and numbers. */
-  --font-sans: "Pixelify Sans Variable", ui-monospace, monospace;
+  /* Pixelify for reading, Press Start 2P (arcade) for headings; both take their digits from Jersey 10, which reads more clearly. */
+  --font-sans: "Score Digits", "Pixelify Sans Variable", ui-monospace, monospace;
   --font-display: "Pixelify Sans Variable", ui-monospace, monospace;
-  --font-arcade: "Press Start 2P", ui-monospace, monospace;
+  --font-arcade: "Arcade Digits", "Press Start 2P", ui-monospace, monospace;
   /* Pixel type reads small: nothing under 14px. */
   --text-xs: 0.875rem;
   --text-xs--line-height: 1.35;
@@ -108,6 +126,8 @@
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    /* Jersey 10 has one weight; a faked bold smudges its digits. */
+    font-synthesis-weight: none;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
 }
