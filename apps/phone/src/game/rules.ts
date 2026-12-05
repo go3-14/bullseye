@@ -11,10 +11,16 @@ export const slots = (r: Round, pid: string): Pick[] => (r.picks[pid] ??= []);
 /** What makes two picks the same one: the film's id where there is one, else the name. */
 export const pickKey = (p: { name: string; ref?: string }) => (p.ref ? `id:${p.ref}` : p.name.toLowerCase());
 
-/** Everything picked in this game, in any round (pick key -> player id): no repeats in a game. */
-export function takenIn(g: Game): Map<string, string> {
+/**
+ * Everything picked in this game for one statistic (pick key -> player id): no repeats per statistic,
+ * so a cricketer picked for runs can still be picked for wickets.
+ */
+export function takenIn(g: Game, stat: Stat): Map<string, string> {
   const m = new Map<string, string>();
-  for (const r of g.rounds) for (const [pid, picks] of Object.entries(r.picks)) for (const p of picks) m.set(pickKey(p), pid);
+  for (const r of g.rounds) {
+    if (r.stat !== stat) continue;
+    for (const [pid, picks] of Object.entries(r.picks)) for (const p of picks) m.set(pickKey(p), pid);
+  }
   return m;
 }
 

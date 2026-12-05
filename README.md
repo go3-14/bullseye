@@ -85,7 +85,7 @@ npm run load
 A separate app for playing on one phone, no server of its own. It has two kinds of game, movies and cricket. Games are saved on the phone (localStorage).
 
 - Saved games list; each game has its own players, number of picks per player (N) and rounds.
-- Each round: choose what to add up and a target. Picking is free: tap any player who still has an empty slot and pick for them. Nothing can be picked twice in one game.
+- Each round: choose what to add up and a target. Picking is free: tap any player who still has an empty slot and pick for them. Each cricketer or film can be picked once per statistic in a game: once for runs and once for wickets, or once for Letterboxd and once for IMDb.
 - Each player's picks are added up; closest to the target wins the round, and ties share the win. At the reveal a line shows who landed under or over the target.
 - Any figure can be fixed after the reveal.
 - Light or dark following the phone, built with React, Tailwind and [shadcn/ui](https://ui.shadcn.com).
