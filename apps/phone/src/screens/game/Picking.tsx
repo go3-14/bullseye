@@ -17,7 +17,7 @@ export function Picking({ g, r, players, commit }: { g: Game; r: Round; players:
   const [selected, setSelected] = useState<string | null>(r.order[0] ?? null);
   const [busy, setBusy] = useState(false);
   const pid = pickerFor(g, r, selected);
-  const taken = takenIn(g);
+  const taken = takenIn(g, r.stat);
   const takenBy = (key: string) => { const p = taken.get(key); return p ? pname(g, p) : undefined; };
 
   /** Give the current player a pick; false when someone already has it. */
