@@ -1,60 +1,115 @@
-# Cricket Game
+<div align="center">
 
-Two games for friends about landing closest to a number: a multiplayer cricket statistics guessing game (`apps/web`), and [Bullseye](#phone-game-bullseye-appsphone), a one-phone game for movies and cricket (`apps/phone`). The status and setup sections below are about the web game.
+<img src="apps/phone/public/icon.svg" alt="Bullseye" width="96" height="96">
 
-## Status
+# Bullseye
+
+**Land closest to the number.** A pass-the-phone party game for movies and cricket, plus a multiplayer cricket-stats guessing game.
+
+[![Deploy](https://github.com/go3-14/bullseye/actions/workflows/pages.yml/badge.svg)](https://github.com/go3-14/bullseye/actions/workflows/pages.yml)
+[![Play](https://img.shields.io/badge/play-gopi.is--a.dev%2Fbullseye-2ea44f)](https://gopi.is-a.dev/bullseye/)
+![React](https://img.shields.io/badge/React-Vite-61dafb)
+![Next.js](https://img.shields.io/badge/Next.js-15-black)
+
+</div>
+
+## Contents
+
+- [Games](#games)
+- [Bullseye (phone)](#bullseye-phone)
+- [Cricket Guess (web)](#cricket-guess-web)
+- [Repository layout](#repository-layout)
+- [Getting started](#getting-started)
+- [Data pipeline](#data-pipeline)
+- [Docs](#docs)
+
+## Games
+
+| | Bullseye | Cricket Guess |
+| --- | --- | --- |
+| **Where** | [gopi.is-a.dev/bullseye](https://gopi.is-a.dev/bullseye/) | Self-hosted |
+| **Play** | One phone, passed around | Each player on their own device |
+| **Idea** | Pick films or cricketers whose ratings or totals add up closest to a target | Pick a cricketer and guess their career total; closest guess wins |
+| **Built with** | Vite, React, Tailwind, shadcn/ui | Next.js 15, Supabase Postgres |
+| **Code** | `apps/phone` | `apps/web` |
+
+## Bullseye (phone)
+
+No server of its own. Games are saved on the phone (localStorage), and it follows the phone's light or dark theme.
+
+- Saved games list; each game has its own players, picks per player (N) and rounds.
+- Each round: choose what to add up and a target. Tap any player with an empty slot and pick for them.
+- Each cricketer or film can be picked once **per statistic** in a game: once for runs and once for wickets, or once for Letterboxd and once for IMDb.
+- Closest total to the target wins the round; ties share the win. The reveal shows who landed under or over, and any figure can be fixed afterwards.
+
+### Movie games
+
+Players pick films whose **Letterboxd** (out of 5) or **IMDb** (out of 10) ratings add up closest to the target.
+
+- You need a free key from [mdblist.com](https://mdblist.com/preferences/) (Preferences, API). Paste it on the home screen once; it is stored only on that phone and never goes in this repository. The free key allows 1,000 requests a day: each search uses one to three, and each film revealed uses one.
+- Needs an internet connection, and a host that lets the page call `api.mdblist.com`.
+- Search matches titles from their first word; add a year ("heat 1995") to narrow it. Tapping a result previews the film (poster, runtime, genres, plot) without showing any rating.
+- Ratings are fetched at the reveal and saved with the round. They are MDBList's copy of the two sites, which can be days old, or months for some films. Each result links to the film on Letterboxd.
+- Films with no rating yet, or that search can't find, can be typed in.
+
+### Cricket games
+
+Players pick cricketers whose international runs or wickets (Test + ODI + T20I) add up closest to the target. Works offline. Cricketers not in the list can be typed in, with their total entered at the end.
+
+Player figures refresh every Monday (`.github/workflows/refresh-players.yml`), which commits any changes and republishes the site; it can also be run by hand from the Actions tab. Search shows each player's country and last year played.
+
+## Cricket Guess (web)
+
+Each participant picks a unique cricketer per round and guesses a career total (international runs or wickets). Closest guess wins: an exact guess scores 10 points, then 5 / 3 / 1 by closeness, and ties share a placement. A combined-totals mode exists as logic only.
+
+Next.js 15 (App Router, TypeScript) + Supabase Postgres. All database access happens in server code with the service role key. Row Level Security is enabled with no public policies, so browsers cannot read hidden guesses or career totals before the reveal. Pages poll every few seconds to show new picks.
+
+### Status
 
 | Area | State |
 | --- | --- |
 | Scoring engine, combined-total logic | Done, unit tested |
 | Database schema and migrations | Done, constraints verified on Postgres 16 |
-| Cricinfo scraper and loader (runs and wickets) | Logic, queue, validation and DB migration tested; exercised against a local fake server. **Not yet verified against real Cricinfo pages or a live Supabase project** |
+| Cricinfo scraper and loader (runs and wickets) | Tested against a local fake server. **Not yet verified against real Cricinfo pages or a live Supabase project** |
 | Cricsheet ingestion | Works on real data; identity and cross-check only, because its totals are incomplete for older careers |
 | Web UI: sessions, join by code, exclusions, picks, guesses, reveal, leaderboard | Built, compiles; not yet exercised end to end against a live Supabase project |
 | Combined-total mode UI | Logic only, no screens yet |
 | Session history screen, manual stat override UI | Not started |
 
-See [`docs/`](docs) for the PRD, viability, data strategy, schema and roadmap.
+## Repository layout
 
-## Game modes
+One npm workspace with a single root lockfile.
 
-- **Individual guessing (built):** each participant picks a unique cricketer per round and guesses a career total. Closest guess wins. Exact guess 10 points, then 5 / 3 / 1 by closeness, ties share a placement.
-- **Combined totals (logic only):** sets of cricketers are summed and compared with a target.
-
-Both support **international runs** and **international wickets** (Test + ODI + T20I).
-
-## Layout
-
-One npm workspace; run `npm install` once at the root.
-
-| Folder | What it is |
+| Path | What it is |
 | --- | --- |
-| `apps/web` | Multiplayer guessing game (Next.js + Supabase) |
-| `apps/phone` | Bullseye, the single-phone movie and cricket game (Vite + React) |
-| `packages/pipeline` | Scripts that fetch and build player data; its inputs are in `packages/pipeline/data` |
+| `apps/phone` | Bullseye, the single-phone movie and cricket game |
+| `apps/web` | Multiplayer cricket guessing game |
+| `packages/pipeline` | Scripts that fetch and build player data; inputs in `packages/pipeline/data` |
 | `supabase/` | Database migrations for the web game |
 | `docs/` | Requirements, data sources, schema, roadmap |
 
-## Stack
-
-Next.js 15 (App Router, TypeScript) + Supabase Postgres. All database access happens in server code with the service role key. Row Level Security is enabled with no public policies, so browsers cannot read hidden guesses or career totals before the reveal. Pages poll every few seconds to show new picks.
-
-## Setup
-
-1. Create a Supabase project and apply the migrations in order:
-   `0001_init.sql`, `0002_rls_views_constraints.sql`, `0003_cricinfo_source.sql`, then `0004_drop_select_player.sql` (all in `supabase/migrations/`)
-   (SQL editor, or `supabase db push` with the CLI).
-2. Copy `apps/web/.env.example` to `apps/web/.env.local` and fill in `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`.
-   The service role key is a secret. Never expose it to the browser or commit it.
-3. Load player statistics (see below).
-4. Run the app:
+## Getting started
 
 ```bash
 npm install
-npm run dev
+npm run dev:phone    # Bullseye
+npm run dev          # web game (needs apps/web/.env.local)
+npm test             # unit tests
+npm run typecheck
+npm run build        # both apps; phone output in apps/phone/dist/
 ```
 
-## Loading statistics
+Bullseye is published to GitHub Pages by `.github/workflows/pages.yml` on every push to `main` or `feat/movie-game` that touches the phone app.
+
+### Setting up the web game
+
+1. Create a Supabase project and apply the migrations in `supabase/migrations/` in order (`0001_init.sql` through `0004_drop_select_player.sql`), via the SQL editor or `supabase db push`.
+2. Copy `apps/web/.env.example` to `apps/web/.env.local` and fill in `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. The service role key is a secret: never expose it to the browser or commit it.
+3. Load player statistics (below), then `npm run dev`.
+
+## Data pipeline
+
+### Loading statistics for the web game
 
 Career totals come from ESPNcricinfo, scraped on **your own machine** for private use with friends. Cricsheet alone is incomplete for older careers, so the game never uses Cricsheet totals. Scraping may breach the site's terms: keep it personal, do not redistribute the data.
 
@@ -77,40 +132,14 @@ npm run load
 - The parser is **not yet verified against real Cricinfo pages**. If `--probe` reports incomplete parsing, it prints a description of the page structure to adjust the parser.
 - Anchors: Sangakkara (50710) must come out at 12,400 Test, 14,234 ODI and 1,382 T20I runs. Mismatching anchor players are rejected.
 - The scraper is slow on purpose (one request at a time) and stops if the site starts refusing requests.
-- Older players who are not in Cricsheet: add their Cricinfo ids to `packages/pipeline/data/extra-players.csv`. File paths passed to pipeline commands are relative to `packages/pipeline`.
-- `npm run ingest` (Cricsheet) only registers players by default. Its totals are incomplete and never used by the game.
+- Older players who are not in Cricsheet: add their Cricinfo ids to `packages/pipeline/data/extra-players.csv`. Paths passed to pipeline commands are relative to `packages/pipeline`.
+- `npm run ingest` (Cricsheet) only registers players by default.
 
-## Phone game: Bullseye (`apps/phone`)
-
-A separate app for playing on one phone, no server of its own. It has two kinds of game, movies and cricket. Games are saved on the phone (localStorage).
-
-- Saved games list; each game has its own players, number of picks per player (N) and rounds.
-- Each round: choose what to add up and a target. Picking is free: tap any player who still has an empty slot and pick for them. Each cricketer or film can be picked once per statistic in a game: once for runs and once for wickets, or once for Letterboxd and once for IMDb.
-- Each player's picks are added up; closest to the target wins the round, and ties share the win. At the reveal a line shows who landed under or over the target.
-- Any figure can be fixed after the reveal.
-- Light or dark following the phone, built with React, Tailwind and [shadcn/ui](https://ui.shadcn.com).
-- Published at https://gopi.is-a.dev/bullseye/ by `.github/workflows/pages.yml` on every push to `main` or `feat/movie-game` that touches the phone app.
-- `npm run dev:phone` runs it locally; `npm run build` writes the static site to `apps/phone/dist/`.
-
-### Movie games
-
-Players pick films whose **Letterboxd** (out of 5) or **IMDb** (out of 10) ratings add up closest to the target.
-
-- You need a free key from [mdblist.com](https://mdblist.com/preferences/) (Preferences, API). Paste it on the home screen once; it is stored only on that phone and never goes in this repository. The free key allows 1,000 requests a day: each search uses one to three, and each film revealed uses one.
-- Movie games need an internet connection, and a host that lets the page call `api.mdblist.com`.
-- Search matches titles from their first word. Adding a year ("heat 1995") narrows it down.
-- Ratings are fetched at the reveal and saved with the round. They are MDBList's copy of the two sites, which can be days old, or months for some films. Each result links to the film on Letterboxd.
-- Films with no rating yet, or that search can't find, can be typed in.
-
-### Cricket games
-
-Players pick cricketers whose international runs or wickets (Test + ODI + T20I) add up closest to the target. This works offline. Cricketers not in the list can be typed in, with their total entered at the end.
-
-Player figures refresh automatically every Monday (`.github/workflows/refresh-players.yml`), which commits any changes and republishes the site; it can also be run by hand from the repository's Actions tab. Search shows each player's country and last year played.
+### Building the phone game's player list
 
 `npm run build:play` rebuilds `apps/phone/public/players.json` from Wikipedia's per-country Test / ODI / T20I lists, Cricsheet ball-by-ball data and checked figures for retired greats (see the sources note in the game).
 
-### Getting accurate Cricinfo figures (run on your own computer)
+### Getting accurate Cricinfo figures for the phone game (run on your own computer)
 
 Cricinfo blocks cloud servers, so this has to run from your own internet connection. It covers the current men's players of the 12 full-member nations (everyone who has played an international since 1 Jan 2024, about 611 players). It takes about 25 to 40 minutes.
 
@@ -132,15 +161,6 @@ Cricinfo blocks cloud servers, so this has to run from your own internet connect
    ```
 
 Notes: figures are as of the day you run it, and each total in the game shows its source and date. Players whose Cricinfo figures look impossible (lower than the ball-by-ball record) are left out of the update and keep their old figures. Scraping may breach Cricinfo's terms of service; keep it for private use and don't share the data. Try `npm run play:refresh -- --limit 20` first if you want a quick test.
-
-
-## Development
-
-```bash
-npm test          # unit tests
-npm run typecheck
-npm run build
-```
 
 ## Docs
 
