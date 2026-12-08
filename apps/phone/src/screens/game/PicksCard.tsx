@@ -2,8 +2,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Chip } from "@/components/Chip";
 import { PlayerAvatar } from "@/components/PlayerAvatar";
+import { posterAt } from "@/game/mdblist";
 import { pickKey, pname, slots } from "@/game/rules";
 import type { Game, Round } from "@/game/types";
+import { Poster } from "./FilmPreview";
 import { seat } from "./shared";
 
 export function PicksCard({ g, r, onRemove }: { g: Game; r: Round; onRemove?: (pid: string, i: number) => void }) {
@@ -24,7 +26,7 @@ export function PicksCard({ g, r, onRemove }: { g: Game; r: Round; onRemove?: (p
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {mine.map((pk, i) => (
-                    <Chip key={pickKey(pk)} label={pk.name} onRemove={onRemove && (() => onRemove(pid, i))}>{pk.name}</Chip>
+                    <Chip key={pickKey(pk)} label={pk.name} image={pk.poster ? <Poster src={posterAt(pk.poster, "w92")} title={pk.name} className="h-7 w-auto" /> : undefined} onRemove={onRemove && (() => onRemove(pid, i))}>{pk.name}</Chip>
                   ))}
                   {Array.from({ length: Math.max(0, g.n - mine.length) }, (_, i) => (
                     <span key={`e${i}`} className="border-input h-9 w-14 rounded-none border border-dashed" aria-hidden />

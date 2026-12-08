@@ -9,16 +9,20 @@ import { KeyField } from "@/components/KeyField";
 import { useApiKey } from "@/game/apiKey";
 import { pickKey } from "@/game/rules";
 import type { Pick } from "@/game/types";
-import { PickRow, resultList } from "./PickRow";
+import { FilmRow, filmPick } from "./FilmPreview";
+import { resultList } from "./PickRow";
 import { SearchBox } from "./SearchBox";
 import { useFilmSearch } from "./useFilmSearch";
 
 export function MovieSearch({ takenBy, onPick }: { takenBy: (key: string) => string | undefined; onPick: (p: Pick) => boolean }) {
   const key = useApiKey();
   const [q, setQ] = useState("");
+  const [open, setOpen] = useState<string | null>(null);
   const found = useFilmSearch(q, key);
   const typed = q.trim().replace(/\s+/g, " ").slice(0, 80);
-  const pick = (p: Pick) => { if (onPick(p)) setQ(""); };
+  const pick = (p: Pick) => { if (onPick(p)) { setQ(""); setOpen(null); } };
+  const titles = new Map<string, number>();
+  if (found.status === "done") for (const f of found.films) { const t = f.title.toLowerCase(); titles.set(t, (titles.get(t) ?? 0) + 1); }
 
   return (
     <>
@@ -26,7 +30,7 @@ export function MovieSearch({ takenBy, onPick }: { takenBy: (key: string) => str
       <SearchBox label="Search films" placeholder="Film title, e.g. Heat 1995" value={q} onChange={setQ}
         busy={found.status === "searching" ? <Spinner aria-label="Searching" /> : null} />
       {typed.length < 2 && (
-        <p className="text-muted-foreground px-1 text-sm">Type the title from its first word. Add the year to narrow it down.</p>
+        <p className="text-muted-foreground px-1 text-sm">Type the title from its first word. Add the year to narrow it down, or tap a film to see its poster.</p>
       )}
       {found.status === "failed" && (
         <Alert>
@@ -42,10 +46,11 @@ export function MovieSearch({ takenBy, onPick }: { takenBy: (key: string) => str
       )}
       {found.status === "done" && (found.films.length > 0 ? (
         <ul className={resultList}>
-          {found.films.map((f) => {
-            const film: Pick = { name: f.year ? `${f.title} (${f.year})` : f.title, ref: f.ref, total: null };
-            return <PickRow key={f.ref} title={f.title} detail={f.year ? String(f.year) : "Year unknown"} takenBy={takenBy(pickKey(film))} onPick={() => pick(film)} />;
-          })}
+          {found.films.map((f) => (
+            <FilmRow key={f.ref} film={f} apiKey={key} same={(titles.get(f.title.toLowerCase()) ?? 0) > 1}
+              open={open === f.ref} onToggle={() => setOpen(open === f.ref ? null : f.ref)}
+              takenBy={takenBy(pickKey(filmPick(f, null)))} onPick={pick} />
+          ))}
         </ul>
       ) : (
         <Empty className="bg-card gap-4 border p-5 md:p-5">

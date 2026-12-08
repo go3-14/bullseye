@@ -7,10 +7,12 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { PlayerAvatar } from "@/components/PlayerAvatar";
 import { sourceLabel, type PlayerDb } from "@/game/data";
+import { posterAt } from "@/game/mdblist";
 import { METRICS, kindOf, parseScore } from "@/game/metrics";
 import { fmt, pickKey, pickValue, results } from "@/game/rules";
 import type { Game, Round } from "@/game/types";
 import { cn } from "@/lib/utils";
+import { Poster } from "./FilmPreview";
 import { LetterboxdLink } from "./LetterboxdLink";
 import { RoundHeader, seat, type Commit } from "./shared";
 import { TargetLine } from "./TargetLine";
@@ -67,8 +69,10 @@ export function ResultCard({ g, r, db, commit, latest }: { g: Game; r: Round; db
                     return (
                       <li key={pickKey(p)} className="py-2.5">
                         <div className="flex items-center gap-2">
+                          {p.poster && <Poster src={posterAt(p.poster, "w92")} title={p.name} className="w-10" />}
                           <div className="min-w-0 flex-1">
                             <div className="text-sm font-medium break-words">{p.name}</div>
+                            {p.info && <div className="text-muted-foreground truncate text-xs">{p.info}</div>}
                             {p.legal && p.legal !== p.name && <div className="text-muted-foreground truncate text-xs">{p.legal}</div>}
                           </div>
                           <span className="text-sm font-semibold tabular-nums">

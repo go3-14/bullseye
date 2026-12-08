@@ -1,0 +1,63 @@
+{
+ "title": "Heat",
+ "year": 1995,
+ "released": "1995-12-15",
+ "description": "Obsessive master thief Neil McCauley leads a top-notch crew on various daring heists throughout Los Angeles while determined detective Vincent Hanna pursues him without rest. Each man recognizes and respects the ability and the dedication of the other even though they are aware their cat-and-mouse game may end in violence.",
+ "tagline": "A Los Angeles crime saga.",
+ "runtime": 170,
+ "score": 83,
+ "ids": {
+  "imdb": "tt0113277",
+  "trakt": 789,
+  "tmdb": 949,
+  "tvdb": 1305,
+  "mal": null,
+  "mdblist": "pd"
+ },
+ "type": "movie",
+ "updated": "2026-12-06T16:46:26.000Z",
+ "ratings": [
+  {
+   "source": "imdb",
+   "value": 8.3,
+   "score": 83,
+   "votes": 827125,
+   "url": 158
+  },
+  {
+   "source": "tomatoes",
+   "value": 84,
+   "score": 84,
+   "votes": 157,
+   "url": "/m/heat_1995",
+   "fresh": 1
+  },
+  {
+   "source": "letterboxd",
+   "value": 4.3,
+   "score": 86,
+   "votes": 1378299,
+   "url": "/film/heat-1995/"
+  }
+ ],
+ "genres": [
+  {
+   "id": 1,
+   "title": "Action"
+  },
+  {
+   "id": 4,
+   "title": "Crime"
+  },
+  {
+   "id": 6,
+   "title": "Drama"
+  }
+ ],
+ "language": "en",
+ "country": "US",
+ "certification": "MA 15+",
+ "status": "Released",
+ "poster": "https://image.tmdb.org/t/p/original/umSVjVdbVwtx5ryCA2QXL44Durm.jpg",
+ "backdrop": "https://image.tmdb.org/t/p/w1920_and_h800_multi_faces/uI22JkEMediWyiRqhllNqeeGtW0.jpg"
+}
