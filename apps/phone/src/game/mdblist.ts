@@ -120,3 +120,71 @@ export async function filmRatings(ref: string, key: string, signal?: AbortSignal
   return parseRatings(await get(`/tmdb/movie/${encodeURIComponent(ref)}/`, {}, key, signal, fetcher));
 }
 
+
+/**
+ * What a player sees about a film before picking it, to tell films with the same title apart.
+ * Comes from the same details call as the ratings, but never carries a rating: those stay hidden until the reveal.
+ */
+export interface FilmInfo {
+  /** Poster on TMDB's image server, at a small size. */
+  poster: string | null;
+  tagline: string | null;
+  /** Minutes. */
+  runtime: number | null;
+  genres: string[];
+  certification: string | null;
+  country: string | null;
+  /** The start of the plot summary. */
+  blurb: string | null;
+}
+
+const POSTER = /^https:\/\/image\.tmdb\.org\/t\/p\/[a-z0-9_]+\/([A-Za-z0-9_-]+\.(?:jpg|png))$/;
+
+/** A TMDB poster URL at another size (w92, w185, w342...), or null when it isn't one. */
+export function posterAt(url: unknown, size: string): string | null {
+  const m = typeof url === "string" ? POSTER.exec(url) : null;
+  return m ? `https://image.tmdb.org/t/p/${size}/${m[1]}` : null;
+}
+
+const text = (v: unknown, max = 200): string | null => {
+  if (typeof v !== "string" || !v.trim()) return null;
+  const t = v.trim().replace(/\s+/g, " ");
+  if (t.length <= max) return t;
+  // Break at the last word boundary, unless that would lose more than half.
+  const cut = t.slice(0, max), space = cut.lastIndexOf(" ");
+  return `${(space > max / 2 ? cut.slice(0, space) : cut).replace(/[\s,;:.]+$/, "")}…`;
+};
+
+export function parseInfo(body: unknown): FilmInfo {
+  const m = obj(body);
+  const runtime = num(m.runtime);
+  return {
+    poster: posterAt(m.poster, "w342"),
+    tagline: text(m.tagline, 120),
+    runtime: runtime && runtime > 0 ? runtime : null,
+    genres: Array.isArray(m.genres) ? m.genres.flatMap((g) => { const t = obj(g).title; return typeof t === "string" && t ? [t] : []; }).slice(0, 3) : [],
+    certification: text(m.certification, 12),
+    country: text(m.country, 4),
+    blurb: text(m.description, 160),
+  };
+}
+
+/** "2h 50m". */
+export const runtimeLabel = (min: number) => (min >= 60 ? `${Math.floor(min / 60)}h${min % 60 ? ` ${min % 60}m` : ""}` : `${min}m`);
+
+/** One line to tell a film apart: "1995 · 2h 50m · Action, Crime, Drama". */
+export function infoLine(year: number | null, info: FilmInfo | null): string {
+  return [year ? String(year) : null, info?.runtime ? runtimeLabel(info.runtime) : null, info?.genres.length ? info.genres.join(", ") : null]
+    .filter(Boolean).join(" · ");
+}
+
+const infoCache = new Map<string, FilmInfo>();
+
+/** Film details for the preview. Remembered for the session, to spare the daily request allowance. */
+export async function filmInfo(ref: string, key: string, signal?: AbortSignal, fetcher?: Fetcher): Promise<FilmInfo> {
+  const known = infoCache.get(ref);
+  if (known) return known;
+  const info = parseInfo(await get(`/tmdb/movie/${encodeURIComponent(ref)}/`, {}, key, signal, fetcher));
+  infoCache.set(ref, info);
+  return info;
+}

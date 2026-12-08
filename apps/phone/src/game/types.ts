@@ -10,6 +10,10 @@ export interface Pick {
   ref?: string;
   /** The film's page on Letterboxd, known once its rating has been looked up. */
   link?: string;
+  /** The film's poster (TMDB image URL), when it was previewed before picking. */
+  poster?: string;
+  /** A line telling the film apart, e.g. "1995 · 2h 50m · Crime, Drama". */
+  info?: string;
   total: number | null;
   parts?: Parts;
   src?: string;
