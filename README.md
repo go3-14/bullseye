@@ -36,7 +36,7 @@
 
 ## Bullseye (phone)
 
-Single-phone play needs no server. Games are saved on the phone (localStorage), and it follows the phone's light or dark theme. Online rooms, below, are the only part that uses a server.
+Single-phone play needs no server. Games are saved on the phone (localStorage), and the look is always dark. Online rooms, below, are the only part that uses a server.
 
 - Saved games list; each game has its own players, picks per player (N) and rounds.
 - Each round: choose what to add up and a target. Tap any player with an empty slot and pick for them.

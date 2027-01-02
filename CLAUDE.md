@@ -78,7 +78,9 @@ Cricinfo blocks cloud servers and the scraper's parser has not been verified aga
 - Use GET requests only with MDBList: it rejects the browser preflight, so its batch POST calls fail from the page. Read ratings from `score` (out of 100), because Letterboxd's `value` is out of 5 on single lookups and out of 10 on others.
 - Never show ratings before the reveal. They are fetched then (`src/game/reveal.ts`) and saved on the picks.
 - Search results carry only title and year. Tapping one opens a preview (`FilmPreview.tsx`) that loads the film's details for its poster, runtime, genres and plot; `parseInfo` in `mdblist.ts` reads no rating fields, so the preview cannot leak one. The poster and a summary line are saved on the pick (`Pick.poster`, `Pick.info`).
-- Theme colours are variables in `src/index.css`; `data-game` on the root element switches the primary colour for cricket.
+- The look is a dark card table. Theme colours are variables in `src/index.css`; `data-game` on the root element switches the glow (`--glow`) and the moving background (`src/table/Scene.tsx`) between cricket and movies.
+- `src/table` holds the shared card parts: `BigCard`, `Rail`, `TargetHeader`, `PlayerMark` (a player's colour, by seat) and the background. `BigCard` is absolutely positioned, so its parent must be `relative` and have a size.
+- The reveal is a card flip (`useFlip`, timings in `flip.ts`): a tap turns the card at once, otherwise it turns by itself. It only plays for a round armed with `armFlip` while the page is open, so a refresh or a reopened game goes straight to the result. Never put a total in the page before its card has turned.
 - Vite uses `base: "./"` and the app fetches `players.json` by relative path, because the published build is served from a sub-path: GitHub Pages at `/bullseye/` (repo `go3-14/bullseye`), built and deployed by `.github/workflows/pages.yml` on pushes to `main` and `feat/movie-game`.
 
 ## Online rooms
