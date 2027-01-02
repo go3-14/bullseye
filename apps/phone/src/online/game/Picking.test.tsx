@@ -62,7 +62,7 @@ describe("Picking", () => {
   it("shows the target and the count, with the host's end-round control", () => {
     const html = renderToStaticMarkup(<Picking link={link} room={room()} />);
     expect(html).toContain("30,000");
-    expect(html).toContain("Target<");
+    expect(html).toContain("Target </span>");
     expect(html).toContain("Round 1 of 3");
     expect(html).toContain("End round now");
   });
@@ -88,6 +88,28 @@ describe("Picking", () => {
     const html = renderToStaticMarkup(<Picking link={link} room={room({ round: r })} />);
     expect(html).not.toContain("11,953");
     expect(html).not.toContain("11953");
+  });
+
+  it("shows each picked card with a swap button, and the search on the next empty one", () => {
+    const html = renderToStaticMarkup(<Picking link={link} room={room()} />);
+    expect(html).toContain("Brian Lara");
+    expect(html).toContain("Swap this card");
+    expect(html).toContain("Your last card");
+    expect(html).toContain("Search cricketers");
+  });
+
+  it("says the cards are down, and who is still picking, once every slot is full", () => {
+    const full = round({ picks: { p1: [{ name: "Brian Lara" }, { name: "Ricky Ponting" }], p2: [{ name: "Sachin Tendulkar" }], p3: [] } });
+    const html = renderToStaticMarkup(<Picking link={link} room={room({ round: full })} />);
+    expect(html).toContain("Your cards are down. Still picking: Ben, Chloe.");
+    expect(html).not.toContain("Search cricketers");
+  });
+
+  it("gives each rival a labelled count of picks out of the slots", () => {
+    const html = renderToStaticMarkup(<Picking link={link} room={room()} />);
+    expect(html).toContain('aria-label="1 of 2"');
+    expect(html).toContain('aria-label="0 of 2"');
+    expect(html).not.toContain("Asha</span>");
   });
 
   it("marks dropped and away players, and who has filled their slots", () => {

@@ -1,20 +1,21 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Chip } from "@/components/Chip";
-import { PlayerAvatar } from "@/components/PlayerAvatar";
-import { search, teamLine } from "@/game/data";
+import { search } from "@/game/data";
 import { usePlayers } from "@/game/usePlayers";
+import { cn } from "@/lib/utils";
+import { BigCard } from "@/table/BigCard";
+import { armFlip } from "@/table/flip";
+import { useLight } from "@/table/light";
+import { Rail } from "@/table/Rail";
+import { TargetHeader } from "@/table/TargetHeader";
 import type { ErrorCode, PlayerView, RoomView, RoundView } from "@cricket/shared";
-import { SearchBox } from "@/screens/game/SearchBox";
-import { resultList } from "@/screens/game/PickRow";
-import { RoundHeader } from "@/screens/game/shared";
 import type { ScreenProps } from "../types";
 import { toRound } from "./adapt";
 import { Countdown } from "./Countdown";
+import { LAND_MS, pickHeading, railFocus, stillPicking } from "./PickLogic";
+import { PickRivals, type Rival } from "./PickRivals";
+import { PickSearch } from "./PickSearch";
 
 const norm = (s: string) => s.trim().toLowerCase();
 
@@ -69,14 +70,30 @@ export function Picking({ link, room }: ScreenProps) {
   const [sending, setSending] = useState<string[]>([]);
   const [removing, setRemoving] = useState<string[]>([]);
   const [problem, setProblem] = useState<string | null>(null);
+  /** The slot of the card that has just landed, held on screen for a moment. */
+  const [landed, setLanded] = useState<number | null>(null);
   const players = usePlayers();
   const roundKey = r ? `${room.gameId}:${r.no}` : "";
+  const inRound = r ? r.order.includes(room.you) : false;
+
+  useLight(0.7);
+  // Only a player in the round saw the picking, so only they get the reveal.
+  useEffect(() => {
+    if (inRound) armFlip(roundKey);
+  }, [roundKey, inRound]);
 
   useEffect(() => {
     setSending([]);
     setRemoving([]);
     setProblem(null);
+    setLanded(null);
   }, [roundKey]);
+
+  useEffect(() => {
+    if (landed === null) return;
+    const t = setTimeout(() => setLanded(null), LAND_MS);
+    return () => clearTimeout(t);
+  }, [landed]);
 
   useEffect(() => link.onError((code, name) => {
     const msg = pickError(code, name);
@@ -110,17 +127,24 @@ export function Picking({ link, room }: ScreenProps) {
   if (!r) return <p role="status" className="text-muted-foreground">Waiting for the round to start.</p>;
 
   const n = room.settings.picks;
-  const inRound = r.order.includes(room.you);
   const slots = mySlots(r, room.you, sending, removing);
   const full = slots.length >= n;
+  const searchOpen = inRound && !full;
   const hits = players.status === "ready" && q.trim().length >= 2 ? search(players.db, q, r.stat) : [];
   const nameOf = (pid: string) => room.players.find((p) => p.id === pid)?.name ?? "Unknown";
+  const countryOf = (name: string): string | null => {
+    if (players.status !== "ready") return null;
+    const k = norm(name);
+    return players.db.rows.find((x) => x.lower === k)?.team ?? null;
+  };
+  const takenOf = (name: string) => takenLabel(room, r, name, sending);
 
   const send = (name: string) => {
     if (!link.send({ t: "pick", name })) return;
     setQ("");
     setSending((s) => [...s, name]);
     setProblem(null);
+    setLanded(slots.length);
   };
   const unpick = (name: string) => {
     if (!link.send({ t: "unpick", name })) return;
@@ -128,118 +152,93 @@ export function Picking({ link, room }: ScreenProps) {
     setProblem(null);
   };
 
+  const rivals: Rival[] = r.order.filter((pid) => pid !== room.you).map((pid) => {
+    const player = room.players.find((p) => p.id === pid);
+    return {
+      pid,
+      name: nameOf(pid),
+      seat: room.players.findIndex((p) => p.id === pid),
+      note: player ? statusNote(player) : null,
+      names: (r.picks[pid] ?? []).map((p) => p.name),
+    };
+  });
+  const still = stillPicking(r.order, (pid) => (pid === room.you ? slots.length : (r.picks[pid] ?? []).length), n).map(nameOf);
+
+  const alert: ReactNode = problem ? <p role="alert" className="text-destructive text-sm font-medium">{problem}</p> : null;
+
+  const items = Array.from({ length: n }, (_, i) => {
+    const s = slots[i];
+    let node: ReactNode;
+    if (s) {
+      const pending = s.state === "sending";
+      const leaving = removing.some((x) => norm(x) === norm(s.name));
+      node = (
+        <BigCard name={s.name} kind="cricket" note={countryOf(s.name)} className={cn(landed === i && "deal")}>
+          <Button variant="outline" className="mt-3 h-11 w-full rounded-xl"
+            disabled={pending || leaving || link.status !== "open"} onClick={() => unpick(s.name)}>
+            {pending ? "Sending" : leaving ? "Removing" : "Swap this card"}
+          </Button>
+        </BigCard>
+      );
+    } else if (i === slots.length && searchOpen) {
+      node = (
+        <PickSearch heading={pickHeading(slots.length, n)} q={q} onQuery={setQ} players={players} hits={hits}
+          takenOf={takenOf} canPick={link.status === "open"} onPick={send} alert={alert} />
+      );
+    } else {
+      node = (
+        <div aria-hidden className="border-glow/25 text-muted-foreground font-tall flex h-full items-center justify-center rounded-xl border border-dashed text-6xl font-extrabold">
+          {i + 1}
+        </div>
+      );
+    }
+    return { key: `slot${i}`, node };
+  });
+
   return (
-    <div className="flex flex-col gap-6 pb-8">
-      <RoundHeader r={toRound(r)} of={room.settings.rounds} />
-      <Countdown deadline={r.deadline} clockOffset={link.clockOffset} />
+    <div className="flex flex-1 flex-col gap-4 pb-4">
+      <TargetHeader r={toRound(r)} of={room.settings.rounds}>
+        <Countdown deadline={r.deadline} clockOffset={link.clockOffset} />
+      </TargetHeader>
+
+      <PickRivals rivals={rivals} n={n} />
 
       {inRound ? (
-      <section aria-labelledby="your-picks" className="flex flex-col gap-2">
-        <h2 id="your-picks" className="font-display text-lg font-bold">Your picks</h2>
-        <div className="flex flex-col gap-2">
-          {Array.from({ length: n }, (_, i) => {
-            const s = slots[i];
-            if (!s) return <span key={`e${i}`} className="border-input h-9 rounded-none border border-dashed" aria-hidden />;
-            const leaving = removing.some((x) => norm(x) === norm(s.name));
-            if (s.state === "sending") {
-              return <Chip key={`s${s.name}`} label={s.name} className="opacity-70">{s.name} (sending)</Chip>;
-            }
-            return (
-              <Chip key={s.name} label={s.name} onRemove={leaving ? undefined : () => unpick(s.name)}>
-                {leaving ? `${s.name} (removing)` : s.name}
-              </Chip>
-            );
-          })}
+        <div className="flex min-h-0 flex-1 flex-col">
+          <Rail label="Your cards" items={items} focus={railFocus(landed, slots.length, n)}
+            filled={Array.from({ length: n }, (_, i) => i < slots.length)} />
         </div>
-        {inRound && full && <p className="text-muted-foreground text-sm">All your picks are in.</p>}
-        {problem && <p role="alert" className="text-destructive text-sm">{problem}</p>}
-      </section>
       ) : (
-        <p role="status" className="bg-card border px-4 py-3">You're in from the next round.</p>
+        <p role="status" className="bg-card rounded-xl px-4 py-3">You're in from the next round.</p>
       )}
 
-      {inRound && !full && (
-        <section aria-label="Search cricketers" className="flex flex-col gap-3">
-          <SearchBox label="Search cricketers" placeholder="Try Virat or Kohli" value={q} onChange={setQ} />
-          {players.status === "failed" && <p className="text-muted-foreground text-sm">The player list didn't load, so there is nothing to search.</p>}
-          {players.status === "loading" && <Skeleton className="h-14 w-full" />}
-          {hits.length > 0 && (
-            <ul className={resultList}>
-              {hits.map((x) => {
-                const taken = takenLabel(room, r, x.name, sending);
-                return (
-                  <li key={x.name} className="flex items-center gap-3 py-2 pr-2 pl-4">
-                    <div className="min-w-0 flex-1">
-                      <div className="line-clamp-2 font-medium break-words">{x.name}</div>
-                      {teamLine(x) && <div className="text-muted-foreground truncate text-sm">{teamLine(x)}</div>}
-                      {taken && <p className="text-warn mt-1 text-sm">{taken}</p>}
-                    </div>
-                    <Button className="h-11 rounded-none px-5" disabled={taken !== null || link.status !== "open"} aria-label={`Pick ${x.name}`}
-                      onClick={() => send(x.name)}>
-                      Pick
-                    </Button>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-          {players.status === "ready" && q.trim().length >= 2 && hits.length === 0 && (
-            <p className="bg-card border px-4 py-3">No cricketer matches “{q.trim().slice(0, 40)}” in the list.</p>
-          )}
-        </section>
-      )}
-
-      <Card className="gap-1 py-5">
-        <CardHeader className="px-4"><CardTitle className="font-display text-lg font-bold">Picks so far</CardTitle></CardHeader>
-        <CardContent className="flex flex-col px-4">
-          {r.order.map((pid, idx) => {
-            const mine = pid === room.you;
-            const names = mine ? slots.map((s) => s.name) : (r.picks[pid] ?? []).map((p) => p.name);
-            const player = room.players.find((p) => p.id === pid);
-            const note = player ? statusNote(player) : null;
-            return (
-              <div key={pid}>
-                {idx > 0 && <Separator />}
-                <div className="flex flex-col gap-2 py-3">
-                  <div className="flex items-center gap-2">
-                    <PlayerAvatar name={nameOf(pid)} index={room.players.findIndex((p) => p.id === pid)} className="size-7" />
-                    <span className="min-w-0 flex-1 truncate font-medium">{nameOf(pid)}</span>
-                    {mine && <span className="text-muted-foreground shrink-0 text-sm">(you)</span>}
-                    {note && <span className="text-warn shrink-0 text-sm">{note}</span>}
-                    <span className="text-muted-foreground shrink-0 text-sm tabular-nums">{names.length} of {n}</span>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {names.map((name) => <Chip key={name} label={name}>{name}</Chip>)}
-                    {Array.from({ length: Math.max(0, n - names.length) }, (_, i) => (
-                      <span key={`e${i}`} className="border-input h-9 w-14 rounded-none border border-dashed" aria-hidden />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </CardContent>
-      </Card>
-
-      {room.you === room.host && (
-        <AlertDialog>
-          <AlertDialogTrigger asChild>
-            <Button variant="outline" className="h-12 rounded-none">
-              End round now
-            </Button>
-          </AlertDialogTrigger>
-          <AlertDialogContent className="rounded-none">
-            <AlertDialogHeader>
-              <AlertDialogTitle>End this round now?</AlertDialogTitle>
-              <AlertDialogDescription>Players who have not filled their slots keep the picks they have.</AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel className="h-11 rounded-none">Keep picking</AlertDialogCancel>
-              <AlertDialogAction className="h-11 rounded-none" onClick={() => link.send({ t: "endRound" })}>End round</AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
-      )}
+      <div className="flex flex-col gap-3">
+        {inRound && full && (
+          <p role="status" className="font-medium">
+            Your cards are down.{still.length > 0 && ` Still picking: ${still.join(", ")}.`}
+          </p>
+        )}
+        {!searchOpen && alert}
+        {room.you === room.host && (
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button variant="outline" className="h-12 rounded-xl">
+                End round now
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent className="rounded-xl">
+              <AlertDialogHeader>
+                <AlertDialogTitle>End this round now?</AlertDialogTitle>
+                <AlertDialogDescription>Players who have not filled their slots keep the picks they have.</AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel className="h-11 rounded-xl">Keep picking</AlertDialogCancel>
+                <AlertDialogAction className="h-11 rounded-xl" onClick={() => link.send({ t: "endRound" })}>End round</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        )}
+      </div>
     </div>
   );
 }
