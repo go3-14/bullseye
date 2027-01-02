@@ -19,7 +19,7 @@
 /* Keeps the title readable over any poster. */
 .card-name:has(.card-poster)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.88), rgb(0 0 0 / 0.1) 65%, rgb(0 0 0 / 0.45)); }
 .card-note, .card-headline, .card-foot { position: relative; z-index: 1; }
-.card-note { font-size: clamp(0.75rem, 5.6cqw, 1.0625rem); line-height: 1.2; font-weight: 600; overflow-wrap: anywhere; }
+.card-note { font-size: clamp(0.8125rem, 5.6cqw, 1.0625rem); line-height: 1.2; font-weight: 600; overflow-wrap: anywhere; }
 .card-headline { margin-top: auto; font-size: clamp(0.75rem, 7cqw, 1.375rem); line-height: 1.1; font-weight: 600; }
 .card-headline b { display: block; font-family: var(--font-tall); font-weight: 850; line-height: 0.9; text-transform: uppercase; overflow-wrap: break-word; }
 .card-value b { white-space: nowrap; margin-bottom: 0.06em; font-variant-numeric: tabular-nums; }

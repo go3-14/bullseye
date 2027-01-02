@@ -43,7 +43,7 @@ export function ResultCard({ g, r, db, commit, latest, rows = results(g, r), of 
     <section className="bg-card flex flex-col overflow-hidden rounded-xl">
       {latest ? (
         <div className="flex flex-col gap-3 px-4 pt-4 pb-3">
-          <p className="text-sm font-semibold">Round {r.no}{of ? ` of ${of}` : ""} · {metric.label}</p>
+          <p className="text-sm font-semibold">Round {r.no}{of ? ` of ${of}` : ""} · Target {metric.format(r.target)} {metric.label}</p>
           <h2 className="font-tall text-5xl leading-[0.9] font-extrabold break-words uppercase">{headline}</h2>
           <div className="flex h-2 overflow-hidden rounded-full" aria-hidden>
             {winners.length ? winners.map((x) => <span key={x.pid} className={cn("flex-1", BAR[seat(g, x.pid) % BAR.length])} />) : <span className="bg-border flex-1" />}
