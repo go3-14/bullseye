@@ -47,7 +47,7 @@ export function TargetCard({ kind: gameKind, no, of, n, onStart }: {
           </Field>
           <Field>
             <FieldLabel htmlFor="target">Target {metric.label}{metric.max ? ` total, up to ${metric.format(metric.max * n)}` : ""}</FieldLabel>
-            <Input id="target" className="font-tall h-24 text-center text-[4rem] leading-none font-extrabold tabular-nums md:text-[4rem]" inputMode={metric.inputMode} value={target}
+            <Input id="target" className="font-tall h-24 text-center text-[4rem] leading-none font-extrabold tabular-nums placeholder:opacity-30 md:text-[4rem]" inputMode={metric.inputMode} value={target}
               placeholder={metric.example} onChange={(e) => setTarget(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter") start(); }} />
             <Button variant="outline" className="h-11 w-full" onClick={() => setTarget(metric.format(randomTarget(stat, n)).replaceAll(",", ""))}>

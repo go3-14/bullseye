@@ -36,9 +36,10 @@ export function Home({ games, saveOk, onNew, onOpen, onDelete, onPlayOnline }: {
       {onlineAvailable && (
         <section aria-labelledby="online" className="flex flex-col gap-3">
           <h2 id="online" className="font-tall text-2xl font-extrabold uppercase">Online</h2>
-          <Button size="lg" onClick={onPlayOnline} aria-label="Play with friends" className="h-14 w-full text-lg">
+          <Button size="lg" onClick={onPlayOnline} aria-label="Play with friends" className="h-14 w-full">
             Play with friends
           </Button>
+          <p className="text-muted-foreground">Everyone on their own phone.</p>
           {record.played > 0 && (
             <p className="text-muted-foreground text-sm">
               Played {record.played}, won {record.won}. Streak {record.streak}, best {record.best}.
@@ -54,7 +55,7 @@ export function Home({ games, saveOk, onNew, onOpen, onDelete, onPlayOnline }: {
             <div key={kind} className="relative aspect-[5/7] w-full">
               <BigCard name={KINDS[kind].label} kind={kind} tapLabel={`New ${KINDS[kind].one === "movie" ? "movie" : "cricket"} game`}
                 onTap={() => onNew(kind)}>
-                <span className="card-note">{hint}</span>
+                <span className="card-note mt-1">{hint}</span>
               </BigCard>
             </div>
           ))}
