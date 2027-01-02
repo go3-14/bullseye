@@ -74,7 +74,7 @@ export function Lobby({ link, room }: ScreenProps) {
       </section>
 
       <section aria-labelledby="players" className="flex flex-col gap-3">
-        <h2 id="players" className="font-tall text-lg uppercase">Players</h2>
+        <h2 id="players" className="font-tall text-2xl leading-none font-extrabold uppercase">Players</h2>
         <ul className="bg-card divide-border divide-y rounded-xl">
           {room.players.map((p, i) => {
             const mark = playerMark(p, room.host);
@@ -110,7 +110,7 @@ export function Lobby({ link, room }: ScreenProps) {
       </section>
 
       <section aria-labelledby="settings" className="flex flex-col gap-4">
-        <h2 id="settings" className="font-tall text-lg uppercase">Settings</h2>
+        <h2 id="settings" className="font-tall text-2xl leading-none font-extrabold uppercase">Settings</h2>
         {isHost ? (
           <>
             <SettingRow label="Picks each round">

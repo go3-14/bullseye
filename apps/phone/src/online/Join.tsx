@@ -60,10 +60,10 @@ export function Join({ linkCode, onJoin, onBack }: { linkCode: string | null; on
 
   const typedCode = normaliseCode(typed);
   const errorBox = error && (
-    <div role="alert" className="border-destructive text-destructive flex flex-col gap-3 rounded-xl border-2 p-3">
+    <div role="alert" className="border-destructive text-destructive bg-card flex flex-col gap-3 rounded-xl border p-4">
       <p>{error.text}</p>
       {error.offerCreate && (
-        <Button variant="outline" className="h-11 self-start" onClick={create} disabled={busy}>Create a room instead</Button>
+        <Button variant="outline" className="text-foreground h-11 self-start" onClick={create} disabled={busy}>Create a room instead</Button>
       )}
     </div>
   );
@@ -116,11 +116,11 @@ export function Join({ linkCode, onJoin, onBack }: { linkCode: string | null; on
         {nameField}
         {errorBox}
         <section aria-labelledby="new-room" className="flex flex-col gap-3">
-          <h2 id="new-room" className="font-tall text-lg uppercase">New room</h2>
+          <h2 id="new-room" className="font-tall text-2xl leading-none font-extrabold uppercase">New room</h2>
           <Button className="h-14 w-full" disabled={busy} onClick={create}>Create a room</Button>
         </section>
         <section aria-labelledby="have-code" className="flex flex-col gap-3">
-          <h2 id="have-code" className="font-tall text-lg uppercase">Have a code?</h2>
+          <h2 id="have-code" className="font-tall text-2xl leading-none font-extrabold uppercase">Have a code?</h2>
           <div className="flex gap-2">
             <Input aria-label="Room code" className="bg-card h-14 font-tall text-3xl font-extrabold tracking-[0.3em] uppercase" value={typed}
               maxLength={12} autoCapitalize="characters" autoComplete="off" spellCheck={false} placeholder="ABCDE"

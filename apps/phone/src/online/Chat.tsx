@@ -80,7 +80,7 @@ export function Chat({ link, room }: ScreenProps) {
   return (
     <Dialog.Root open={open} onOpenChange={changeOpen}>
       <Dialog.Trigger asChild>
-        <Button variant="default" size="lg"
+        <Button variant="outline" size="lg"
           aria-label={unread ? `Chat, ${unread} unread ${unread === 1 ? "message" : "messages"}` : "Chat"}
           className="relative h-11 min-w-11 shrink-0 rounded-xl px-3">
           <MessageSquare />
@@ -93,9 +93,9 @@ export function Chat({ link, room }: ScreenProps) {
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-black/50" />
-        <Dialog.Content className="bg-popover text-popover-foreground fixed inset-x-2 bottom-2 z-50 mx-auto flex h-[min(85dvh,42rem)] max-w-md flex-col rounded-2xl outline-none">
+        <Dialog.Content className="bg-popover text-popover-foreground fixed inset-x-2 bottom-2 z-50 mx-auto flex h-[min(85dvh,42rem)] max-w-md flex-col rounded-2xl border outline-none">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b px-4 py-3">
-            <Dialog.Title className="font-tall min-w-0 grow text-lg uppercase">Table chat</Dialog.Title>
+            <Dialog.Title className="font-tall min-w-0 grow text-2xl leading-none font-extrabold uppercase">Table chat</Dialog.Title>
             <Dialog.Description className="sr-only">Messages from everyone at the table, with quick replies.</Dialog.Description>
             <button type="button" role="switch" aria-checked={prefs.hideSwearing} onClick={togglePrefs}
               className="focus-visible:ring-ring/50 flex h-11 shrink-0 items-center gap-2 rounded-xl px-2 text-sm outline-none focus-visible:ring-[3px]">
@@ -136,10 +136,10 @@ export function Chat({ link, room }: ScreenProps) {
           <div className="flex flex-col gap-2 border-t px-4 py-3">
             {error && <p role="alert" className="text-destructive text-sm">{error}</p>}
             {!live && <p className="text-muted-foreground text-sm">Reconnecting. Messages can be sent when the connection is back.</p>}
-            <div className="flex flex-wrap gap-2">
+            <div className="grid grid-cols-8 gap-1">
               {EMOJIS.map((e) => (
                 <button key={e} type="button" disabled={!live} aria-label={`Send ${e}`} onClick={() => send(e)}
-                  className="bg-secondary focus-visible:ring-ring/50 grid h-11 min-w-11 place-items-center rounded-full px-2.5 text-xl outline-none focus-visible:ring-[3px] disabled:opacity-50">
+                  className="bg-secondary focus-visible:ring-ring/50 grid h-11 place-items-center rounded-lg text-xl outline-none focus-visible:ring-[3px] disabled:opacity-50">
                   {e}
                 </button>
               ))}
