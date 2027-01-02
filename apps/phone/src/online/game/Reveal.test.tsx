@@ -43,8 +43,8 @@ const html = (r: RoomView) => renderToStaticMarkup(<Reveal link={link()} room={r
 const withWins = (...wins: boolean[]) => room(round({ results: round().results!.map((x, i) => ({ ...x, win: wins[i]! })) }));
 
 describe("Reveal headline", () => {
-  it("names the winner", () => expect(html(room())).toContain("Asha wins"));
-  it("names every winner on a tie", () => expect(html(withWins(true, true, false))).toContain("Tie: Asha and Ben"));
+  it("names the winner", () => expect(html(room())).toContain("Asha takes it."));
+  it("names every winner on a tie", () => expect(html(withWins(true, true, false))).toContain("Asha and Ben share it."));
   it("says nobody won when there is no winner", () => {
     expect(html(withWins(false, false, false))).toContain("Nobody won this round");
     expect(html(withWins(false, false, false))).not.toContain(", winner");

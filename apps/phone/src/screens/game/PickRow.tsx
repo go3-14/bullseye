@@ -11,9 +11,9 @@ export function PickRow({ title, detail, note, takenBy, onPick }: { title: strin
         {note && <div className="text-muted-foreground truncate text-sm">{note}</div>}
         {takenBy && <Badge variant="outline" className="border-warn text-warn mt-1 max-w-full"><span className="truncate">Taken by {takenBy}</span></Badge>}
       </div>
-      <Button className="h-11 rounded-none px-5" disabled={!!takenBy} onClick={onPick} aria-label={`Pick ${title}${detail ? `, ${detail}` : ""}`}>Pick</Button>
+      <Button className="h-11 rounded-xl px-5" disabled={!!takenBy} onClick={onPick} aria-label={`Pick ${title}${detail ? `, ${detail}` : ""}`}>Pick</Button>
     </li>
   );
 }
 
-export const resultList = "bg-card flex flex-col divide-y overflow-hidden rounded-none border";
+export const resultList = "bg-card flex flex-col divide-y overflow-hidden rounded-xl border";

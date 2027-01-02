@@ -24,9 +24,9 @@ export function filmPick(f: Film, info: FilmInfo | null): Pick {
 export function Poster({ src, title, className }: { src?: string | null; title: string; className?: string }) {
   return src ? (
     <img src={src} alt={`Poster for ${title}`} loading="lazy" referrerPolicy="no-referrer"
-      className={cn("bg-muted aspect-[2/3] shrink-0 self-start rounded-none border object-cover", className)} />
+      className={cn("bg-muted aspect-[2/3] shrink-0 self-start rounded-lg border object-cover", className)} />
   ) : (
-    <div className={cn("bg-muted text-muted-foreground grid aspect-[2/3] shrink-0 self-start place-items-center rounded-none border", className)} aria-hidden>
+    <div className={cn("bg-muted text-muted-foreground grid aspect-[2/3] shrink-0 self-start place-items-center rounded-lg border", className)} aria-hidden>
       <FilmIcon className="size-5" />
     </div>
   );
@@ -76,7 +76,7 @@ function FilmPreview({ film, apiKey, takenBy, onPick, onBack }: { film: Film; ap
   const facts = [info?.runtime ? runtimeLabel(info.runtime) : null, info?.genres.join(", ") || null, info?.certification, info?.country].filter(Boolean).join(" · ");
   return (
     <div className="flex gap-3 px-4 pb-3">
-      {look.status === "loading" ? <Skeleton className="aspect-[2/3] w-24 shrink-0 rounded-none" /> : <Poster src={info?.poster} title={film.title} className="w-24" />}
+      {look.status === "loading" ? <Skeleton className="aspect-[2/3] w-24 shrink-0 rounded-xl" /> : <Poster src={info?.poster} title={film.title} className="w-24" />}
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         {look.status === "loading" && <><Skeleton className="h-4 w-3/4" /><Skeleton className="h-4 w-1/2" /><Skeleton className="h-12 w-full" /></>}
         {look.status === "failed" && <p className="text-muted-foreground text-sm">Couldn't load details. {look.message}</p>}
@@ -85,11 +85,11 @@ function FilmPreview({ film, apiKey, takenBy, onPick, onBack }: { film: Film; ap
         {info?.blurb && <p className="text-sm break-words">{info.blurb}</p>}
         {look.status === "ready" && !info?.tagline && !facts && !info?.blurb && <p className="text-muted-foreground text-sm">No details for this film.</p>}
         <div className="mt-auto flex flex-wrap gap-2 pt-1">
-          <Button className="h-11 rounded-none px-5" disabled={!!takenBy || look.status === "loading"}
+          <Button className="h-11 rounded-xl px-5" disabled={!!takenBy || look.status === "loading"}
             aria-label={`Pick ${film.title}${film.year ? `, ${film.year}` : ""}`} onClick={() => onPick(filmPick(film, info))}>
             Pick this film
           </Button>
-          <Button variant="ghost" className="h-11 rounded-none" onClick={onBack}>Back</Button>
+          <Button variant="ghost" className="h-11 rounded-xl" onClick={onBack}>Back</Button>
         </div>
       </div>
     </div>
