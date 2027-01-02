@@ -1,5 +1,5 @@
 // Development only: renders the in-room screens with sample data. Not part of the production build.
-// Query: ?screen=setup|picking|reveal|over|chat|scores, &role=host|guest|spectator (default host),
+// Query: ?screen=setup|picking|reveal|over|chat|scores|lobby (lobby: &players=1..8), &role=host|guest|spectator (default host),
 // &case=normal|tie|nowinner|empty (reveal), &timer=none|soon (picking), &theme=light (default dark).
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
@@ -16,6 +16,7 @@ import { Reveal } from "./game/Reveal";
 import { Over } from "./game/Over";
 import { Scores } from "./game/Scores";
 import { Chat } from "./Chat";
+import { Lobby } from "./Lobby";
 
 const params = new URLSearchParams(window.location.search);
 const role = params.get("role") ?? "host";
@@ -125,6 +126,7 @@ const rooms: Record<string, RoomView> = {
   over: room({ phase: "over", round: revealRound("normal"), winners: [ids[0]!, ids[1]!] }),
   scores: room({ phase: "picking", round: pickingRound() }),
   chat: room({ phase: "picking", round: pickingRound() }),
+  lobby: room({ phase: "lobby", round: null, players: players.slice(0, Math.min(8, Number(params.get("players") ?? 8))) }),
 };
 
 const chat: ChatMsg[] = [
@@ -159,6 +161,7 @@ function Preview() {
     case "over": return <Over {...props} />;
     case "scores": return <Scores room={props.room} />;
     case "chat": return <Chat {...props} />;
+    case "lobby": return <Lobby {...props} />;
     default: return <p>Unknown screen: {screenName}</p>;
   }
 }
