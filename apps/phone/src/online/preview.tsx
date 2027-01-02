@@ -3,6 +3,8 @@
 // &case=normal|tie|nowinner|empty (reveal), &timer=none|soon (picking), &theme=light (default dark).
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { Scene } from "@/table/Scene";
+import { armFlip } from "@/table/flip";
 import type { ChatMsg, PickView, PlayerView, ResultView, RoomView, RoundView } from "@cricket/shared";
 import "@fontsource/press-start-2p";
 import "@fontsource-variable/pixelify-sans";
@@ -161,9 +163,14 @@ function Preview() {
   }
 }
 
+document.documentElement.dataset.game = "cricket";
+// &flip=1 plays the card flip, as if this phone had just been picking.
+if (params.get("flip") && props.room.round) armFlip(`${props.room.gameId}:${props.room.round.no}`);
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <main className="mx-auto flex w-full max-w-md flex-col gap-5 px-4 py-4">
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 pb-4">
+      <Scene kind="cricket" />
       <Preview />
     </main>
   </StrictMode>,
