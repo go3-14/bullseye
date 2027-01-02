@@ -4,7 +4,7 @@ name: Publish phone game
 on:
   push:
     branches: [main, feat/movie-game]
-    paths: ["apps/phone/**", "package.json", "package-lock.json", ".github/workflows/pages.yml"]
+    paths: ["apps/phone/**", "packages/shared/**", "package.json", "package-lock.json", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -28,6 +28,9 @@ jobs:
       - run: npm ci
       - run: npm test -w @cricket/phone
       - run: npm run build -w @cricket/phone
+        env:
+          # The room server (apps/server). Without it the build hides online play.
+          VITE_SERVER_URL: https://bullseye-rooms.cricket-server.workers.dev
       - uses: actions/upload-pages-artifact@v5
         with:
           path: apps/phone/dist

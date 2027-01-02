@@ -1,0 +1,163 @@
+import { useState } from "react";
+import { toast } from "sonner";
+import { Share2 } from "lucide-react";
+import { MAX_NAME, MAX_PICKS, ROUND_CHOICES, TIMERS, type Settings } from "@cricket/shared";
+import { Button } from "@/components/ui/button";
+import { Field, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+import { cleanName } from "./code";
+import { playerMark, startProblem, timerLabel } from "./lobby";
+import type { ScreenProps } from "./types";
+
+const choice = "h-11 min-w-11 px-3 rounded-none border-2";
+
+export function Lobby({ link, room }: ScreenProps) {
+  const isHost = room.host === room.you;
+  const me = room.players.find((p) => p.id === room.you);
+  const problem = startProblem(room.players);
+  const [draft, setDraft] = useState(me?.name ?? "");
+  const [nameError, setNameError] = useState<string | null>(null);
+  const [showLink, setShowLink] = useState(false);
+  const url = `${location.origin}${location.pathname}?room=${room.code}`;
+
+  const rename = () => {
+    const name = cleanName(draft);
+    if (!name) return setNameError(`Type a name of 1 to ${MAX_NAME} characters.`);
+    setNameError(null);
+    setDraft(name);
+    if (name !== me?.name) link.send({ t: "rename", name });
+  };
+
+  const setSettings = (next: Partial<Settings>) => link.send({ t: "settings", settings: { ...room.settings, ...next } });
+
+  const share = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "Bullseye", text: `Join my Bullseye room, code ${room.code}`, url });
+        return;
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+      }
+    }
+    if (navigator.clipboard) {
+      try {
+        await navigator.clipboard.writeText(url);
+        toast.success("Link copied");
+        return;
+      } catch {
+        // Not allowed here: show the link to copy by hand.
+      }
+    }
+    setShowLink(true);
+  };
+
+  return (
+    <div className="flex flex-col gap-8 pb-24">
+      <section aria-labelledby="code" className="flex flex-col gap-3">
+        <h2 id="code" className="text-muted-foreground text-sm">Room code</h2>
+        <p className="font-arcade text-win text-4xl tracking-[0.2em]">{room.code}</p>
+        <Button variant="outline" className="h-12 self-start" onClick={share}>
+          <Share2 />Share invite
+        </Button>
+        {showLink && (
+          <Field>
+            <FieldLabel htmlFor="invite-link">Invite link</FieldLabel>
+            <Input id="invite-link" readOnly value={url} className="bg-card h-12 rounded-none" onFocus={(e) => e.currentTarget.select()} />
+          </Field>
+        )}
+      </section>
+
+      <section aria-labelledby="players" className="flex flex-col gap-3">
+        <h2 id="players" className="font-arcade text-sm uppercase">Players</h2>
+        <ul className="border-border divide-border divide-y-2 border-y-2">
+          {room.players.map((p) => {
+            const mark = playerMark(p, room.host);
+            return (
+              <li key={p.id} className="flex min-h-12 items-center justify-between gap-3 py-2">
+                <span className={cn("min-w-0 truncate", p.status !== "on" && "text-muted-foreground")}>
+                  {p.name}{p.id === room.you ? " (you)" : ""}
+                </span>
+                {mark && <span className={cn("shrink-0 text-sm", mark === "Host" ? "text-win" : "text-muted-foreground")}>{mark}</span>}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <Field data-invalid={nameError ? true : undefined}>
+          <FieldLabel htmlFor="lobby-name">Your name</FieldLabel>
+          <div className="flex gap-2">
+            <Input id="lobby-name" className="bg-card h-12 rounded-none" value={draft} maxLength={MAX_NAME} autoComplete="off"
+              onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") rename(); }} />
+            <Button variant="outline" className="h-12 shrink-0" onClick={rename}>Save</Button>
+          </div>
+          {nameError && <p role="alert" className="text-destructive text-sm">{nameError}</p>}
+        </Field>
+      </section>
+
+      <section aria-labelledby="settings" className="flex flex-col gap-4">
+        <h2 id="settings" className="font-arcade text-sm uppercase">Settings</h2>
+        {isHost ? (
+          <>
+            <SettingRow label="Picks each round">
+              {Array.from({ length: MAX_PICKS }, (_, i) => i + 1).map((n) => (
+                <ChoiceButton key={n} pressed={room.settings.picks === n} onClick={() => setSettings({ picks: n })}>{n}</ChoiceButton>
+              ))}
+            </SettingRow>
+            <SettingRow label="Time to pick">
+              {TIMERS.map((t) => (
+                <ChoiceButton key={String(t)} pressed={room.settings.timer === t} onClick={() => setSettings({ timer: t })}>
+                  {t === null ? "None" : `${t}s`}
+                </ChoiceButton>
+              ))}
+            </SettingRow>
+            <SettingRow label="Rounds">
+              {ROUND_CHOICES.map((n) => (
+                <ChoiceButton key={n} pressed={room.settings.rounds === n} onClick={() => setSettings({ rounds: n })}>{n}</ChoiceButton>
+              ))}
+            </SettingRow>
+          </>
+        ) : (
+          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2">
+            <dt className="text-muted-foreground">Picks each round</dt>
+            <dd>{room.settings.picks}</dd>
+            <dt className="text-muted-foreground">Time to pick</dt>
+            <dd>{timerLabel(room.settings.timer)}</dd>
+            <dt className="text-muted-foreground">Rounds</dt>
+            <dd>{room.settings.rounds}</dd>
+          </dl>
+        )}
+      </section>
+
+      <section aria-labelledby="start" className="flex flex-col gap-3">
+        {isHost ? (
+          <>
+            <Button className="h-12" disabled={problem !== null} onClick={() => link.send({ t: "begin" })}>Start game</Button>
+            {problem && <p className="text-muted-foreground text-sm">{problem}</p>}
+          </>
+        ) : (
+          <p className="text-muted-foreground">Waiting for the host to start the game.</p>
+        )}
+      </section>
+    </div>
+  );
+}
+
+function SettingRow({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="text-muted-foreground text-sm">{label}</p>
+      <div className="flex flex-wrap gap-2">{children}</div>
+    </div>
+  );
+}
+
+function ChoiceButton({ pressed, onClick, children }: { pressed: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <Button type="button" variant={pressed ? "default" : "outline"} aria-pressed={pressed} className={choice} onClick={onClick}>
+      {children}
+    </Button>
+  );
+}

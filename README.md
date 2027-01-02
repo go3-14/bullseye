@@ -17,6 +17,7 @@
 
 - [Games](#games)
 - [Bullseye (phone)](#bullseye-phone)
+- [Online private rooms](#online-private-rooms)
 - [Cricket Guess (web)](#cricket-guess-web)
 - [Repository layout](#repository-layout)
 - [Getting started](#getting-started)
@@ -35,7 +36,7 @@
 
 ## Bullseye (phone)
 
-No server of its own. Games are saved on the phone (localStorage), and it follows the phone's light or dark theme.
+Single-phone play needs no server. Games are saved on the phone (localStorage), and it follows the phone's light or dark theme. Online rooms, below, are the only part that uses a server.
 
 - Saved games list; each game has its own players, picks per player (N) and rounds.
 - Each round: choose what to add up and a target. Tap any player with an empty slot and pick for them.
@@ -57,6 +58,15 @@ Players pick films whose **Letterboxd** (out of 5) or **IMDb** (out of 10) ratin
 Players pick cricketers whose international runs or wickets (Test + ODI + T20I) add up closest to the target. Works offline. Cricketers not in the list can be typed in, with their total entered at the end.
 
 Player figures refresh every Monday (`.github/workflows/refresh-players.yml`), which commits any changes and republishes the site; it can also be run by hand from the Actions tab. Search shows each player's country and last year played.
+
+## Online private rooms
+
+Up to 8 friends join one room by link or code and each plays on their own phone. Rooms play cricketers only; films come later.
+
+- The room server is a Cloudflare Worker (`apps/server`) with one Durable Object per room. The message format and room rules are shared with the phone in `packages/shared` (`src/protocol.ts`, `src/room.ts`).
+- The phone's online screens are in `apps/phone/src/online`. A production build has no online play unless it is built with `VITE_SERVER_URL` set to the room server's address; `.github/workflows/pages.yml` does this for the published site. The server is deployed by hand: `npm run deploy -w @cricket/server`, before publishing a phone build that needs the change.
+- Run the server locally with `npm run dev -w @cricket/server` (port 8787). The dev script also accepts phones on the same Wi-Fi; the deployed server does not.
+- Tests: `npm test -w @cricket/server` and `npm test -w @cricket/shared`.
 
 ## Cricket Guess (web)
 
@@ -83,8 +93,10 @@ One npm workspace with a single root lockfile.
 | Path | What it is |
 | --- | --- |
 | `apps/phone` | Bullseye, the single-phone movie and cricket game |
+| `apps/server` | Online room server (Cloudflare Worker) |
 | `apps/web` | Multiplayer cricket guessing game |
 | `packages/pipeline` | Scripts that fetch and build player data; inputs in `packages/pipeline/data` |
+| `packages/shared` | Online room messages, room rules and the cricketer list decoder, shared by the server and the phone |
 | `supabase/` | Database migrations for the web game |
 | `docs/` | Requirements, data sources, schema, roadmap |
 
@@ -94,6 +106,7 @@ One npm workspace with a single root lockfile.
 npm install
 npm run dev:phone    # Bullseye
 npm run dev          # web game (needs apps/web/.env.local)
+npm run dev -w @cricket/server   # online room server, port 8787 (optional)
 npm test             # unit tests
 npm run typecheck
 npm run build        # both apps; phone output in apps/phone/dist/

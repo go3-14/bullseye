@@ -9,11 +9,13 @@ One npm workspace with a single root lockfile.
 | Path | Package | What it is |
 | --- | --- | --- |
 | `apps/web` | `@cricket/web` | Multiplayer game: Next.js 15 (App Router) + Supabase Postgres. Players guess a cricketer's career total. |
-| `apps/phone` | `@cricket/phone` | Phone game "Bullseye", the published version: Vite + React + Tailwind v4 + shadcn/ui, no server of its own. Players pick films or cricketers whose combined ratings or totals land closest to a target. |
+| `apps/phone` | `@cricket/phone` | Phone game "Bullseye", the published version: Vite + React + Tailwind v4 + shadcn/ui. Single-phone play needs no server; online rooms (`src/online`) use `apps/server`. Players pick films or cricketers whose combined ratings or totals land closest to a target. |
+| `apps/server` | `@cricket/server` | Online room server: a Cloudflare Worker with one Durable Object per room. Live at `bullseye-rooms.cricket-server.workers.dev`; deploy by hand with `npm run deploy -w @cricket/server`. |
+| `packages/shared` | `@cricket/shared` | Room messages (`src/protocol.ts`), room rules (`src/room.ts`) and the cricketer list decoder (`src/players.ts`), used by the server and the phone. |
 | `packages/pipeline` | `@cricket/pipeline` | Fetches and builds player data. |
 | `supabase/` | | Migrations for the web game. |
 
-The phone app uses newer major versions of TypeScript and Vitest than the other two packages. No linter is configured.
+`apps/phone`, `packages/shared` and `apps/server` use TypeScript 7; `apps/web` and `packages/pipeline` use 5. Vitest versions differ too (the Cloudflare test pool needs 4). No linter is configured.
 
 ## Commands
 
@@ -23,6 +25,7 @@ From the root:
 npm install
 npm run dev          # web app; needs apps/web/.env.local
 npm run dev:phone    # phone app
+npm run dev -w @cricket/server   # room server on port 8787 (optional; needed for online rooms)
 npm run build        # both apps
 npm run typecheck    # all packages
 npm test             # all packages
@@ -78,6 +81,20 @@ Cricinfo blocks cloud servers and the scraper's parser has not been verified aga
 - Theme colours are variables in `src/index.css`; `data-game` on the root element switches the primary colour for cricket.
 - Vite uses `base: "./"` and the app fetches `players.json` by relative path, because the published build is served from a sub-path: GitHub Pages at `/bullseye/` (repo `go3-14/bullseye`), built and deployed by `.github/workflows/pages.yml` on pushes to `main` and `feat/movie-game`.
 
+## Online rooms
+
+Rooms hold up to 8 players, cricketers only; films are not online yet.
+
+- `packages/shared/src/protocol.ts` defines every message and shared limit. Both ends import it, so change it with care. The server sends the whole `RoomView` after each change, so a reconnecting phone needs nothing else.
+- Room rules are pure functions in `packages/shared/src/room.ts` over `RoomState`. The engine takes time and ids as arguments (`Ctx`: `now`, `id`), so tests need no clock or randomness. Pass them in; do not read `Date.now()` or `crypto` inside the rules.
+- Totals are only sent after the reveal. `view()` in `room.ts` hides each pick's total, parts, source and date until the phase is `reveal` or `over`. Send clients only what `view()` returns, never the raw `RoomState`.
+- The room is saved under one storage key, and only when its JSON has changed since the last write (`save()` in `apps/server/src/room.ts`). Keep it that way: storage writes are limited on the free plan.
+- `apps/server/src/index.ts` routes `POST /rooms`, `GET /rooms/:code` and the WebSocket at `/rooms/:code/ws`. Each room is a Durable Object named by its code (`Room` in `wrangler.jsonc`).
+- `ALLOWED_ORIGINS` in `wrangler.jsonc` lists the site origins that may call the server. `DEV_ORIGINS=1` also allows localhost and private-LAN http origins. It is for local testing only: the dev script sets it, and it must never be set on the deployed worker.
+- The cricketer list comes from `PLAYERS_URL` (`players.json`), decoded by `parsePlayers` in `packages/shared/src/players.ts` and cached by `apps/server/src/players.ts` for an hour.
+- Phone side is `apps/phone/src/online`. `serverBase()` in `server.ts` uses `VITE_SERVER_URL`, or the dev server in development. `.github/workflows/pages.yml` sets it for the published site. A production build without it has no server, so `onlineAvailable` is false and Home hides online play.
+- Phone storage: `bullseye-guest-v1` (guest token and name), `bullseye-record-v1` (online wins and streaks) and `bullseye-chat-v1` (chat preferences) are in localStorage. The current room code is in sessionStorage under `bullseye-room-v1`. Keep these keys stable, as saved data depends on them.
+
 ## Further reading
 
-`README.md` (setup, game rules, Cricinfo refresh steps) and `docs/`. Where docs differ from the code or migrations, the code is current.
+`README.md` (setup, game rules, Cricinfo refresh steps, online rooms) and `docs/`. Where docs differ from the code or migrations, the code is current.

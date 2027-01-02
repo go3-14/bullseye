@@ -8,11 +8,11 @@ export const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`
 /** A player's position in the game, which picks their colour. */
 export const seat = (g: Game, pid: string) => g.players.findIndex((p) => p.id === pid);
 
-export function RoundHeader({ r }: { r: Round }) {
+export function RoundHeader({ r, of }: { r: Round; of?: number }) {
   return (
     <div className="flex items-end justify-between gap-4">
       <div>
-        <p className="text-muted-foreground text-sm">Round {r.no}</p>
+        <p className="text-muted-foreground text-sm">Round {r.no}{of ? ` of ${of}` : ""}</p>
         <p className="font-medium">{METRICS[r.stat].label}</p>
       </div>
       <p className="text-right">
