@@ -614,7 +614,7 @@ describe("next, rematch and round numbers", () => {
     act(g.s, g.host, { t: "endRound" }, g.ctx);
     act(g.s, g.host, { t: "next" }, g.ctx);
     expect(g.s.phase).toBe("setup");
-    expect(view(g.s, g.host).round).toBeNull();
+    expect(view(g.s, g.host).round?.no).toBe(1);
     act(g.s, g.host, { t: "start", stat: "runs", target: 5 }, g.ctx);
     expect(view(g.s, g.host).round?.no).toBe(2);
     act(g.s, g.host, { t: "endRound" }, g.ctx);
@@ -650,6 +650,19 @@ describe("next, rematch and round numbers", () => {
     expect(g.s.settings).toEqual({ picks: 1, timer: null, rounds: 1 });
     expect(g.s.gameId).not.toBe(gameId);
     expect(view(g.s, g.host).round).toBeNull();
+  });
+
+  it("still says which round was last while the host sets up the next, without totals", () => {
+    const g = lobby(2, { picks: 1, rounds: 3 });
+    start(g, "runs", 100);
+    pick(g, g.pids[0], "Near", 100);
+    act(g.s, g.host, { t: "endRound" }, g.ctx);
+    act(g.s, g.host, { t: "next" }, g.ctx);
+    const v = view(g.s, g.pids[1]);
+    expect([v.phase, v.round?.no]).toEqual(["setup", 1]);
+    expect(v.round?.picks[g.pids[0]]).toEqual([{ name: "Near" }]);
+    act(g.s, g.host, { t: "start", stat: "runs", target: 50 }, g.ctx);
+    expect(view(g.s, g.pids[1]).round?.no).toBe(2);
   });
 
   it("refuses rematch outside over", () => {

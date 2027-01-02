@@ -367,8 +367,8 @@ export function act(
       if (r.no === s.settings.rounds) {
         s.phase = "over";
       } else {
+        // The finished round stays until the next one starts, so screens know which number comes next.
         s.phase = "setup";
-        s.round = null;
       }
       return null;
     }
