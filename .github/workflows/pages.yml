@@ -4,7 +4,7 @@ name: Publish phone game
 on:
   push:
     branches: [main, feat/movie-game]
-    paths: ["apps/phone/**", "package.json", "package-lock.json", ".github/workflows/pages.yml"]
+    paths: ["apps/phone/**", "packages/shared/**", "package.json", "package-lock.json", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
