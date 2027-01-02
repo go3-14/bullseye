@@ -25,7 +25,7 @@ export function TargetLine({ g, rows, run }: { g: Game; rows: ResultRow[]; run?:
           <div key={row.pid} className={cn("absolute -translate-x-1/2", run && "motion-safe:animate-run", row.win && "z-10")}
             style={{ left: `${at}%`, bottom: 10 + lane * LANE }}>
             <PlayerMark index={seat(g, row.pid)}
-              className={cn("h-7 w-3", row.win && "ring-win ring-2 ring-offset-2 ring-offset-background", row.win && run && "motion-safe:animate-light")} />
+              className={cn("block h-7 w-3", row.win && "ring-win ring-2 ring-offset-2 ring-offset-background", row.win && run && "motion-safe:animate-light")} />
           </div>
         ))}
       </div>

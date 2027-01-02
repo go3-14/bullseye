@@ -52,7 +52,7 @@ export function GameScreen({ g, players, commit, onHome }: { g: Game; players: P
         {!flipping && <Scoreboard g={g} />}
         {past.length > 0 && !flipping && (
           <section className="flex flex-col gap-3">
-            <h2 className="font-tall px-1 text-lg font-bold">Earlier rounds</h2>
+            <h2 className="font-tall px-1 text-2xl leading-none font-extrabold uppercase">Earlier rounds</h2>
             {past.map((x) => <ResultCard key={x.no} g={g} r={x} db={db} commit={commit} />)}
           </section>
         )}

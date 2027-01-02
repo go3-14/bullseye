@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import { useLight } from "@/table/light";
 import type { RoomView } from "@cricket/shared";
 import type { ScreenProps } from "../types";
@@ -22,6 +23,9 @@ export function overHeadline(room: RoomView): string {
 /** The end of the game: the poster headline, the final scores, and a rematch for the host. */
 export function Over({ link, room }: ScreenProps) {
   useLight(1);
+  const headline = overHeadline(room);
+  // A long name would be cut mid-word at full size.
+  const long = headline.split(" ").some((w) => w.length > 9);
   return (
     <div className="flex flex-1 flex-col gap-6">
       <div className="flex items-stretch gap-4 pt-6">
@@ -32,7 +36,7 @@ export function Over({ link, room }: ScreenProps) {
             ))}
           </div>
         )}
-        <h2 className="font-tall min-w-0 text-6xl leading-[0.9] font-extrabold uppercase break-words">{overHeadline(room)}</h2>
+        <h2 className={cn("font-tall min-w-0 leading-[0.9] font-extrabold uppercase break-words", long ? "text-5xl" : "text-6xl")}>{headline}</h2>
       </div>
 
       <Scores room={room} />

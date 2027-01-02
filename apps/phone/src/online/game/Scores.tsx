@@ -16,8 +16,8 @@ export function Scores({ room }: { room: RoomView }) {
     .sort((a, b) => b.wins - a.wins || a.seat - b.seat);
   const top = ranked[0]?.wins ?? 0;
   return (
-    <section aria-labelledby="scores-heading" className="flex flex-col gap-1 px-1">
-      <h2 id="scores-heading" className="font-tall text-lg font-bold">Round wins</h2>
+    <section aria-labelledby="scores-heading" className="bg-card flex flex-col gap-1 rounded-xl px-4 py-3">
+      <h2 id="scores-heading" className="font-tall text-2xl leading-none font-extrabold uppercase">Round wins</h2>
       <ul className="flex flex-col">
         {ranked.map((p, i) => (
           <li key={p.id}>
