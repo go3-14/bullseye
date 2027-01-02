@@ -6,7 +6,7 @@ import {
 } from "@/components/ui/alert-dialog";
 
 /** Top bar for every in-room screen: the code, a notice while reconnecting, and Leave. */
-export function RoomBar({ code, reconnecting, onLeave }: { code: string; reconnecting: boolean; onLeave: () => void }) {
+export function RoomBar({ code, reconnecting, onLeave, children }: { code: string; reconnecting: boolean; onLeave: () => void; children?: React.ReactNode }) {
   const [asking, setAsking] = useState(false);
   return (
     <>
@@ -18,6 +18,7 @@ export function RoomBar({ code, reconnecting, onLeave }: { code: string; reconne
         {reconnecting && (
           <span role="status" className="text-warn text-sm">Reconnecting</span>
         )}
+        {children}
         <Button variant="outline" className="h-11" onClick={() => setAsking(true)}>Leave</Button>
       </header>
       <AlertDialog open={asking} onOpenChange={setAsking}>

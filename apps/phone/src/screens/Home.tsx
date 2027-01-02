@@ -41,7 +41,7 @@ export function Home({ games, saveOk, onNew, onOpen, onDelete, onPlayOnline }: {
         <section aria-labelledby="online" className="flex flex-col gap-2">
           <h2 id="online" className="font-arcade text-sm uppercase">Online</h2>
           <button type="button" onClick={onPlayOnline} aria-label="Play with friends"
-            className="group bg-card flex min-h-20 items-center gap-3 border-2 border-transparent px-3 text-left outline-none active:translate-y-0.5 hover:border-cricket focus-visible:border-cricket">
+            className="group bg-card flex min-h-20 py-3 items-center gap-3 border-2 border-transparent px-3 text-left outline-none active:translate-y-0.5 hover:border-cricket focus-visible:border-cricket">
             <span aria-hidden className={cursor}>▶</span>
             <span className="flex min-w-0 flex-col gap-2">
               <span className="font-arcade text-cricket text-xl uppercase">Play with friends</span>
@@ -56,19 +56,21 @@ export function Home({ games, saveOk, onNew, onOpen, onDelete, onPlayOnline }: {
         </section>
       )}
 
-      <h2 className="font-arcade text-sm uppercase">One phone</h2>
-      <nav aria-label="Start a new game" className="flex flex-col gap-2">
-        {MODES.map(({ kind, hint, colour, edge }) => (
-          <button key={kind} type="button" onClick={() => onNew(kind)} aria-label={`New ${KINDS[kind].one === "movie" ? "movie" : "cricket"} game`}
-            className={cn("group bg-card flex min-h-20 items-center gap-3 border-2 border-transparent px-3 text-left outline-none active:translate-y-0.5", edge)}>
-            <span aria-hidden className={cursor}>▶</span>
-            <span className="flex min-w-0 flex-col gap-2">
-              <span className={cn("font-arcade text-xl uppercase", colour)}>{KINDS[kind].label}</span>
-              <span className="text-muted-foreground">{hint}</span>
-            </span>
-          </button>
-        ))}
-      </nav>
+      <section aria-labelledby="one-phone" className="flex flex-col gap-2">
+        <h2 id="one-phone" className="font-arcade text-sm uppercase">One phone</h2>
+        <nav aria-label="Start a new game" className="flex flex-col gap-2">
+          {MODES.map(({ kind, hint, colour, edge }) => (
+            <button key={kind} type="button" onClick={() => onNew(kind)} aria-label={`New ${KINDS[kind].one === "movie" ? "movie" : "cricket"} game`}
+              className={cn("group bg-card flex min-h-20 items-center gap-3 border-2 border-transparent px-3 text-left outline-none active:translate-y-0.5", edge)}>
+              <span aria-hidden className={cursor}>▶</span>
+              <span className="flex min-w-0 flex-col gap-2">
+                <span className={cn("font-arcade text-xl uppercase", colour)}>{KINDS[kind].label}</span>
+                <span className="text-muted-foreground">{hint}</span>
+              </span>
+            </button>
+          ))}
+        </nav>
+      </section>
 
       {!saveOk && (
         <Alert>

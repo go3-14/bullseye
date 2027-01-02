@@ -28,7 +28,7 @@ export function countUnread(chat: ChatMsg[], seenId: string | null, self: string
 
 const lastId = (chat: ChatMsg[]) => chat.at(-1)?.id ?? null;
 
-/** Floating chat button and a bottom sheet with the room's messages. The sheet is a Radix dialog, so focus is trapped and returned. */
+/** Chat button (in the room bar, so it never covers a control) and a bottom sheet with the room's messages. The sheet is a Radix dialog, so focus is trapped and returned. */
 export function Chat({ link, room }: ScreenProps) {
   const [open, setOpen] = useState(false);
   const [seenId, setSeenId] = useState<string | null>(() => lastId(link.chat));
@@ -81,7 +81,7 @@ export function Chat({ link, room }: ScreenProps) {
       <Dialog.Trigger asChild>
         <Button variant="default" size="lg"
           aria-label={unread ? `Chat, ${unread} unread ${unread === 1 ? "message" : "messages"}` : "Chat"}
-          className="fixed right-4 bottom-4 z-40 h-12 min-w-12 rounded-none px-3 shadow-lg">
+          className="relative h-11 min-w-11 shrink-0 rounded-none px-3">
           <MessageSquare />
           {unread > 0 && (
             <span aria-hidden className="bg-win text-win-foreground font-arcade absolute -top-2 -right-2 grid min-w-6 place-items-center px-1 text-xs leading-6">
@@ -93,11 +93,11 @@ export function Chat({ link, room }: ScreenProps) {
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-black/50" />
         <Dialog.Content className="bg-card text-card-foreground fixed inset-x-0 bottom-0 z-50 mx-auto flex h-[min(85dvh,42rem)] max-w-md flex-col border-t-4 outline-none">
-          <div className="flex items-center gap-3 border-b px-4 py-3">
-            <Dialog.Title className="font-arcade min-w-0 flex-1 text-sm uppercase">Table chat</Dialog.Title>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b px-4 py-3">
+            <Dialog.Title className="font-arcade min-w-0 grow text-sm uppercase">Table chat</Dialog.Title>
             <Dialog.Description className="sr-only">Messages from everyone at the table, with quick replies.</Dialog.Description>
             <button type="button" role="switch" aria-checked={prefs.hideSwearing} onClick={togglePrefs}
-              className="focus-visible:ring-ring/50 flex h-11 items-center gap-2 rounded-none px-2 text-sm outline-none focus-visible:ring-[3px]">
+              className="focus-visible:ring-ring/50 flex h-11 shrink-0 items-center gap-2 rounded-none px-2 text-sm outline-none focus-visible:ring-[3px]">
               Hide swearing
               <span aria-hidden className={cn("relative inline-block h-5 w-9 border-2", prefs.hideSwearing ? "bg-primary border-primary" : "border-border")}>
                 <span className={cn("absolute top-0 size-3.5 bg-current transition-[left]", prefs.hideSwearing ? "left-4 text-primary-foreground" : "left-0 text-foreground")} />

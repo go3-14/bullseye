@@ -38,7 +38,7 @@ export function Setup({ link, room }: ScreenProps) {
   };
 
   return (
-    <>
+    <div className="flex flex-col gap-8 pb-8">
       <div className="flex flex-col gap-1">
         <p className="text-muted-foreground text-sm">{roundLabel(room)}</p>
         <h2 className="font-display text-2xl font-bold tracking-tight" role={isHost ? undefined : "status"}>
@@ -79,6 +79,6 @@ export function Setup({ link, room }: ScreenProps) {
       ) : null}
 
       <Scores room={room} />
-    </>
+    </div>
   );
 }

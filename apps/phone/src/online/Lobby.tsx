@@ -53,7 +53,7 @@ export function Lobby({ link, room }: ScreenProps) {
   };
 
   return (
-    <div className="flex flex-col gap-8 pb-8">
+    <div className="flex flex-col gap-8 pb-24">
       <section aria-labelledby="code" className="flex flex-col gap-3">
         <h2 id="code" className="text-muted-foreground text-sm">Room code</h2>
         <p className="font-arcade text-win text-4xl tracking-[0.2em]">{room.code}</p>

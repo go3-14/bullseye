@@ -112,7 +112,7 @@ export function Picking({ link, room }: ScreenProps) {
   };
 
   return (
-    <>
+    <div className="flex flex-col gap-6 pb-8">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <p className="text-muted-foreground text-sm">Round {r.no} of {room.settings.rounds}</p>
@@ -235,6 +235,6 @@ export function Picking({ link, room }: ScreenProps) {
           </AlertDialogContent>
         </AlertDialog>
       )}
-    </>
+    </div>
   );
 }

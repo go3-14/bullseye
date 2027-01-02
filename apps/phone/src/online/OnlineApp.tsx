@@ -37,9 +37,9 @@ function Connected({ code, onLeave, onTakeOver }: { code: string; onLeave: () =>
   const { room, ended } = link;
   const recorded = useRef<string | null>(null);
 
-  useEffect(() => link.onError((c) => {
-    // Chat shows its own errors next to the message box.
-    if (!c.startsWith("chat-")) toast.error(errorText(c));
+  useEffect(() => link.onError((c, name) => {
+    // Chat and picking (errors that name a cricketer) show their own next to the controls.
+    if (!c.startsWith("chat-") && name === undefined) toast.error(errorText(c));
   }), [link.onError]);
 
   useEffect(() => {
@@ -57,9 +57,10 @@ function Connected({ code, onLeave, onTakeOver }: { code: string; onLeave: () =>
 
   return (
     <>
-      <RoomBar code={code} reconnecting={link.status === "reconnecting"} onLeave={leave} />
+      <RoomBar code={code} reconnecting={link.status === "reconnecting"} onLeave={leave}>
+        {room && <Chat link={link} room={room} />}
+      </RoomBar>
       {room ? <Screen room={room} link={link} /> : <p role="status" className="text-muted-foreground py-8">Connecting to the room</p>}
-      {room && <Chat link={link} room={room} />}
     </>
   );
 }

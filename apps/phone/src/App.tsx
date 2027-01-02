@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { OnlineApp } from "@/online/OnlineApp";
 import { onlineAvailable } from "@/online/server";
@@ -60,7 +60,8 @@ export default function App() {
 
   const kind = online ? "cricket" : creating ?? (g ? kindOf(g) : null);
   // The theme swaps its primary colour per game type (see index.css).
-  useEffect(() => {
+  // Layout effect, so the colour is set before the first paint (no pink flash on an invite link).
+  useLayoutEffect(() => {
     if (kind) document.documentElement.dataset.game = kind;
     else delete document.documentElement.dataset.game;
     window.scrollTo(0, 0);
