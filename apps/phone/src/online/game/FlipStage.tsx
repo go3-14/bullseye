@@ -10,8 +10,8 @@ import type { RoomView, RoundView } from "@cricket/shared";
 import { toRound } from "./adapt";
 import { rivalLine, rowSlots, toGoText, totalAfter } from "./FlipMath";
 
-/** A rival row: 36px tall, with 4px between rows. */
-const PITCH = 40;
+/** Space for each rival's row. Closer together in a big room, so everything fits on a small phone. */
+const pitchFor = (rivals: number) => (rivals > 5 ? 34 : 40);
 
 /**
  * The reveal while the cards turn: your own card large, and each rival's row beside it. Totals and numbers
@@ -25,6 +25,8 @@ export function FlipStage({ room, r, flip, onSkip }: { room: RoomView; r: RoundV
   const myTotal = totalAfter(mine, flip.turned);
   const rivals = r.order.filter((pid) => pid !== room.you);
   const slots = rowSlots(rivals, (r.results ?? []).map((x) => x.pid), flip.done);
+
+  const pitch = pitchFor(rivals.length);
 
   return (
     <div className="flex flex-1 flex-col gap-4 pb-4">
@@ -46,14 +48,14 @@ export function FlipStage({ room, r, flip, onSkip }: { room: RoomView; r: RoundV
         )}
       </div>
 
-      <ul aria-label="Other players" className="relative w-full shrink-0" style={{ height: slots.length * PITCH }}>
+      <ul aria-label="Other players" className="relative w-full shrink-0" style={{ height: slots.length * pitch }}>
         {rivals.map((pid) => {
           const rival = room.players.find((p) => p.id === pid);
           const picks = r.picks[pid] ?? [];
           const total = totalAfter(picks, flip.turned);
           return (
-            <li key={pid} className="absolute inset-x-0 top-0 flex h-9 items-center gap-3 transition-transform duration-500 motion-reduce:transition-none"
-              style={{ transform: `translateY(${slots.indexOf(pid) * PITCH}px)` }}>
+            <li key={pid} className="absolute inset-x-0 top-0 flex h-8 items-center gap-3 transition-transform duration-500 motion-reduce:transition-none"
+              style={{ transform: `translateY(${slots.indexOf(pid) * pitch}px)` }}>
               <PlayerMark index={room.players.findIndex((p) => p.id === pid)} />
               <span className="min-w-0 flex-1 truncate font-medium">{rival?.name ?? "Unknown"}</span>
               <span className="text-muted-foreground max-w-[45%] shrink truncate text-sm">

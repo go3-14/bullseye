@@ -11,7 +11,8 @@ export function Rail({ items, focus, filled, label }: { items: { key: string; no
   const show = (i: number, smooth = true) => {
     const r = rail.current, stop = r?.children[i] as HTMLElement | undefined;
     if (!r || !stop) return;
-    const still = !smooth || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Hidden pages don't run smooth scrolling, which would leave the wrong card in the middle.
+    const still = !smooth || document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches;
     r.scrollTo({ left: stop.offsetLeft - (r.clientWidth - stop.clientWidth) / 2, behavior: still ? "auto" : "smooth" });
   };
   const first = useRef(true);
