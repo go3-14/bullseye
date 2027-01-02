@@ -27,6 +27,11 @@ describe("BigCard", () => {
     expect(card(true)).toContain("23,439");
   });
 
+  it("drops a film's year from the headline when the note shows it", () => {
+    expect(renderToStaticMarkup(<BigCard name="Heat (1995)" kind="movies" note="1995" />)).toContain(">Heat</b>");
+    expect(renderToStaticMarkup(<BigCard name="Heat (1995)" kind="movies" />)).toContain(">Heat (1995)</b>");
+  });
+
   it("is a labelled button only when it can be tapped", () => {
     expect(renderToStaticMarkup(<BigCard name="Joe Root" kind="cricket" />)).not.toContain("<button");
     expect(renderToStaticMarkup(<BigCard name="Joe Root" kind="cricket" onTap={() => {}} />)).toContain('aria-label="Turn over Joe Root"');

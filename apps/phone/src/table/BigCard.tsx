@@ -59,7 +59,8 @@ export function BigCard({ name, kind, note, poster, value, unit, up = false, tap
   /** Goes under the name, e.g. a swap button. */
   children?: ReactNode; className?: string;
 }) {
-  const [first, last] = cardName(name, kind);
+  // Film names end in their year, which the note already gives.
+  const [first, last] = cardName(note && kind === "movies" ? name.replace(/ \(\d{4}\)$/, "") : name, kind);
   return (
     <div data-kind={kind} className={cn("table-card", up && "is-up", tapped && "is-tapped", className)}>
       <div className="card-turn">
