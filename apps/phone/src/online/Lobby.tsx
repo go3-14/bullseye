@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Share2 } from "lucide-react";
 import { MAX_NAME, MAX_PICKS, ROUND_CHOICES, TIMERS, type Settings } from "@cricket/shared";
@@ -32,7 +32,13 @@ export function Lobby({ link, room }: ScreenProps) {
     if (name !== me?.name) link.send({ t: "rename", name });
   };
 
-  const setSettings = (next: Partial<Settings>) => link.send({ t: "settings", settings: { ...room.settings, ...next } });
+  // Settings are sent whole, so a second quick tap builds on the first instead of undoing it.
+  const wanted = useRef(room.settings);
+  useEffect(() => { wanted.current = room.settings; }, [room.settings]);
+  const setSettings = (next: Partial<Settings>) => {
+    wanted.current = { ...wanted.current, ...next };
+    link.send({ t: "settings", settings: wanted.current });
+  };
 
   const share = async () => {
     if (navigator.share) {
