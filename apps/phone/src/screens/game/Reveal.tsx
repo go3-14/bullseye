@@ -11,7 +11,14 @@ import { KINDS, kindOf } from "@/game/metrics";
 import { applyRatings, awaiting, finishPicking, lookUp, typeInstead } from "@/game/reveal";
 import { isFull } from "@/game/rules";
 import type { Game, MovieStat, Round } from "@/game/types";
-import { plural, type Commit } from "./shared";
+import { armFlip } from "@/table/flip";
+import { plural, roundFlipKey, type Commit } from "./shared";
+
+/** Moves a full round on. When that ends the round, its flip is armed: it plays on this visit only. */
+function finish(g: Game, r: Round): void {
+  finishPicking(g, r);
+  if (r.status === "done") armFlip(roundFlipKey(g, r));
+}
 
 /** The end of picking. Movie rounds fetch their ratings here, so they are as fresh as they can be. */
 export function Reveal({ g, r, commit, busy, setBusy }: { g: Game; r: Round; commit: Commit; busy: boolean; setBusy: (b: boolean) => void }) {
@@ -29,7 +36,7 @@ export function Reveal({ g, r, commit, busy, setBusy }: { g: Game; r: Round; com
     commit(() => {
       applyRatings(r.stat as MovieStat, found);
       // Anything that failed stays unmarked, so the round stays open for another try.
-      if (!problem) finishPicking(g, r);
+      if (!problem) finish(g, r);
     });
     setProblem(problem);
     setBusy(false);
@@ -37,7 +44,7 @@ export function Reveal({ g, r, commit, busy, setBusy }: { g: Game; r: Round; com
 
   return (
     <div className="flex flex-col gap-3">
-      <p>Everyone has {plural(g.n, KINDS[kindOf(g)].one)}. Remove one to swap it, or reveal.</p>
+      <p className="text-sm">Everyone has {plural(g.n, KINDS[kindOf(g)].one)}. Swap any card above, or turn them over.</p>
       {problem && (
         <>
           <Alert>
@@ -47,12 +54,13 @@ export function Reveal({ g, r, commit, busy, setBusy }: { g: Game; r: Round; com
           {problem === "key" && <KeyField />}
         </>
       )}
-      <Button size="lg" className="h-14 rounded-none text-lg" disabled={busy} onClick={reveal}>
+      <Button size="lg" className="h-14 rounded-xl text-lg" disabled={busy} onClick={reveal}>
         {busy ? <Spinner data-icon="inline-start" /> : <Trophy data-icon="inline-start" />}
-        {busy ? "Fetching ratings" : "Reveal results"}
+        {busy ? "Fetching ratings…" : "Turn them over"}
       </Button>
+      {busy && <p role="status" className="text-muted-foreground text-center text-sm">Looking up {movies ? "ratings on MDBList" : "the totals"}. This can take a few seconds.</p>}
       {problem && !busy && (
-        <Button variant="ghost" className="h-11 rounded-none" onClick={() => commit(() => { typeInstead(r); finishPicking(g, r); })}>
+        <Button variant="ghost" className="h-11 rounded-xl" onClick={() => commit(() => { typeInstead(r); finish(g, r); })}>
           Type the ratings myself
         </Button>
       )}
