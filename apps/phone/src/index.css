@@ -1,88 +1,69 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./table/table.css";
 
 @custom-variant dark (&:is(.dark *));
 
-/* Digits for reading text: Pixelify's small numbers blur together (5 looks like S), so body text takes its digits from Jersey 10, scaled up to match. */
-@font-face {
-  font-family: "Score Digits";
-  src: url("@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2") format("woff2");
-  unicode-range: U+0030-0039;
-  size-adjust: 128%;
-  font-display: swap;
-}
-
-/* The same digits (with their comma and point) for headings and big numbers, sized to stand as tall as Press Start 2P's letters. */
-@font-face {
-  font-family: "Arcade Digits";
-  src: url("@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2") format("woff2");
-  unicode-range: U+0030-0039, U+002C, U+002E;
-  size-adjust: 150%;
-  font-display: swap;
-}
-
-/* "Bullseye", arcade cabinet. Always dark; data-game on <html> swaps the primary colour per game type. */
+/* "Bullseye", a card table after hours. Always dark; data-game on <html> swaps the glow per game type. */
 :root {
   color-scheme: dark;
-  --radius: 0px;
-  --background: #17142B;
-  --foreground: #E9E5F5;
-  --card: #221E3A;
-  --card-foreground: #E9E5F5;
-  --popover: #2A2547;
-  --popover-foreground: #E9E5F5;
-  --primary: #E07BA6;
-  --primary-foreground: #17142B;
-  --primary-edge: #8E4466;
-  --secondary: #2E2950;
-  --secondary-foreground: #E9E5F5;
-  --muted: #221E3A;
-  --muted-foreground: #A8A2C4;
-  --accent: #332D59;
-  --accent-foreground: #E9E5F5;
-  --destructive: #E07A7A;
-  --border: #3B355F;
-  --input: #7A72A8;
-  --ring: #E07BA6;
-  --edge: #0C0A18;
-  --win: #E6C25C;
-  --win-foreground: #17142B;
-  --warn: #E3A86F;
-  --movies: #E07BA6;
-  --cricket: #62BFCB;
-  --on-kind: #17142B;
-  --player-foreground: #17142B;
-  --player-1: #E8A196;
-  --player-2: #99CFA4;
-  --player-3: #B6A8E0;
-  --player-4: #E3CD8C;
-  --player-5: #8FC2D8;
-  --player-6: #D9A5C6;
+  --radius: 12px;
+  /* The bright side of a card, and the ink on it. Main buttons use the same pair. */
+  --lit: #F7F0E1;
+  --ink: #17131A;
+  --glow: #FFDDA8;
+  --background: #0B0A10;
+  --foreground: #F7F0E1;
+  /* Panels are see-through, so the background keeps moving behind them. */
+  --card: rgb(12 10 16 / 0.74);
+  --card-foreground: #F7F0E1;
+  --popover: #1B1822;
+  --popover-foreground: #F7F0E1;
+  --primary: var(--lit);
+  --primary-foreground: var(--ink);
+  --secondary: #26222E;
+  --secondary-foreground: #F7F0E1;
+  --muted: rgb(247 240 225 / 0.07);
+  --muted-foreground: #C3BFC9;
+  --accent: #322D3B;
+  --accent-foreground: #F7F0E1;
+  --destructive: #FF9B8A;
+  --border: rgb(247 240 225 / 0.16);
+  --input: rgb(247 240 225 / 0.38);
+  --ring: var(--glow);
+  --win: var(--glow);
+  --win-foreground: var(--ink);
+  --warn: #FFB98A;
+  --movies: #FFCB8A;
+  --cricket: #CDEBFF;
+  --on-kind: var(--ink);
+  --player-foreground: var(--ink);
+  --player-1: #FF7F5C;
+  --player-2: #62BBFF;
+  --player-3: #F4C84E;
+  --player-4: #B79CFF;
+  --player-5: #55D3A8;
+  --player-6: #FF93C2;
+  --player-7: #C9D672;
+  --player-8: #A3B6CC;
 }
 
-:root[data-game="cricket"] {
-  --primary: #62BFCB;
-  --primary-edge: #357A84;
-  --ring: #62BFCB;
-}
+:root[data-game="cricket"] { --glow: #CDEBFF; }
+:root[data-game="movies"] { --glow: #FFCB8A; }
 
 @theme inline {
-  /* Pixelify for reading, Press Start 2P (arcade) for headings; both take their digits from Jersey 10, which reads more clearly. */
-  --font-sans: "Score Digits", "Pixelify Sans Variable", ui-monospace, monospace;
-  --font-display: "Pixelify Sans Variable", ui-monospace, monospace;
-  --font-arcade: "Arcade Digits", "Press Start 2P", ui-monospace, monospace;
-  /* Pixel type reads small: nothing under 14px. */
-  --text-xs: 0.875rem;
-  --text-xs--line-height: 1.35;
-  --text-sm: 1rem;
-  --text-sm--line-height: 1.4;
-  --text-base: 1.0625rem;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --color-primary-edge: var(--primary-edge);
-  --color-edge: var(--edge);
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  /* Tall poster capitals, for names, numbers and headings. */
+  --font-tall: "Big Shoulders Display Variable", Impact, sans-serif;
+  --font-display: var(--font-tall);
+  --font-arcade: var(--font-tall);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --color-lit: var(--lit);
+  --color-ink: var(--ink);
+  --color-glow: var(--glow);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -114,6 +95,8 @@
   --color-player-4: var(--player-4);
   --color-player-5: var(--player-5);
   --color-player-6: var(--player-6);
+  --color-player-7: var(--player-7);
+  --color-player-8: var(--player-8);
 }
 
 @layer base {
@@ -126,8 +109,6 @@
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    /* Jersey 10 has one weight; a faked bold smudges its digits. */
-    font-synthesis-weight: none;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
 }
