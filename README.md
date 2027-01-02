@@ -61,10 +61,10 @@ Player figures refresh every Monday (`.github/workflows/refresh-players.yml`), w
 
 ## Online private rooms
 
-Built, not yet live. Up to 8 friends join one room by link or code and each plays on their own phone. Rooms play cricketers only; films come later.
+Up to 8 friends join one room by link or code and each plays on their own phone. Rooms play cricketers only; films come later.
 
 - The room server is a Cloudflare Worker (`apps/server`) with one Durable Object per room. The message format and room rules are shared with the phone in `packages/shared` (`src/protocol.ts`, `src/room.ts`).
-- The phone's online screens are in `apps/phone/src/online`. A production build has no online play unless it is built with `VITE_SERVER_URL` set to the room server's address.
+- The phone's online screens are in `apps/phone/src/online`. A production build has no online play unless it is built with `VITE_SERVER_URL` set to the room server's address; `.github/workflows/pages.yml` does this for the published site. The server is deployed by hand: `npm run deploy -w @cricket/server`, before publishing a phone build that needs the change.
 - Run the server locally with `npm run dev -w @cricket/server` (port 8787). The dev script also accepts phones on the same Wi-Fi; the deployed server does not.
 - Tests: `npm test -w @cricket/server` and `npm test -w @cricket/shared`.
 
@@ -93,7 +93,7 @@ One npm workspace with a single root lockfile.
 | Path | What it is |
 | --- | --- |
 | `apps/phone` | Bullseye, the single-phone movie and cricket game |
-| `apps/server` | Online room server (Cloudflare Worker), not yet live |
+| `apps/server` | Online room server (Cloudflare Worker) |
 | `apps/web` | Multiplayer cricket guessing game |
 | `packages/pipeline` | Scripts that fetch and build player data; inputs in `packages/pipeline/data` |
 | `packages/shared` | Online room messages, room rules and the cricketer list decoder, shared by the server and the phone |

@@ -28,6 +28,9 @@ jobs:
       - run: npm ci
       - run: npm test -w @cricket/phone
       - run: npm run build -w @cricket/phone
+        env:
+          # The room server (apps/server). Without it the build hides online play.
+          VITE_SERVER_URL: https://bullseye-rooms.cricket-server.workers.dev
       - uses: actions/upload-pages-artifact@v5
         with:
           path: apps/phone/dist

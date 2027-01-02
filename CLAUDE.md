@@ -10,7 +10,7 @@ One npm workspace with a single root lockfile.
 | --- | --- | --- |
 | `apps/web` | `@cricket/web` | Multiplayer game: Next.js 15 (App Router) + Supabase Postgres. Players guess a cricketer's career total. |
 | `apps/phone` | `@cricket/phone` | Phone game "Bullseye", the published version: Vite + React + Tailwind v4 + shadcn/ui. Single-phone play needs no server; online rooms (`src/online`) use `apps/server`. Players pick films or cricketers whose combined ratings or totals land closest to a target. |
-| `apps/server` | `@cricket/server` | Online room server: a Cloudflare Worker with one Durable Object per room. Built, not yet live. |
+| `apps/server` | `@cricket/server` | Online room server: a Cloudflare Worker with one Durable Object per room. Live at `bullseye-rooms.cricket-server.workers.dev`; deploy by hand with `npm run deploy -w @cricket/server`. |
 | `packages/shared` | `@cricket/shared` | Room messages (`src/protocol.ts`), room rules (`src/room.ts`) and the cricketer list decoder (`src/players.ts`), used by the server and the phone. |
 | `packages/pipeline` | `@cricket/pipeline` | Fetches and builds player data. |
 | `supabase/` | | Migrations for the web game. |
@@ -83,7 +83,7 @@ Cricinfo blocks cloud servers and the scraper's parser has not been verified aga
 
 ## Online rooms
 
-Built but not yet live. Rooms hold up to 8 players, cricketers only; films are not online yet.
+Rooms hold up to 8 players, cricketers only; films are not online yet.
 
 - `packages/shared/src/protocol.ts` defines every message and shared limit. Both ends import it, so change it with care. The server sends the whole `RoomView` after each change, so a reconnecting phone needs nothing else.
 - Room rules are pure functions in `packages/shared/src/room.ts` over `RoomState`. The engine takes time and ids as arguments (`Ctx`: `now`, `id`), so tests need no clock or randomness. Pass them in; do not read `Date.now()` or `crypto` inside the rules.
@@ -92,7 +92,7 @@ Built but not yet live. Rooms hold up to 8 players, cricketers only; films are n
 - `apps/server/src/index.ts` routes `POST /rooms`, `GET /rooms/:code` and the WebSocket at `/rooms/:code/ws`. Each room is a Durable Object named by its code (`Room` in `wrangler.jsonc`).
 - `ALLOWED_ORIGINS` in `wrangler.jsonc` lists the site origins that may call the server. `DEV_ORIGINS=1` also allows localhost and private-LAN http origins. It is for local testing only: the dev script sets it, and it must never be set on the deployed worker.
 - The cricketer list comes from `PLAYERS_URL` (`players.json`), decoded by `parsePlayers` in `packages/shared/src/players.ts` and cached by `apps/server/src/players.ts` for an hour.
-- Phone side is `apps/phone/src/online`. `serverBase()` in `server.ts` uses `VITE_SERVER_URL`, or the dev server in development. A production build without `VITE_SERVER_URL` has no server, so `onlineAvailable` is false and Home hides online play.
+- Phone side is `apps/phone/src/online`. `serverBase()` in `server.ts` uses `VITE_SERVER_URL`, or the dev server in development. `.github/workflows/pages.yml` sets it for the published site. A production build without it has no server, so `onlineAvailable` is false and Home hides online play.
 - Phone storage: `bullseye-guest-v1` (guest token and name), `bullseye-record-v1` (online wins and streaks) and `bullseye-chat-v1` (chat preferences) are in localStorage. The current room code is in sessionStorage under `bullseye-room-v1`. Keep these keys stable, as saved data depends on them.
 
 ## Further reading
