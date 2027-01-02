@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Trash2 } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,8 @@ import { KINDS, kindOf } from "@/game/metrics";
 import { scoreboard } from "@/game/rules";
 import type { Game, GameKind } from "@/game/types";
 import { cn } from "@/lib/utils";
+import { loadRecord } from "@/online/record";
+import { onlineAvailable } from "@/online/server";
 import { plural } from "./game/shared";
 
 const MODES = [
@@ -20,9 +23,11 @@ const MODES = [
 /** The arcade cursor: shows on the row under the finger or keyboard focus. */
 const cursor = "text-win invisible group-hover:visible group-focus-visible:visible motion-safe:animate-blink";
 
-export function Home({ games, saveOk, onNew, onOpen, onDelete }: {
+export function Home({ games, saveOk, onNew, onOpen, onDelete, onPlayOnline }: {
   games: Game[]; saveOk: boolean; onNew: (kind: GameKind) => void; onOpen: (id: string) => void; onDelete: (id: string) => void;
+  onPlayOnline: () => void;
 }) {
+  const [record] = useState(loadRecord);
   return (
     <div className="flex flex-col gap-8 pt-10">
       <header className="flex flex-col gap-4">
@@ -32,6 +37,26 @@ export function Home({ games, saveOk, onNew, onOpen, onDelete }: {
         <p className="text-muted-foreground max-w-xs text-lg leading-snug">Pick so your total lands closest to the target.</p>
       </header>
 
+      {onlineAvailable && (
+        <section aria-labelledby="online" className="flex flex-col gap-2">
+          <h2 id="online" className="font-arcade text-sm uppercase">Online</h2>
+          <button type="button" onClick={onPlayOnline} aria-label="Play with friends"
+            className="group bg-card flex min-h-20 items-center gap-3 border-2 border-transparent px-3 text-left outline-none active:translate-y-0.5 hover:border-cricket focus-visible:border-cricket">
+            <span aria-hidden className={cursor}>▶</span>
+            <span className="flex min-w-0 flex-col gap-2">
+              <span className="font-arcade text-cricket text-xl uppercase">Play with friends</span>
+              <span className="text-muted-foreground">Everyone on their own phone</span>
+            </span>
+          </button>
+          {record.played > 0 && (
+            <p className="text-muted-foreground text-sm">
+              Played {record.played}, won {record.won}. Streak {record.streak}, best {record.best}.
+            </p>
+          )}
+        </section>
+      )}
+
+      <h2 className="font-arcade text-sm uppercase">One phone</h2>
       <nav aria-label="Start a new game" className="flex flex-col gap-2">
         {MODES.map(({ kind, hint, colour, edge }) => (
           <button key={kind} type="button" onClick={() => onNew(kind)} aria-label={`New ${KINDS[kind].one === "movie" ? "movie" : "cricket"} game`}
