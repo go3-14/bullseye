@@ -44,7 +44,7 @@ export function Reveal({ g, r, commit, busy, setBusy }: { g: Game; r: Round; com
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-sm">Everyone has {plural(g.n, KINDS[kindOf(g)].one)}. Swap any card above, or turn them over.</p>
+      <p className="text-sm">Everyone has {plural(g.n, KINDS[kindOf(g)].one)}. Swap any you like, or turn them over.</p>
       {problem && (
         <>
           <Alert>

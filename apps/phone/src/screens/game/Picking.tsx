@@ -29,9 +29,13 @@ export function Picking({ g, r, players, commit }: { g: Game; r: Round; players:
   const [selected, setSelected] = useState<string | null>(r.order[0] ?? null);
   /** The player whose card has just landed, and who comes up after it. */
   const [landed, setLanded] = useState<{ pid: string; next: string | null } | null>(null);
+  /** For screen readers; everyone else sees the card land. */
+  const [said, setSaid] = useState("");
   const [busy, setBusy] = useState(false);
+  /** A player whose hand is full, opened to look at their cards or swap one. */
+  const [viewing, setViewing] = useState<string | null>(null);
   const pid = pickerFor(g, r, selected);
-  const shown = landed?.pid ?? pid;
+  const shown = landed?.pid ?? viewing ?? pid;
   const taken = takenIn(g, r.stat);
   const takenBy = (key: string) => { const p = taken.get(key); return p ? pname(g, p) : undefined; };
   const kind = kindOf(g);
@@ -50,18 +54,19 @@ export function Picking({ g, r, players, commit }: { g: Game; r: Round; players:
     commit(() => void slots(r, pid).push(p));
     // Stay on this player until their slots are full, then move to the next player who still needs picks.
     setLanded({ pid, next: slots(r, pid).length < g.n ? pid : nextOpenAfter(g, r, pid) });
-    toast.success(`${p.name} added for ${pname(g, pid)}`, { duration: 1500 });
+    setSaid(`${p.name} added for ${pname(g, pid)}`);
     return true;
   };
 
   const swap = (p: string, i: number) => {
     commit(() => { slots(r, p).splice(i, 1); r.status = "picking"; });
     setLanded(null);
+    setViewing(null);
     setSelected(p);
   };
 
   const mine = shown ? slots(r, shown) : [];
-  const searching = !landed && !!pid;
+  const searching = !landed && !viewing && !!pid;
   const cards = Array.from({ length: g.n }, (_, k) => k);
   const rail = shown && (
     <Rail label={`${pname(g, shown)}'s cards`} focus={landed ? mine.length - 1 : Math.min(mine.length, g.n - 1)}
@@ -101,14 +106,22 @@ export function Picking({ g, r, players, commit }: { g: Game; r: Round; players:
   );
 
   return (
-    <div className="flex flex-1 flex-col gap-4">
+    // Nearly a full screen, so the card stays large; the scoreboard is a scroll away.
+    <div className="flex min-h-[calc(100dvh-5.5rem)] flex-1 flex-col gap-4">
+      <p role="status" className="sr-only">{said}</p>
       <TargetHeader r={r} />
       <ToggleGroup type="single" variant="outline" spacing={2} className="w-full flex-wrap" aria-label="Picking for"
-        value={shown ?? ""} onValueChange={(v) => { if (v) { setLanded(null); setSelected(v); } }}>
+        value={shown ?? ""} onValueChange={(v) => {
+          if (!v) return;
+          setLanded(null);
+          if (slots(r, v).length >= g.n) return setViewing(v);
+          setViewing(null);
+          setSelected(v);
+        }}>
         {r.order.map((p) => {
           const k = slots(r, p).length, full = k >= g.n;
           return (
-            <ToggleGroupItem key={p} value={p} disabled={full}
+            <ToggleGroupItem key={p} value={p} disabled={busy}
               className="bg-card data-[state=on]:border-primary data-[state=on]:ring-primary h-11 max-w-full gap-2 rounded-xl pr-3.5 pl-3 data-[state=on]:ring-2">
               <PlayerMark index={seat(g, p)} />
               <span className="max-w-32 truncate">{pname(g, p)}</span>
@@ -118,13 +131,18 @@ export function Picking({ g, r, players, commit }: { g: Game; r: Round; players:
         })}
       </ToggleGroup>
 
-      {!landed && !pid ? (
+      {!landed && !viewing && !pid ? (
         <>
           <Reveal g={g} r={r} commit={commit} busy={busy} setBusy={setBusy} />
           <PicksCard g={g} r={r} onRemove={busy ? undefined : swap} />
         </>
       ) : (
-        <div className="flex min-h-0 flex-1 flex-col">{rail}</div>
+        <div className="flex min-h-0 flex-1 flex-col gap-2">
+          {rail}
+          {viewing && !landed && (
+            <Button variant="outline" className="h-11" onClick={() => setViewing(null)}>{pid ? `Back to ${pname(g, pid)}` : "Back to the table"}</Button>
+          )}
+        </div>
       )}
     </div>
   );
