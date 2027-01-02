@@ -53,10 +53,9 @@ export function NewGame({ kind, onCancel, onCreate }: { kind: GameKind; onCancel
           {players.length > 0 ? (
             <div className="flex flex-wrap gap-2 pt-1">
               {players.map((p, i) => (
-                <Chip key={p} label={p} className="gap-2 pl-1" onRemove={() => setPlayers(players.filter((_, j) => j !== i))}>
-                  <span className="inline-flex items-center gap-2">
-                    <PlayerMark index={i} className="h-5" /> {p}
-                  </span>
+                <Chip key={p} label={p} image={<PlayerMark index={i} className="mr-0.5 ml-2 h-5" />}
+                  onRemove={() => setPlayers(players.filter((_, j) => j !== i))}>
+                  {p}
                 </Chip>
               ))}
             </div>
