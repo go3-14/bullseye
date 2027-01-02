@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { RoomView, RoundView } from "@cricket/shared";
+import { armFlip } from "@/table/flip";
 import { Reveal } from "./Reveal";
 import type { RoomLink } from "../types";
 
@@ -95,5 +96,38 @@ describe("Reveal", () => {
 
   it("renders nothing without a round", () => {
     expect(renderToStaticMarkup(<Reveal link={link()} room={room(null)} />)).toBe("");
+  });
+
+  it("keeps the host's button pinned to the bottom", () => {
+    expect(html(room())).toContain("sticky bottom-0");
+  });
+});
+
+describe("Reveal flip", () => {
+  // Armed rounds play the flip once; these use their own game ids so the armed set does not leak between tests.
+  it("shows the cards, not the result, for a round picked on this visit", () => {
+    armFlip("flip-a:1");
+    const out = html(room(round(), { gameId: "flip-a" }));
+    expect(out).toContain("5,000 to go");
+    expect(out).toContain("Sachin");
+    expect(out).not.toContain("Next round");
+    expect(out).not.toContain("Round wins");
+    expect(out).not.toContain("wins");
+  });
+
+  it("goes straight to the result for a round that was not armed", () => {
+    expect(html(room(round(), { gameId: "flip-b" }))).toContain("Asha wins");
+  });
+
+  it("skips the flip for someone who was not in the round", () => {
+    armFlip("flip-c:1");
+    const out = html(room(round(), { gameId: "flip-c", you: "p9" }));
+    expect(out).not.toContain("to go");
+    expect(out).toContain("Asha wins");
+  });
+
+  it("has a polite live region that is empty until the result is in", () => {
+    armFlip("flip-d:1");
+    expect(html(room(round(), { gameId: "flip-d" }))).toContain('aria-live="polite" class="sr-only"></p>');
   });
 });
