@@ -1,4 +1,5 @@
 import type { PickView } from "@cricket/shared";
+import { cardName } from "@/table/BigCard";
 
 /** How long the last card stays up before the result settles. */
 export const HOLD_MS = 900;
@@ -26,7 +27,7 @@ export function needsText(total: number, target: number, fmt: (n: number) => str
 }
 
 /**
- * What a rival's row says in the middle. Their pick's name shows as soon as its card is on show, and its number
+ * What a rival's row says in the middle. Their pick's surname, to leave room for the rival's own name, shows as soon as its card is on show, and its number
  * only once it is turned. While the last card waits, the row says how far they still have to go.
  */
 export function rivalLine(picks: PickView[], view: { card: number; up: boolean; tense: boolean }, total: number,
@@ -34,8 +35,8 @@ export function rivalLine(picks: PickView[], view: { card: number; up: boolean; 
   if (view.tense) return needsText(total, target, fmt);
   const pick = picks[view.card];
   if (!pick) return "No pick";
-  if (!view.up) return pick.name;
-  return `${pick.name}, ${pick.total == null ? "?" : fmt(pick.total)}`;
+  const surname = cardName(pick.name, "cricket")[1];
+  return view.up ? `${surname} ${pick.total == null ? "?" : fmt(pick.total)}` : surname;
 }
 
 /**

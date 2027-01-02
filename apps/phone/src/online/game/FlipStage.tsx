@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { METRICS } from "@/game/metrics";
 import { BigCard } from "@/table/BigCard";
 import { Count } from "@/table/Count";
@@ -36,11 +37,12 @@ export function FlipStage({ room, r, flip, onSkip }: { room: RoomView; r: RoundV
         {pick ? (
           <BigCard name={pick.name} kind="cricket" unit={metric.label.toLowerCase()}
             value={flip.up && pick.total != null ? fmt(pick.total) : undefined} up={flip.up}
-            tapped={flip.tapped} onTap={flip.tap} />
+            tapped={flip.tapped} onTap={flip.done ? undefined : flip.tap} />
         ) : (
-          <p className="border-input text-muted-foreground flex w-full items-center justify-center rounded-xl border border-dashed p-6 text-center text-sm">
+          <button type="button" disabled={flip.done} onClick={flip.tap}
+            className="border-input text-muted-foreground flex w-full items-center justify-center rounded-xl border border-dashed p-6 text-center text-sm">
             You had no pick here.
-          </p>
+          </button>
         )}
       </div>
 
@@ -63,11 +65,10 @@ export function FlipStage({ room, r, flip, onSkip }: { room: RoomView; r: RoundV
         })}
       </ul>
 
-      {!flip.done && (
-        <div className="flex justify-center">
-          <Button variant="outline" className="h-11 min-w-28" onClick={onSkip}>Skip</Button>
-        </div>
-      )}
+      {/* Kept in place once done, so nothing jumps while the rows settle. */}
+      <div className={cn("flex justify-center", flip.done && "invisible")}>
+        <Button variant="outline" className="h-11 min-w-28" onClick={onSkip}>Skip</Button>
+      </div>
     </div>
   );
 }

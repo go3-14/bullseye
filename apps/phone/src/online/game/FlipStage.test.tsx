@@ -50,10 +50,10 @@ describe("FlipStage", () => {
 
   it("shows rivals' names, and their totals only once turned", () => {
     const down = html(flip({ card: 0, up: false, turned: 0 }));
-    expect(down).toContain("Sachin Tendulkar");
-    expect(down).toContain("Ricky Ponting");
-    expect(down).not.toContain("Sachin Tendulkar, 34,357");
-    expect(html(flip({ card: 0, up: true, turned: 1 }))).toContain("Sachin Tendulkar, 34,357");
+    expect(down).toContain("Tendulkar");
+    expect(down).toContain("Ponting");
+    expect(down).not.toContain("34,357");
+    expect(html(flip({ card: 0, up: true, turned: 1 }))).toContain("Tendulkar 34,357");
   });
 
   it("says needs for rivals while the last card waits", () => {
@@ -68,9 +68,16 @@ describe("FlipStage", () => {
     expect(out).toContain("You had no pick here.");
   });
 
+  it("can be tapped on, with or without a card of your own, until it is done", () => {
+    const none = { ...round, picks: { ...round.picks, p1: [] } };
+    expect(html(flip())).toContain("Turn over Virat Kohli");
+    expect(html(flip(), none)).not.toContain("disabled=\"\"");
+    expect(html(flip({ done: true, card: 2, up: true, turned: 3 }))).not.toContain("card-tap");
+  });
+
   it("offers skip until the flip is done", () => {
-    expect(html(flip())).toContain(">Skip<");
-    expect(html(flip({ done: true, card: 2, up: true, turned: 3 }))).not.toContain(">Skip<");
+    expect(html(flip())).not.toContain("invisible");
+    expect(html(flip({ done: true, card: 2, up: true, turned: 3 }))).toContain("invisible");
   });
 
   it("does not reveal the result while the cards turn", () => {

@@ -49,12 +49,12 @@ describe("rivalLine", () => {
 
   it("shows the pick's name and not its number while the card is down", () => {
     const line = rivalLine(picks, { card: 0, up: false, tense: false }, 0, target, fmt);
-    expect(line).toBe("Sachin Tendulkar");
+    expect(line).toBe("Tendulkar");
     expect(line).not.toContain("34");
   });
 
   it("adds the number once the card is up", () => {
-    expect(rivalLine(picks, { card: 0, up: true, tense: false }, 34357, target, fmt)).toBe("Sachin Tendulkar, 34,357");
+    expect(rivalLine(picks, { card: 0, up: true, tense: false }, 34357, target, fmt)).toBe("Tendulkar 34,357");
   });
 
   it("says how far they need to go while the last card waits", () => {
@@ -66,7 +66,7 @@ describe("rivalLine", () => {
   });
 
   it("shows a pick with no total as a question mark once up", () => {
-    expect(rivalLine([p("Brian Lara")], { card: 0, up: true, tense: false }, 0, target, fmt)).toBe("Brian Lara, ?");
+    expect(rivalLine([p("Brian Lara")], { card: 0, up: true, tense: false }, 0, target, fmt)).toBe("Lara ?");
   });
 });
 
