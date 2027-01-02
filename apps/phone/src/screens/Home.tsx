@@ -55,7 +55,7 @@ export function Home({ games, saveOk, onNew, onOpen, onDelete, onPlayOnline }: {
             <div key={kind} className="relative aspect-[5/7] w-full">
               <BigCard name={KINDS[kind].label} kind={kind} tapLabel={`New ${KINDS[kind].one === "movie" ? "movie" : "cricket"} game`}
                 onTap={() => onNew(kind)}>
-                <span className="card-note mt-1">{hint}</span>
+                <span className="mt-1 text-sm leading-tight font-semibold">{hint}</span>
               </BigCard>
             </div>
           ))}

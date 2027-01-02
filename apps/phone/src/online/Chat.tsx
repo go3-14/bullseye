@@ -94,7 +94,7 @@ export function Chat({ link, room }: ScreenProps) {
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-black/50" />
         <Dialog.Content className="bg-popover text-popover-foreground fixed inset-x-2 bottom-2 z-50 mx-auto flex h-[min(85dvh,42rem)] max-w-md flex-col rounded-2xl border outline-none">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b px-4 py-3">
+          <div className="flex items-center gap-2 border-b py-3 pr-2 pl-4">
             <Dialog.Title className="font-tall min-w-0 grow text-2xl leading-none font-extrabold uppercase">Table chat</Dialog.Title>
             <Dialog.Description className="sr-only">Messages from everyone at the table, with quick replies.</Dialog.Description>
             <button type="button" role="switch" aria-checked={prefs.hideSwearing} onClick={togglePrefs}

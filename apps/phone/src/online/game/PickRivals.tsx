@@ -21,7 +21,7 @@ export function PickRivals({ rivals, n }: { rivals: Rival[]; n: number }) {
   return (
     <div className="flex flex-col gap-2">
       <button type="button" aria-expanded={open} aria-controls={open ? listId : undefined} onClick={() => setOpen((o) => !o)}
-        className="grid min-h-11 w-full grid-cols-2 content-center items-center gap-x-4 gap-y-1 text-left">
+        className={cn("grid min-h-11 w-full content-center items-center gap-x-4 gap-y-1 text-left", rivals.length === 1 ? "grid-cols-[1fr_auto]" : "grid-cols-2")}>
         {rivals.map((p) => (
           <span key={p.pid} className="flex min-w-0 items-center gap-1.5 text-sm">
             <PlayerMark index={p.seat} />

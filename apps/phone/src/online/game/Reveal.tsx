@@ -18,7 +18,7 @@ export function HostBar({ room, link, label, msg }: { room: RoomView; link: Room
   return (
     <div className="bg-background/90 sticky bottom-0 -mx-4 mt-auto border-t px-4 pt-3 pb-4 backdrop-blur">
       {room.host === room.you ? (
-        <Button size="lg" className="h-14 w-full text-lg" disabled={link.status !== "open"} onClick={() => link.send(msg)}>
+        <Button size="lg" className="h-14 w-full" disabled={link.status !== "open"} onClick={() => link.send(msg)}>
           {label}
         </Button>
       ) : (
