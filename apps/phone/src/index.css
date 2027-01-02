@@ -55,8 +55,6 @@
   --font-sans: "Figtree Variable", system-ui, sans-serif;
   /* Tall poster capitals, for names, numbers and headings. */
   --font-tall: "Big Shoulders Display Variable", Impact, sans-serif;
-  --font-display: var(--font-tall);
-  --font-arcade: var(--font-tall);
   /* Nothing under 14px. */
   --text-xs: 0.875rem;
   --text-xs--line-height: 1.35;
