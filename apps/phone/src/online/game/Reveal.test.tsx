@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { RoomView, RoundView } from "@cricket/shared";
-import { Reveal, offBy, partsLine, roundHeadline } from "./Reveal";
+import { Reveal } from "./Reveal";
 import type { RoomLink } from "../types";
 
 const players = [
@@ -21,6 +21,7 @@ const round = (over: Partial<RoundView> = {}): RoundView => ({
   results: [
     { pid: "p1", total: 4900, diff: -100, win: true },
     { pid: "p2", total: 5300, diff: 300, win: false },
+    { pid: "p3", total: 0, diff: -5000, win: false },
   ],
   ...over,
 });
@@ -37,60 +38,41 @@ const link = (status: RoomLink["status"] = "open"): RoomLink => ({
   send: () => {}, onError: () => () => {},
 });
 
-describe("roundHeadline", () => {
-  it("names the winner", () => {
-    expect(roundHeadline(room(), round().results!)).toBe("Asha wins");
-  });
+const html = (r: RoomView) => renderToStaticMarkup(<Reveal link={link()} room={r} />);
+const withWins = (...wins: boolean[]) => room(round({ results: round().results!.map((x, i) => ({ ...x, win: wins[i]! })) }));
 
+describe("Reveal headline", () => {
+  it("names the winner", () => expect(html(room())).toContain("Asha wins"));
+  it("names every winner on a tie", () => expect(html(withWins(true, true, false))).toContain("Tie: Asha and Ben"));
   it("says nobody won when there is no winner", () => {
-    const results = round().results!.map((x) => ({ ...x, win: false }));
-    expect(roundHeadline(room(), results)).toBe("Nobody won this round");
-  });
-
-  it("names every winner on a tie", () => {
-    const results = round().results!.map((x) => ({ ...x, win: true }));
-    expect(roundHeadline(room(), results)).toBe("Tie: Asha and Ben");
-  });
-});
-
-describe("offBy", () => {
-  it("says how far over or under the target", () => {
-    expect(offBy("runs", 300)).toBe("300 over");
-    expect(offBy("runs", -100)).toBe("100 under");
-    expect(offBy("wickets", 0)).toBe("Exactly on target");
-  });
-});
-
-describe("partsLine", () => {
-  it("gives the Test, ODI and T20I figures", () => {
-    expect(partsLine({ name: "x", parts: [15921, 18426, 1627] })).toBe("Test 15,921, ODI 18,426, T20I 1,627");
-  });
-
-  it("is empty when there are no parts", () => {
-    expect(partsLine({ name: "x" })).toBeNull();
+    expect(html(withWins(false, false, false))).toContain("Nobody won this round");
+    expect(html(withWins(false, false, false))).not.toContain(", winner");
   });
 });
 
 describe("Reveal", () => {
-  it("lists results with the winner starred, its total and its over or under", () => {
-    const html = renderToStaticMarkup(<Reveal link={link()} room={room()} />);
-    expect(html).toContain("★");
-    expect(html).toContain("4,900");
-    expect(html).toContain("100 under");
-    expect(html).toContain("300 over");
-    expect(html).toContain("Test 15,921, ODI 18,426, T20I 1,627");
-    expect(html.indexOf("Asha")).toBeLessThan(html.indexOf("Ben"));
+  it("lists results closest first, as the server ranked them, with the winner's picks open", () => {
+    const out = html(room());
+    for (const t of ["4,900", "100 under", "5,300", "300 over", "Sachin Tendulkar", "Test 15,921, ODI 18,426, T20I 1,627"]) expect(out).toContain(t);
+    const list = out.slice(out.indexOf("aria-expanded"));
+    expect(list.indexOf("Asha")).toBeLessThan(list.indexOf("Ben"));
+    expect(list.indexOf("Ben")).toBeLessThan(list.indexOf("Chloe"));
   });
+
+  it("runs the race to the flag", () => expect(html(room())).toContain("animate-run"));
+
+  it("has no way to change a total", () => expect(html(room())).not.toContain("Fix "));
 
   it("shows the source of each pick", () => {
     const html = renderToStaticMarkup(<Reveal link={link()} room={room()} />);
     expect(html).toContain("Cricinfo, 2025-01");
   });
 
-  it("marks a player with no picks", () => {
-    const html = renderToStaticMarkup(<Reveal link={link()} room={room()} />);
-    expect(html).toContain("No picks");
-    expect(html).toContain("Chloe");
+  it("says so when the winner's card has no picks, and marks who has gone", () => {
+    const r = withWins(false, false, true);
+    r.players = players.map((p) => (p.id === "p3" ? { ...p, status: "away" } : p));
+    expect(html(r)).toContain("No picks");
+    expect(html(r)).toContain("Chloe (away)");
   });
 
   it("gives the host the next round button", () => {
@@ -110,12 +92,6 @@ describe("Reveal", () => {
     expect(html).not.toContain("Next round");
   });
 
-  it("says nobody won when no one is ranked first", () => {
-    const r = round({ results: round().results!.map((x) => ({ ...x, win: false })) });
-    const html = renderToStaticMarkup(<Reveal link={link()} room={room(r)} />);
-    expect(html).toContain("Nobody won this round");
-    expect(html).not.toContain("★");
-  });
 
   it("renders nothing without a round", () => {
     expect(renderToStaticMarkup(<Reveal link={link()} room={room(null)} />)).toBe("");

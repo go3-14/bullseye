@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { RoomView } from "@cricket/shared";
-import { Setup, roundLabel } from "./Setup";
+import { Setup } from "./Setup";
 import type { RoomLink } from "../types";
 
 const link: RoomLink = {
@@ -20,20 +20,11 @@ const room = (over: Partial<RoomView> = {}): RoomView => ({
   ...over,
 });
 
-describe("roundLabel", () => {
-  it("names the next round out of the game's total", () => {
-    expect(roundLabel(room())).toBe("Round 1 of 3");
-    expect(roundLabel(room({ round: { no: 2, stat: "runs", target: 1, deadline: null, order: [], picks: {} } }))).toBe("Round 3 of 3");
-  });
-});
-
 describe("Setup", () => {
-  it("gives the host the target form, with the start button off until a target is typed", () => {
-    const html = renderToStaticMarkup(<Setup link={link} room={room()} />);
-    expect(html).toContain("Choose the target");
-    expect(html).toContain(">Random<");
-    const start = html.match(/<button[^>]*type="submit"[^>]*>/)?.[0] ?? "";
-    expect(start).toContain("disabled");
+  it("gives the host the target card for the next round", () => {
+    const last = { no: 2, stat: "runs" as const, target: 1, deadline: null, order: [], picks: {} };
+    const html = renderToStaticMarkup(<Setup link={link} room={room({ round: last })} />);
+    for (const t of ["Round 3 of 3", "Everyone picks 3 cricketers", "Random", "Start round"]) expect(html).toContain(t);
   });
 
   it("tells everyone else who is choosing, with no form", () => {

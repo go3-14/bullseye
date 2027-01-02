@@ -62,7 +62,7 @@ describe("Picking", () => {
   it("shows the target and the count, with the host's end-round control", () => {
     const html = renderToStaticMarkup(<Picking link={link} room={room()} />);
     expect(html).toContain("30,000");
-    expect(html).toContain("Target runs");
+    expect(html).toContain("Target<");
     expect(html).toContain("Round 1 of 3");
     expect(html).toContain("End round now");
   });

@@ -45,7 +45,7 @@ export function Countdown({ deadline, clockOffset }: { deadline: number | null; 
   if (deadline == null) return null;
   const urgent = left <= 10;
   return (
-    <div className="flex flex-col items-end gap-1">
+    <div className={cn("flex items-center justify-between border px-4 py-2", urgent ? "border-warn" : "bg-card")}>
       <span className="text-muted-foreground text-sm">Time left</span>
       <span role="timer" aria-label={`${left} seconds left`}
         className={cn("font-arcade px-2 py-1 text-2xl leading-none tabular-nums", urgent ? "bg-warn text-background" : "text-foreground")}>

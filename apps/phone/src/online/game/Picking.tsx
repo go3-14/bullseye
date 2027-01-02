@@ -7,12 +7,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Chip } from "@/components/Chip";
 import { PlayerAvatar } from "@/components/PlayerAvatar";
 import { search, teamLine } from "@/game/data";
-import { METRICS } from "@/game/metrics";
 import { usePlayers } from "@/game/usePlayers";
 import type { ErrorCode, PlayerView, RoomView, RoundView } from "@cricket/shared";
 import { SearchBox } from "@/screens/game/SearchBox";
 import { resultList } from "@/screens/game/PickRow";
+import { RoundHeader } from "@/screens/game/shared";
 import type { ScreenProps } from "../types";
+import { toRound } from "./adapt";
 import { Countdown } from "./Countdown";
 
 const norm = (s: string) => s.trim().toLowerCase();
@@ -113,20 +114,8 @@ export function Picking({ link, room }: ScreenProps) {
 
   return (
     <div className="flex flex-col gap-6 pb-8">
-      <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <p className="text-muted-foreground text-sm">Round {r.no} of {room.settings.rounds}</p>
-          <p className="font-medium">{METRICS[r.stat].label}</p>
-        </div>
-        <Countdown deadline={r.deadline} clockOffset={link.clockOffset} />
-      </div>
-
-      <div className="flex flex-col items-center gap-1 py-1">
-        <span className="text-muted-foreground text-sm">Target {METRICS[r.stat].label.toLowerCase()}</span>
-        <span className="font-arcade text-win text-4xl leading-none tabular-nums sm:text-5xl" data-testid="target">
-          {METRICS[r.stat].format(r.target)}
-        </span>
-      </div>
+      <RoundHeader r={toRound(r)} of={room.settings.rounds} />
+      <Countdown deadline={r.deadline} clockOffset={link.clockOffset} />
 
       {inRound ? (
       <section aria-labelledby="your-picks" className="flex flex-col gap-2">
