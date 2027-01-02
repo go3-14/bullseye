@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LAND_MS, pickHeading, railFocus, stillPicking } from "./PickLogic";
+import { LAND_MS, pickHeading, railFocus, stillPicking, waitingText } from "./PickLogic";
 
 describe("pickHeading", () => {
   it("names the card by its place in the row", () => {
@@ -37,5 +37,13 @@ describe("stillPicking", () => {
 
   it("is empty when everyone is full", () => {
     expect(stillPicking(["a"], () => 3, 3)).toEqual([]);
+  });
+});
+
+describe("waitingText", () => {
+  it("names up to two players, then counts", () => {
+    expect(waitingText([])).toBe("");
+    expect(waitingText(["Ben"])).toBe("Waiting for Ben.");
+    expect(waitingText(["Ben", "Chloe", "Dev"])).toBe("Waiting for 3 players.");
   });
 });

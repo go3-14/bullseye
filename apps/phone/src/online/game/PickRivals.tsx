@@ -21,13 +21,13 @@ export function PickRivals({ rivals, n }: { rivals: Rival[]; n: number }) {
   return (
     <div className="flex flex-col gap-2">
       <button type="button" aria-expanded={open} aria-controls={open ? listId : undefined} onClick={() => setOpen((o) => !o)}
-        className="flex min-h-11 w-full flex-wrap content-center items-center gap-x-4 gap-y-2 text-left">
+        className="grid min-h-11 w-full grid-cols-2 content-center items-center gap-x-4 gap-y-1 text-left">
         {rivals.map((p) => (
-          <span key={p.pid} className="inline-flex max-w-full items-center gap-1.5 text-sm">
+          <span key={p.pid} className="flex min-w-0 items-center gap-1.5 text-sm">
             <PlayerMark index={p.seat} />
-            <span className="max-w-[9.5rem] truncate font-semibold">{p.name}</span>
-            {p.note && <span className="text-warn shrink-0 text-xs">{p.note}</span>}
-            <span role="img" aria-label={`${p.names.length} of ${n}`} className="inline-flex shrink-0 gap-0.5">
+            <span className="min-w-0 truncate font-semibold">{p.name}</span>
+            {p.note && <span className="text-warn shrink-0 text-sm">{p.note}</span>}
+            <span role="img" aria-label={`${p.names.length} of ${n}`} className="ml-auto inline-flex shrink-0 gap-0.5">
               {Array.from({ length: n }, (_, i) => (
                 <i key={i} className={cn("size-1.5 rounded-full", i < p.names.length ? "bg-glow" : "ring-glow/60 ring-1")} />
               ))}

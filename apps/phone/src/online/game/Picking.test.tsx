@@ -101,8 +101,14 @@ describe("Picking", () => {
   it("says the cards are down, and who is still picking, once every slot is full", () => {
     const full = round({ picks: { p1: [{ name: "Brian Lara" }, { name: "Ricky Ponting" }], p2: [{ name: "Sachin Tendulkar" }], p3: [] } });
     const html = renderToStaticMarkup(<Picking link={link} room={room({ round: full })} />);
-    expect(html).toContain("Your cards are down. Still picking: Ben, Chloe.");
+    expect(html).toContain("Your cards are down. Waiting for Ben and Chloe.");
     expect(html).not.toContain("Search cricketers");
+  });
+
+  it("does not wait for a player who has gone", () => {
+    const full = round({ picks: { p1: [{ name: "Brian Lara" }, { name: "Ricky Ponting" }], p2: [], p3: [] } });
+    const gone = [players[0]!, { ...players[1]!, status: "away" as const }, players[2]!];
+    expect(renderToStaticMarkup(<Picking link={link} room={room({ round: full, players: gone })} />)).toContain("Waiting for Chloe.");
   });
 
   it("gives each rival a labelled count of picks out of the slots", () => {

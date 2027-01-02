@@ -13,7 +13,7 @@ import type { ErrorCode, PlayerView, RoomView, RoundView } from "@cricket/shared
 import type { ScreenProps } from "../types";
 import { toRound } from "./adapt";
 import { Countdown } from "./Countdown";
-import { LAND_MS, pickHeading, railFocus, stillPicking } from "./PickLogic";
+import { LAND_MS, pickHeading, railFocus, stillPicking, waitingText } from "./PickLogic";
 import { PickRivals, type Rival } from "./PickRivals";
 import { PickSearch } from "./PickSearch";
 
@@ -162,7 +162,9 @@ export function Picking({ link, room }: ScreenProps) {
       names: (r.picks[pid] ?? []).map((p) => p.name),
     };
   });
-  const still = stillPicking(r.order, (pid) => (pid === room.you ? slots.length : (r.picks[pid] ?? []).length), n).map(nameOf);
+  // The round doesn't wait for players who have gone.
+  const here = r.order.filter((pid) => room.players.find((p) => p.id === pid)?.status !== "away");
+  const still = stillPicking(here, (pid) => (pid === room.you ? slots.length : (r.picks[pid] ?? []).length), n).map(nameOf);
 
   const alert: ReactNode = problem ? <p role="alert" className="text-destructive text-sm font-medium">{problem}</p> : null;
 
@@ -215,7 +217,7 @@ export function Picking({ link, room }: ScreenProps) {
       <div className="flex flex-col gap-3">
         {inRound && full && (
           <p role="status" className="font-medium">
-            Your cards are down.{still.length > 0 && ` Still picking: ${still.join(", ")}.`}
+            {`Your cards are down. ${waitingText(still)}`.trim()}
           </p>
         )}
         {!searchOpen && alert}

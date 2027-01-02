@@ -13,6 +13,12 @@ export function railFocus(landed: number | null, filled: number, n: number): num
   return Math.min(landed ?? filled, Math.max(0, n - 1));
 }
 
+/** "Waiting for Ben and Chloe.", or a count once there are too many names to read. */
+export function waitingText(names: string[]): string {
+  if (names.length === 0) return "";
+  return names.length > 2 ? `Waiting for ${names.length} players.` : `Waiting for ${names.join(" and ")}.`;
+}
+
 /** The players in the round who have not filled their slots, in round order. */
 export function stillPicking(order: string[], countOf: (pid: string) => number, n: number): string[] {
   return order.filter((pid) => countOf(pid) < n);
