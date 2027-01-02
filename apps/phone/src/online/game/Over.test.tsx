@@ -21,15 +21,30 @@ const link = (status: RoomLink["status"] = "open"): RoomLink => ({
 
 describe("overHeadline", () => {
   it("names the single winner", () => {
-    expect(overHeadline(room())).toBe("Asha wins the game");
+    expect(overHeadline(room({ you: "p2" }))).toBe("Asha takes the game.");
   });
 
-  it("names a tie", () => {
-    expect(overHeadline(room({ winners: ["p1", "p2"] }))).toBe("Tie: Asha and Ben");
+  it("speaks to you when you took it", () => {
+    expect(overHeadline(room())).toBe("You take the game.");
+  });
+
+  it("says who shares a tie", () => {
+    expect(overHeadline(room({ you: "p2", winners: ["p1", "p2"] }))).toBe("Asha and You share it.");
+    expect(overHeadline(room({ winners: ["p1", "p2"] }))).toBe("You and Ben share it.");
+  });
+
+  it("lists three or more sharing", () => {
+    const players = [...room().players, { id: "p3", name: "Chloe", status: "away" as const, wins: 2 }];
+    expect(overHeadline(room({ you: "p3", players, winners: ["p1", "p2", "p3"] }))).toBe("Asha, Ben and You share it.");
   });
 
   it("says nobody won when no one took a round", () => {
-    expect(overHeadline(room({ winners: [] }))).toBe("Game over. Nobody won a round");
+    expect(overHeadline(room({ winners: [] }))).toBe("Nobody won a round.");
+  });
+
+  it("still counts a winner who has gone away", () => {
+    const players = room().players.map((p) => (p.id === "p1" ? { ...p, status: "away" as const } : p));
+    expect(overHeadline(room({ you: "p2", players }))).toBe("Asha takes the game.");
   });
 });
 

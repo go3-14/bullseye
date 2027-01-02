@@ -1,6 +1,6 @@
 import { Trophy } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
-import { PlayerAvatar } from "@/components/PlayerAvatar";
+import { PlayerMark } from "@/table/PlayerMark";
 import type { RoomView } from "@cricket/shared";
 
 const STATUS: Record<RoomView["players"][number]["status"], string | null> = {
@@ -23,12 +23,12 @@ export function Scores({ room }: { room: RoomView }) {
           <li key={p.id}>
             {i > 0 && <Separator />}
             <div className="flex items-center gap-3 py-2.5">
-              <PlayerAvatar name={p.name} index={p.seat} className="size-7" />
+              <PlayerMark index={p.seat} className="h-6" />
               <span className="min-w-0 flex-1 truncate">{p.name}</span>
               {p.id === room.you && <span className="text-muted-foreground shrink-0 text-sm">(you)</span>}
               {STATUS[p.status] && <span className="text-warn shrink-0 text-sm">{STATUS[p.status]}</span>}
               {top > 0 && p.wins === top && <Trophy className="text-primary size-4 shrink-0" aria-label="leading" />}
-              <span className="font-arcade shrink-0 text-base" aria-label={`${p.wins} ${p.wins === 1 ? "win" : "wins"}`}>{p.wins}</span>
+              <span className="font-tall shrink-0 text-2xl leading-none font-extrabold tabular-nums" aria-label={`${p.wins} ${p.wins === 1 ? "win" : "wins"}`}>{p.wins}</span>
             </div>
           </li>
         ))}

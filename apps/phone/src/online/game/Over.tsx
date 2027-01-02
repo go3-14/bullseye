@@ -1,38 +1,43 @@
-import { Trophy } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useLight } from "@/table/light";
 import type { RoomView } from "@cricket/shared";
 import type { ScreenProps } from "../types";
+import { PlayerMark } from "@/table/PlayerMark";
+import { HostBar, nameOf } from "./Reveal";
 import { Scores } from "./Scores";
-import { nameOf } from "./Reveal";
 
-/** The headline for the game: the winners, a tie, or nobody. */
-export function overHeadline(room: RoomView): string {
-  const names = room.winners.map((id) => nameOf(room, id));
-  if (names.length === 0) return "Game over. Nobody won a round";
-  if (names.length === 1) return `${names[0]} wins the game`;
-  return `Tie: ${names.join(" and ")}`;
+/** Names as a list: "A", "A and B", "A, B and C". */
+function listNames(names: string[]): string {
+  if (names.length < 2) return names.join("");
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
 
-/** The end of the game: the winners, the final scores, and a rematch for the host. */
+/** The headline for the game: who took it, who shared it, or nobody. */
+export function overHeadline(room: RoomView): string {
+  const names = room.winners.map((id) => (id === room.you ? "You" : nameOf(room, id)));
+  if (names.length === 0) return "Nobody won a round.";
+  if (names.length === 1) return names[0] === "You" ? "You take the game." : `${names[0]} takes the game.`;
+  return `${listNames(names)} share it.`;
+}
+
+/** The end of the game: the poster headline, the final scores, and a rematch for the host. */
 export function Over({ link, room }: ScreenProps) {
-  const isHost = room.host === room.you;
+  useLight(1);
   return (
-    <div className="flex flex-col gap-4 pb-24">
-      <div className="bg-win text-win-foreground flex items-center gap-3 px-4 py-5">
-        <Trophy className="size-8 shrink-0" aria-hidden />
-        <h2 className="font-arcade min-w-0 text-xl leading-snug break-words uppercase">{overHeadline(room)}</h2>
+    <div className="flex flex-1 flex-col gap-6">
+      <div className="flex items-stretch gap-4 pt-6">
+        {room.winners.length > 0 && (
+          <div className="flex w-2 shrink-0 flex-col gap-1" aria-hidden>
+            {room.winners.map((id) => (
+              <PlayerMark key={id} index={room.players.findIndex((p) => p.id === id)} className="h-auto w-2 flex-1" />
+            ))}
+          </div>
+        )}
+        <h2 className="font-tall min-w-0 text-6xl leading-[0.9] font-extrabold uppercase break-words">{overHeadline(room)}</h2>
       </div>
 
       <Scores room={room} />
 
-      {isHost ? (
-        <Button size="lg" className="h-14 rounded-none text-lg" disabled={link.status !== "open"}
-          onClick={() => link.send({ t: "rematch" })}>
-          Play again
-        </Button>
-      ) : (
-        <p className="text-muted-foreground text-center">Waiting for {nameOf(room, room.host)}</p>
-      )}
+      <HostBar room={room} link={link} label="Play again" msg={{ t: "rematch" }} />
     </div>
   );
 }
