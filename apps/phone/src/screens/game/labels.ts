@@ -14,10 +14,10 @@ export function winnerHeadline(winners: string[]): string {
   return `${winners.slice(0, -1).join(", ")} and ${winners[winners.length - 1]} share it.`;
 }
 
-/** Columns for the flip grid: one card per player, two across up to six players, three beyond. */
+/** Columns for the flip grid: one card per player, two across up to four players, three beyond. */
 export function gridColumns(players: number): number {
   if (players <= 1) return 1;
-  return players <= 6 ? 2 : 3;
+  return players <= 4 ? 2 : 3;
 }
 
 /** Where a running total stands against the target, while the last card is still face down. */

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { BigCard } from "@/table/BigCard";
 import { Count } from "@/table/Count";
 import { PlayerMark } from "@/table/PlayerMark";
@@ -41,9 +42,10 @@ export function RoundFlip({ g, r, onDone }: { g: Game; r: Round; onDone: () => v
   return (
     <div className="flex flex-1 flex-col gap-4">
       <TargetHeader r={r} />
-      {/* The grid is absolute so it takes the height the screen leaves, and its rows fit it. */}
+      {/* The grid takes the height the screen leaves, and its rows fit it. The tap area is inside, so a long grid still scrolls. */}
       <div className="relative min-h-0 flex-1">
-        <div className="absolute inset-0 grid content-center gap-x-3 gap-y-4 overflow-y-auto"
+        <div className="absolute inset-0 overflow-y-auto">
+        <div className={cn("relative grid gap-x-3 gap-y-4", r.order.length <= FITS && "h-full")}
           style={{
             gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
             ...(r.order.length <= FITS ? { gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` } : { gridAutoRows: "11rem" }),
@@ -76,11 +78,12 @@ export function RoundFlip({ g, r, onDone }: { g: Game; r: Round; onDone: () => v
               </div>
             );
           })}
-        </div>
         {!flip.done && (
           <button type="button" className="absolute inset-0 z-10 cursor-pointer rounded-xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
             aria-label={flip.up ? "Next card" : "Turn them over"} onClick={flip.tap} />
         )}
+        </div>
+        </div>
       </div>
       <div className="flex items-center justify-between gap-3">
         <p className="text-muted-foreground text-sm">{flip.done ? "All in" : `Pick ${flip.card + 1} of ${g.n}`}</p>

@@ -29,7 +29,7 @@ describe("gridColumns", () => {
   it("fits every player on screen up to eight", () => {
     expect(gridColumns(1)).toBe(1);
     expect(gridColumns(2)).toBe(2);
-    expect(gridColumns(6)).toBe(2);
+    expect(gridColumns(6)).toBe(3);
     expect(gridColumns(7)).toBe(3);
     expect(gridColumns(8)).toBe(3);
   });
