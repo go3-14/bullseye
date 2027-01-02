@@ -56,7 +56,7 @@ export function Lobby({ link, room }: ScreenProps) {
     <div className="flex flex-col gap-8 pb-24">
       <section aria-labelledby="code" className="flex flex-col gap-3">
         <h2 id="code" className="text-muted-foreground text-sm">Room code</h2>
-        <p className="font-arcade text-win text-4xl tracking-[0.2em]">{room.code}</p>
+        <p className="font-tall text-win text-4xl tracking-[0.2em]">{room.code}</p>
         <Button variant="outline" className="h-12 self-start" onClick={share}>
           <Share2 />Share invite
         </Button>
@@ -69,7 +69,7 @@ export function Lobby({ link, room }: ScreenProps) {
       </section>
 
       <section aria-labelledby="players" className="flex flex-col gap-3">
-        <h2 id="players" className="font-arcade text-sm uppercase">Players</h2>
+        <h2 id="players" className="font-tall text-sm uppercase">Players</h2>
         <ul className="border-border divide-border divide-y-2 border-y-2">
           {room.players.map((p) => {
             const mark = playerMark(p, room.host);
@@ -98,7 +98,7 @@ export function Lobby({ link, room }: ScreenProps) {
       </section>
 
       <section aria-labelledby="settings" className="flex flex-col gap-4">
-        <h2 id="settings" className="font-arcade text-sm uppercase">Settings</h2>
+        <h2 id="settings" className="font-tall text-sm uppercase">Settings</h2>
         {isHost ? (
           <>
             <SettingRow label="Picks each round">

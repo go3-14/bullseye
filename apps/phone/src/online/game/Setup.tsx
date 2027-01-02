@@ -15,7 +15,7 @@ export function Setup({ link, room }: ScreenProps) {
       ) : (
         <Card className="gap-4 py-5">
           <CardHeader className="px-4">
-            <CardTitle className="font-arcade text-lg leading-normal uppercase">Round {no} of {room.settings.rounds}</CardTitle>
+            <CardTitle className="font-tall text-lg leading-normal uppercase">Round {no} of {room.settings.rounds}</CardTitle>
             <CardDescription role="status">{nameOf(room, room.host)} is choosing the target.</CardDescription>
           </CardHeader>
         </Card>

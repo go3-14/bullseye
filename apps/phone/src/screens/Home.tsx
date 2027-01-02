@@ -32,19 +32,19 @@ export function Home({ games, saveOk, onNew, onOpen, onDelete, onPlayOnline }: {
     <div className="flex flex-col gap-8 pt-10">
       <header className="flex flex-col gap-4">
         <img src="./logo.svg" alt="" width={96} height={96} className="size-24 [image-rendering:pixelated]" />
-        <h1 className="font-arcade text-[2.25rem] leading-none uppercase">Bullseye</h1>
+        <h1 className="font-tall text-[2.25rem] leading-none uppercase">Bullseye</h1>
         <div className="border-win h-2 border-y-2" />
         <p className="text-muted-foreground max-w-xs text-lg leading-snug">Pick so your total lands closest to the target.</p>
       </header>
 
       {onlineAvailable && (
         <section aria-labelledby="online" className="flex flex-col gap-2">
-          <h2 id="online" className="font-arcade text-sm uppercase">Online</h2>
+          <h2 id="online" className="font-tall text-sm uppercase">Online</h2>
           <button type="button" onClick={onPlayOnline} aria-label="Play with friends"
             className="group bg-card flex min-h-20 py-3 items-center gap-3 border-2 border-transparent px-3 text-left outline-none active:translate-y-0.5 hover:border-cricket focus-visible:border-cricket">
             <span aria-hidden className={cursor}>▶</span>
             <span className="flex min-w-0 flex-col gap-2">
-              <span className="font-arcade text-cricket text-xl uppercase">Play with friends</span>
+              <span className="font-tall text-cricket text-xl uppercase">Play with friends</span>
               <span className="text-muted-foreground">Everyone on their own phone</span>
             </span>
           </button>
@@ -57,14 +57,14 @@ export function Home({ games, saveOk, onNew, onOpen, onDelete, onPlayOnline }: {
       )}
 
       <section aria-labelledby="one-phone" className="flex flex-col gap-2">
-        <h2 id="one-phone" className="font-arcade text-sm uppercase">One phone</h2>
+        <h2 id="one-phone" className="font-tall text-sm uppercase">One phone</h2>
         <nav aria-label="Start a new game" className="flex flex-col gap-2">
           {MODES.map(({ kind, hint, colour, edge }) => (
             <button key={kind} type="button" onClick={() => onNew(kind)} aria-label={`New ${KINDS[kind].one === "movie" ? "movie" : "cricket"} game`}
               className={cn("group bg-card flex min-h-20 items-center gap-3 border-2 border-transparent px-3 text-left outline-none active:translate-y-0.5", edge)}>
               <span aria-hidden className={cursor}>▶</span>
               <span className="flex min-w-0 flex-col gap-2">
-                <span className={cn("font-arcade text-xl uppercase", colour)}>{KINDS[kind].label}</span>
+                <span className={cn("font-tall text-xl uppercase", colour)}>{KINDS[kind].label}</span>
                 <span className="text-muted-foreground">{hint}</span>
               </span>
             </button>
@@ -79,7 +79,7 @@ export function Home({ games, saveOk, onNew, onOpen, onDelete, onPlayOnline }: {
       )}
 
       <section aria-labelledby="saved" className="flex flex-col gap-3">
-        <h2 id="saved" className="font-arcade text-sm uppercase">Saved games</h2>
+        <h2 id="saved" className="font-tall text-sm uppercase">Saved games</h2>
         {games.length === 0 ? (
           <p className="text-muted-foreground border-border border-y-2 py-5">No saved games. Pick a mode to start.</p>
         ) : (

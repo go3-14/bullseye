@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
 import { AppBar } from "@/components/AppBar";
 import { Chip } from "@/components/Chip";
-import { PlayerAvatar } from "@/components/PlayerAvatar";
+import { PlayerMark } from "@/table/PlayerMark";
 import { KINDS } from "@/game/metrics";
 import type { GameKind } from "@/game/types";
 
@@ -55,7 +55,7 @@ export function NewGame({ kind, onCancel, onCreate }: { kind: GameKind; onCancel
               {players.map((p, i) => (
                 <Chip key={p} label={p} className="gap-2 pl-1" onRemove={() => setPlayers(players.filter((_, j) => j !== i))}>
                   <span className="inline-flex items-center gap-2">
-                    <PlayerAvatar name={p} index={i} className="size-7" /> {p}
+                    <PlayerMark index={i} className="h-5" /> {p}
                   </span>
                 </Chip>
               ))}
@@ -71,7 +71,7 @@ export function NewGame({ kind, onCancel, onCreate }: { kind: GameKind; onCancel
           </FieldContent>
           <div className="bg-card flex items-center gap-1 rounded-none border p-1" role="group" aria-labelledby="each-label">
             <Button variant="ghost" size="icon" className="size-11 rounded-none" aria-label="Fewer" disabled={n <= 1} onClick={() => setN(n - 1)}><Minus /></Button>
-            <span className="font-arcade w-8 text-center text-xl" aria-live="polite">{n}</span>
+            <span className="font-tall w-8 text-center text-xl" aria-live="polite">{n}</span>
             <Button variant="ghost" size="icon" className="size-11 rounded-none" aria-label="More" disabled={n >= 6} onClick={() => setN(n + 1)}><Plus /></Button>
           </div>
         </Field>

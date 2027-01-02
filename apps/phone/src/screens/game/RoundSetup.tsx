@@ -31,7 +31,7 @@ export function TargetCard({ kind: gameKind, no, of, n, onStart }: {
   return (
     <Card className="gap-4 py-5">
       <CardHeader className="px-4">
-        <CardTitle className="font-arcade text-lg leading-normal uppercase">Round {no}{of ? ` of ${of}` : ""}</CardTitle>
+        <CardTitle className="font-tall text-lg leading-normal uppercase">Round {no}{of ? ` of ${of}` : ""}</CardTitle>
         <CardDescription>Everyone picks {plural(n, kind.one)}, in any order.</CardDescription>
       </CardHeader>
       <CardContent className="px-4">
@@ -48,7 +48,7 @@ export function TargetCard({ kind: gameKind, no, of, n, onStart }: {
           <Field>
             <FieldLabel htmlFor="target">Target {metric.label}{metric.max ? ` total, up to ${metric.format(metric.max * n)}` : ""}</FieldLabel>
             <InputGroup className="h-12">
-              <InputGroupInput id="target" className="font-arcade text-lg md:text-lg" inputMode={metric.inputMode} value={target}
+              <InputGroupInput id="target" className="font-tall text-lg md:text-lg" inputMode={metric.inputMode} value={target}
                 placeholder={metric.example} onChange={(e) => setTarget(e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter") start(); }} />
               <InputGroupAddon align="inline-end">

@@ -20,7 +20,7 @@ export function RoundHeader({ r, of }: { r: Round; of?: number }) {
       </div>
       <p className="text-right">
         <span className="text-muted-foreground block text-sm">Target</span>
-        <span className="font-arcade text-win block text-3xl leading-none">{METRICS[r.stat].format(r.target)}</span>
+        <span className="font-tall text-win block text-3xl leading-none">{METRICS[r.stat].format(r.target)}</span>
       </p>
     </div>
   );

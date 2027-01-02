@@ -1,8 +1,8 @@
 import { Flag } from "lucide-react";
-import { PlayerAvatar } from "@/components/PlayerAvatar";
 import type { ResultRow } from "@/game/rules";
 import { targetLine } from "@/game/targetLine";
 import type { Game } from "@/game/types";
+import { PlayerMark } from "@/table/PlayerMark";
 import { cn } from "@/lib/utils";
 import { seat } from "./shared";
 
@@ -24,8 +24,8 @@ export function TargetLine({ g, rows, run }: { g: Game; rows: ResultRow[]; run?:
         {markers.map(({ row, at, lane }) => (
           <div key={row.pid} className={cn("absolute -translate-x-1/2", run && "motion-safe:animate-run", row.win && "z-10")}
             style={{ left: `${at}%`, bottom: 10 + lane * LANE }}>
-            <PlayerAvatar name={row.name} index={seat(g, row.pid)}
-              className={cn("ring-card ring-2", row.win && "ring-win ring-4", row.win && run && "motion-safe:animate-light")} />
+            <PlayerMark index={seat(g, row.pid)}
+              className={cn("h-7 w-3", row.win && "ring-win ring-2 ring-offset-2 ring-offset-background", row.win && run && "motion-safe:animate-light")} />
           </div>
         ))}
       </div>

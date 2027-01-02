@@ -84,7 +84,7 @@ export function Chat({ link, room }: ScreenProps) {
           className="relative h-11 min-w-11 shrink-0 rounded-none px-3">
           <MessageSquare />
           {unread > 0 && (
-            <span aria-hidden className="bg-win text-win-foreground font-arcade absolute -top-2 -right-2 grid min-w-6 place-items-center px-1 text-xs leading-6">
+            <span aria-hidden className="bg-win text-win-foreground font-tall absolute -top-2 -right-2 grid min-w-6 place-items-center px-1 text-xs leading-6">
               {unread > 9 ? "9+" : unread}
             </span>
           )}
@@ -94,7 +94,7 @@ export function Chat({ link, room }: ScreenProps) {
         <Dialog.Overlay className="fixed inset-0 z-40 bg-black/50" />
         <Dialog.Content className="bg-card text-card-foreground fixed inset-x-0 bottom-0 z-50 mx-auto flex h-[min(85dvh,42rem)] max-w-md flex-col border-t-4 outline-none">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b px-4 py-3">
-            <Dialog.Title className="font-arcade min-w-0 grow text-sm uppercase">Table chat</Dialog.Title>
+            <Dialog.Title className="font-tall min-w-0 grow text-sm uppercase">Table chat</Dialog.Title>
             <Dialog.Description className="sr-only">Messages from everyone at the table, with quick replies.</Dialog.Description>
             <button type="button" role="switch" aria-checked={prefs.hideSwearing} onClick={togglePrefs}
               className="focus-visible:ring-ring/50 flex h-11 shrink-0 items-center gap-2 rounded-none px-2 text-sm outline-none focus-visible:ring-[3px]">

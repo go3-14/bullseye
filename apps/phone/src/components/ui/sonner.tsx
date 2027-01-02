@@ -10,7 +10,7 @@ const Toaster = (props: ToasterProps) => {
           "--normal-bg": "var(--popover)",
           "--normal-text": "var(--popover-foreground)",
           "--normal-border": "var(--input)",
-          "--border-radius": "0px",
+          "--border-radius": "var(--radius)",
           fontFamily: "var(--font-sans)",
         } as React.CSSProperties
       }

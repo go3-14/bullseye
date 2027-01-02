@@ -98,7 +98,7 @@ export function Join({ linkCode, onJoin, onBack }: { linkCode: string | null; on
         <AppBar title="Join a room" onBack={onBack} backLabel="Home" />
         <div className="flex flex-col gap-6">
           <p className="text-muted-foreground">You've been invited to room</p>
-          <p className="font-arcade text-win text-3xl tracking-widest">{linkCode}</p>
+          <p className="font-tall text-win text-3xl tracking-widest">{linkCode}</p>
           {nameField}
           {errorBox}
           <Button className="h-12" disabled={busy} onClick={() => join(linkCode)}>Join room</Button>
@@ -114,13 +114,13 @@ export function Join({ linkCode, onJoin, onBack }: { linkCode: string | null; on
         {nameField}
         {errorBox}
         <section aria-labelledby="new-room" className="flex flex-col gap-3">
-          <h2 id="new-room" className="font-arcade text-sm uppercase">New room</h2>
+          <h2 id="new-room" className="font-tall text-sm uppercase">New room</h2>
           <Button className="h-12" disabled={busy} onClick={create}>Create a room</Button>
         </section>
         <section aria-labelledby="have-code" className="flex flex-col gap-3">
-          <h2 id="have-code" className="font-arcade text-sm uppercase">Have a code?</h2>
+          <h2 id="have-code" className="font-tall text-sm uppercase">Have a code?</h2>
           <div className="flex gap-2">
-            <Input aria-label="Room code" className="bg-card h-12 rounded-none font-arcade tracking-widest uppercase" value={typed}
+            <Input aria-label="Room code" className="bg-card h-12 rounded-none font-tall tracking-widest uppercase" value={typed}
               maxLength={12} autoCapitalize="characters" autoComplete="off" spellCheck={false} placeholder="ABCDE"
               onChange={(e) => setTyped(e.target.value.toUpperCase())}
               onKeyDown={(e) => { if (e.key === "Enter" && typedCode) join(typedCode); }} />

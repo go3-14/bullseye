@@ -13,7 +13,7 @@ export function RoomBar({ code, reconnecting, onLeave, children }: { code: strin
       <header className="bg-background/85 sticky top-0 z-10 -mx-4 mb-4 flex min-h-16 items-center gap-3 px-4 py-2 backdrop-blur">
         <p className="min-w-0 flex-1">
           <span className="text-muted-foreground block text-sm">Room</span>
-          <span className="font-arcade text-win block text-lg leading-none tracking-widest">{code}</span>
+          <span className="font-tall text-win block text-lg leading-none tracking-widest">{code}</span>
         </p>
         {reconnecting && (
           <span role="status" className="text-warn text-sm">Reconnecting</span>
