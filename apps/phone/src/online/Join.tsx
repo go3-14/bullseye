@@ -60,7 +60,7 @@ export function Join({ linkCode, onJoin, onBack }: { linkCode: string | null; on
 
   const typedCode = normaliseCode(typed);
   const errorBox = error && (
-    <div role="alert" className="border-destructive text-destructive flex flex-col gap-3 border-2 p-3">
+    <div role="alert" className="border-destructive text-destructive flex flex-col gap-3 rounded-xl border-2 p-3">
       <p>{error.text}</p>
       {error.offerCreate && (
         <Button variant="outline" className="h-11 self-start" onClick={create} disabled={busy}>Create a room instead</Button>
@@ -72,9 +72,9 @@ export function Join({ linkCode, onJoin, onBack }: { linkCode: string | null; on
     <Field>
       <FieldLabel htmlFor="online-name">Your name</FieldLabel>
       <div className="flex gap-2">
-        <Input id="online-name" className="bg-card h-12 rounded-none" value={name} maxLength={MAX_NAME} autoComplete="off"
+        <Input id="online-name" className="bg-card h-12" value={name} maxLength={MAX_NAME} autoComplete="off"
           onChange={(e) => setName(e.target.value)} />
-        <Button variant="outline" size="icon" className="size-12 shrink-0" aria-label="Pick another random name"
+        <Button variant="outline" size="icon" className="size-12 shrink-0 rounded-xl" aria-label="Pick another random name"
           onClick={() => setName(randomName())}>
           <Shuffle />
         </Button>
@@ -96,12 +96,14 @@ export function Join({ linkCode, onJoin, onBack }: { linkCode: string | null; on
     return (
       <>
         <AppBar title="Join a room" onBack={onBack} backLabel="Home" />
-        <div className="flex flex-col gap-6">
-          <p className="text-muted-foreground">You've been invited to room</p>
-          <p className="font-tall text-win text-3xl tracking-widest">{linkCode}</p>
+        <div className="flex flex-1 flex-col gap-6">
+          <section aria-label="Invite" className="flex flex-col items-center gap-2 py-4 text-center">
+            <p className="text-muted-foreground">You've been invited to room</p>
+            <p className="font-tall text-win text-[5rem] leading-none font-extrabold tracking-[0.12em]">{linkCode}</p>
+          </section>
           {nameField}
           {errorBox}
-          <Button className="h-12" disabled={busy} onClick={() => join(linkCode)}>Join room</Button>
+          <Button className="h-14 w-full" disabled={busy} onClick={() => join(linkCode)}>Join room</Button>
         </div>
       </>
     );
@@ -110,21 +112,21 @@ export function Join({ linkCode, onJoin, onBack }: { linkCode: string | null; on
   return (
     <>
       <AppBar title="Play with friends" onBack={onBack} backLabel="Home" />
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-1 flex-col gap-8">
         {nameField}
         {errorBox}
         <section aria-labelledby="new-room" className="flex flex-col gap-3">
-          <h2 id="new-room" className="font-tall text-sm uppercase">New room</h2>
-          <Button className="h-12" disabled={busy} onClick={create}>Create a room</Button>
+          <h2 id="new-room" className="font-tall text-lg uppercase">New room</h2>
+          <Button className="h-14 w-full" disabled={busy} onClick={create}>Create a room</Button>
         </section>
         <section aria-labelledby="have-code" className="flex flex-col gap-3">
-          <h2 id="have-code" className="font-tall text-sm uppercase">Have a code?</h2>
+          <h2 id="have-code" className="font-tall text-lg uppercase">Have a code?</h2>
           <div className="flex gap-2">
-            <Input aria-label="Room code" className="bg-card h-12 rounded-none font-tall tracking-widest uppercase" value={typed}
+            <Input aria-label="Room code" className="bg-card h-14 font-tall text-3xl font-extrabold tracking-[0.3em] uppercase" value={typed}
               maxLength={12} autoCapitalize="characters" autoComplete="off" spellCheck={false} placeholder="ABCDE"
               onChange={(e) => setTyped(e.target.value.toUpperCase())}
               onKeyDown={(e) => { if (e.key === "Enter" && typedCode) join(typedCode); }} />
-            <Button variant="outline" className="h-12 shrink-0" disabled={busy || !typedCode}
+            <Button variant="outline" className="h-14 shrink-0 rounded-xl px-5" disabled={busy || !typedCode}
               onClick={() => typedCode && join(typedCode)}>Join</Button>
           </div>
           {typed && !typedCode && <p className="text-muted-foreground text-sm">Codes are five letters or numbers.</p>}

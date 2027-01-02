@@ -60,7 +60,7 @@ function Connected({ code, onLeave, onTakeOver }: { code: string; onLeave: () =>
       <RoomBar code={code} reconnecting={link.status === "reconnecting"} onLeave={leave}>
         {room && <Chat link={link} room={room} />}
       </RoomBar>
-      {room ? <Screen room={room} link={link} /> : <p role="status" className="text-muted-foreground py-8">Connecting to the room</p>}
+      {room ? <Screen room={room} link={link} /> : <p role="status" className="text-muted-foreground flex flex-1 items-center justify-center py-8 text-lg">Connecting to the room</p>}
     </>
   );
 }
@@ -77,11 +77,11 @@ function Screen(props: ScreenProps) {
 
 function Ended({ reason, onHome, onTakeOver }: { reason: EndedReason; onHome: () => void; onTakeOver: (() => void) | null }) {
   return (
-    <section role="alert" className="flex flex-col gap-6 py-8">
-      <p className="text-lg">{ENDED_TEXT[reason]}</p>
+    <section role="alert" className="flex flex-1 flex-col gap-6 py-8">
+      <p className="text-xl leading-snug">{ENDED_TEXT[reason]}</p>
       <div className="flex flex-col gap-3">
-        {onTakeOver && <Button className="h-12" onClick={onTakeOver}>Play here instead</Button>}
-        <Button variant="outline" className="h-12" onClick={onHome}>Back to home</Button>
+        {onTakeOver && <Button className="h-14 w-full" onClick={onTakeOver}>Play here instead</Button>}
+        <Button variant="outline" className="h-12 w-full rounded-xl" onClick={onHome}>Back to home</Button>
       </div>
     </section>
   );
