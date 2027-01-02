@@ -10,6 +10,7 @@ import { useStore } from "@/game/useStore";
 import { usePlayers } from "@/game/usePlayers";
 import { kindOf } from "@/game/metrics";
 import { newGame } from "@/game/rules";
+import { Scene } from "@/table/Scene";
 import type { GameKind } from "@/game/types";
 
 /** An online visit: `code` is the room, or null while choosing a name to create or join one. */
@@ -96,7 +97,8 @@ export default function App() {
   }
 
   return (
-    <main className="mx-auto max-w-md px-4 pb-16">
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col px-4 pb-4">
+      <Scene kind={kind ?? "table"} />
       {screen}
       <Toaster position="bottom-center" richColors={false} duration={3000} />
     </main>
