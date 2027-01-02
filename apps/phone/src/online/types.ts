@@ -11,7 +11,8 @@ export interface RoomLink {
   chat: ChatMsg[];
   /** Add to Date.now() to get the server's time. */
   clockOffset: number;
-  send: (msg: ClientMsg) => void;
+  /** False when not connected: nothing was sent, and the player has been told. */
+  send: (msg: ClientMsg) => boolean;
   /** Called for every error the server reports. Returns an unsubscribe function. */
   onError: (fn: (code: ErrorCode, name?: string) => void) => () => void;
 }

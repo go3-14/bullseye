@@ -16,7 +16,7 @@ const room = (over: Partial<RoomView> = {}): RoomView => ({
 
 const link = (status: RoomLink["status"] = "open"): RoomLink => ({
   status, ended: null, room: null, chat: [], clockOffset: 0,
-  send: () => {}, onError: () => () => {},
+  send: () => true, onError: () => () => {},
 });
 
 describe("overHeadline", () => {

@@ -15,7 +15,7 @@ const room: RoomView = {
 
 const link = (chat: ChatMsg[]): RoomLink => ({
   status: "open", ended: null, room: null, chat, clockOffset: 0,
-  send: () => {}, onError: () => () => {},
+  send: () => true, onError: () => () => {},
 });
 
 describe("countUnread", () => {

@@ -53,7 +53,9 @@ export function useRoom(code: string, name: string): RoomLink {
       nameRef.current = msg.name;
       saveGuestName(msg.name);
     }
-    if (!conn.send(msg)) toast.error("Not connected. Trying again.");
+    const sent = conn.send(msg);
+    if (!sent) toast.error("Not connected. Try again in a moment.");
+    return sent;
   }, [conn]);
 
   return useMemo(() => ({ ...snap, send, onError: conn.onError }), [snap, send, conn]);

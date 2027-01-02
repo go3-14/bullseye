@@ -92,6 +92,21 @@ export function Picking({ link, room }: ScreenProps) {
     setProblem(msg);
   }), [link]);
 
+  // Once the room shows a pick or its removal it is no longer pending, so a later change to the same name starts clean.
+  const mine = r ? (r.picks[room.you] ?? []).map((p) => norm(p.name)).join("|") : "";
+  useEffect(() => {
+    const names = mine.split("|");
+    setSending((s) => s.filter((x) => !names.includes(norm(x))));
+    setRemoving((s) => s.filter((x) => names.includes(norm(x))));
+  }, [mine]);
+
+  // A dropped connection may have lost what was on its way. The room sent on reconnecting says what arrived.
+  useEffect(() => {
+    if (link.status === "open") return;
+    setSending([]);
+    setRemoving([]);
+  }, [link.status]);
+
   if (!r) return <p role="status" className="text-muted-foreground">Waiting for the round to start.</p>;
 
   const n = room.settings.picks;
@@ -102,12 +117,13 @@ export function Picking({ link, room }: ScreenProps) {
   const nameOf = (pid: string) => room.players.find((p) => p.id === pid)?.name ?? "Unknown";
 
   const send = (name: string) => {
-    link.send({ t: "pick", name });
+    if (!link.send({ t: "pick", name })) return;
+    setQ("");
     setSending((s) => [...s, name]);
     setProblem(null);
   };
   const unpick = (name: string) => {
-    link.send({ t: "unpick", name });
+    if (!link.send({ t: "unpick", name })) return;
     setRemoving((s) => [...s, name]);
     setProblem(null);
   };
@@ -158,8 +174,8 @@ export function Picking({ link, room }: ScreenProps) {
                       {teamLine(x) && <div className="text-muted-foreground truncate text-sm">{teamLine(x)}</div>}
                       {taken && <p className="text-warn mt-1 text-sm">{taken}</p>}
                     </div>
-                    <Button className="h-11 rounded-none px-5" disabled={taken !== null} aria-label={`Pick ${x.name}`}
-                      onClick={() => { send(x.name); setQ(""); }}>
+                    <Button className="h-11 rounded-none px-5" disabled={taken !== null || link.status !== "open"} aria-label={`Pick ${x.name}`}
+                      onClick={() => send(x.name)}>
                       Pick
                     </Button>
                   </li>

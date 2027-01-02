@@ -35,7 +35,7 @@ const room = (r: RoundView | null = round(), over: Partial<RoomView> = {}): Room
 
 const link = (status: RoomLink["status"] = "open"): RoomLink => ({
   status, ended: null, room: null, chat: [], clockOffset: 0,
-  send: () => {}, onError: () => () => {},
+  send: () => true, onError: () => () => {},
 });
 
 const html = (r: RoomView) => renderToStaticMarkup(<Reveal link={link()} room={r} />);

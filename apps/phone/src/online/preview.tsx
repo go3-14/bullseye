@@ -142,6 +142,7 @@ const link: RoomLink = {
     const w = window as unknown as { __sent?: unknown[] };
     (w.__sent ??= []).push(msg);
     console.info("send", msg);
+    return true;
   },
   onError: () => () => {},
 };

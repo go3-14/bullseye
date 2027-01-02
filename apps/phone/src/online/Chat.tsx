@@ -65,15 +65,15 @@ export function Chat({ link, room }: ScreenProps) {
 
   const send = (value: string) => {
     const t = value.trim();
-    if (!t || !live) return;
+    if (!t || !live) return false;
     setError(null);
-    link.send({ t: "chat", text: t });
+    return link.send({ t: "chat", text: t });
   };
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    send(text);
-    setText("");
+    // Keep what was typed if it couldn't be sent.
+    if (send(text)) setText("");
   };
 
   return (

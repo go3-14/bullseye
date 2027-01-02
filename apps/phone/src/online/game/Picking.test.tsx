@@ -6,7 +6,7 @@ import type { RoomLink } from "../types";
 
 const link: RoomLink = {
   status: "open", ended: null, room: null, chat: [], clockOffset: 0,
-  send: () => {}, onError: () => () => {},
+  send: () => true, onError: () => () => {},
 };
 
 const players = [
