@@ -20,8 +20,8 @@ export function formatClock(seconds: number): string {
 }
 
 /**
- * Time left in the round. Shows nothing when there is no limit. The last ten seconds are inverted so they stand out.
- * Screen readers hear only the 30 and 10 second marks, not every tick.
+ * Time left in the round, as a large clock for the top of the screen. Shows nothing when there is no limit.
+ * The last ten seconds turn the warning colour. Screen readers hear only the 30 and 10 second marks, not every tick.
  */
 export function Countdown({ deadline, clockOffset }: { deadline: number | null; clockOffset: number }) {
   const [left, setLeft] = useState(() => (deadline == null ? 0 : secondsLeft(deadline, clockOffset)));
@@ -45,10 +45,10 @@ export function Countdown({ deadline, clockOffset }: { deadline: number | null; 
   if (deadline == null) return null;
   const urgent = left <= 10;
   return (
-    <div className={cn("flex items-center justify-between border px-4 py-2", urgent ? "border-warn" : "bg-card")}>
-      <span className="text-muted-foreground text-sm">Time left</span>
+    <div className="flex flex-col items-end">
+      <span className="text-muted-foreground text-sm font-semibold">Time left</span>
       <span role="timer" aria-label={`${left} seconds left`}
-        className={cn("font-arcade px-2 py-1 text-2xl leading-none tabular-nums", urgent ? "bg-warn text-background" : "text-foreground")}>
+        className={cn("font-tall text-4xl leading-none font-extrabold tabular-nums", urgent && "text-warn")}>
         {formatClock(left)}
       </span>
       <span role="status" aria-live="polite" className="sr-only">{said}</span>
