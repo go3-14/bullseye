@@ -35,9 +35,12 @@ export function useRoom(code: string, name: string): RoomLink {
     conn.start();
     const wake = () => { if (document.visibilityState !== "hidden") conn.wake(); };
     window.addEventListener("online", wake);
+    // Losing the network doesn't close the socket, so check it now rather than at the next ping.
+    window.addEventListener("offline", wake);
     document.addEventListener("visibilitychange", wake);
     return () => {
       window.removeEventListener("online", wake);
+      window.removeEventListener("offline", wake);
       document.removeEventListener("visibilitychange", wake);
       conn.stop();
     };
